@@ -2,7 +2,7 @@
     <div class="aiz-sidebar left c-scrollbar">
         <div class="aiz-side-nav-logo-wrap text-center">
             <a href="{{ route('admin.dashboard') }}">
-                <img class="mw-100" height="100" src="{{ asset('assets/img/logo-side.jpeg') }}" alt="{{ get_setting('site_name') }}">
+                <img class="mw-100" height="100" src="{{ asset('assets/img/AMACO-Investment-Group-logo.png') }}" alt="{{ get_setting('site_name') }}">
             </a>
         </div>
         <div class="aiz-side-nav-wrap">

@@ -3007,8 +3007,8 @@ textarea.form-control-lg {
 }
 .btn-info:hover {
   color: #000;
-  background-color: #FF4D4D !important;
-  border-color: #FF4D4D !important;
+  background-color: #a38540 !important;
+  border-color: #a38540 !important;
 }
 .btn-check:focus + .btn-info, .btn-info:focus {
   color: #000;

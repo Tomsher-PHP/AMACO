@@ -19,14 +19,14 @@ use custom-style.css
     --white: #fff;
     --gray: #6c757d;
     --gray-dark: #343a40;
-    --primary: #f15526;
-    --hov-primary: #FF4D4D;
+    --primary: #bd9d54;
+    --hov-primary: #a38540;
     --soft-primary: rgba(247, 123, 11, 0.15);
     --secondary: #8f97ab;
     --soft-secondary: rgba(143, 151, 171, 0.15);
     --success: #0abb75;
     --soft-success: rgba(10, 187, 117, 0.15);
-    --info: #f15526;
+    --info: #bd9d54;
     --soft-info: rgba(37, 188, 241, 0.15);
     --warning: #ffc519;
     --soft-warning: rgba(255, 197, 25, 0.15);
@@ -3798,17 +3798,17 @@ input[type="number"] {
 }
 
 .aiz-side-nav-logo-wrap img {
-    height: 100%;
+    /* height: 100%;
     max-height:150px;
-    border-radius: 50%;
+    border-radius: 50%; */
 }
 .aiz-side-nav-logo-wrap {
     background-color: #282828;
-    padding: 25px 0px;
+    padding: 10px 0px;
 }
 
 .aiz-side-nav-wrap {
-    padding: 15px 0;
+    padding: 3px 0;
 }
 .aiz-side-nav-list {
     list-style: none;
@@ -3941,7 +3941,7 @@ input[type="number"] {
 .aiz-side-nav-list .aiz-side-nav-link.level-3-active,
 .aiz-side-nav-list .aiz-side-nav-link.active {
     color: #fff;
-    background-color: #f15526;
+    background-color: #bd9d54;
 }
 .aiz-side-nav-list .level-2 .aiz-side-nav-link:hover:after,
 .aiz-side-nav-list .level-2 .aiz-side-nav-link.active:after {
@@ -5434,14 +5434,14 @@ input[type="number"] {
 .btn-outline-primary:not(:disabled):not(.disabled).active,
 .btn-outline-primary:not(:disabled):not(.disabled):active,
 .show>.btn-outline-primary.dropdown-toggle{
-    background-color: #FF4D4D;
-    border-color: #FF4D4D;
+    background-color: #a38540;
+    border-color: #a38540;
 }
 .btn-primary,
 .btn-soft-primary:hover,
 .btn-outline-primary:hover {
-    background-color: #f15526;
-    border-color: #f15526;
+    background-color: #bd9d54;
+    border-color: #bd9d54;
     color: var(--white);
 }
 .btn-secondary,
@@ -5484,13 +5484,13 @@ input[type="number"] {
 }
 .btn-info {
   color: #fff;
-  background-color: #f15526 !important;
-  border-color: #f15526 !important;
+  background-color: #bd9d54 !important;
+  border-color: #bd9d54 !important;
 }
 .btn-info:hover {
   color: #fff;
-  background-color: #FF4D4D !important;
-  border-color: #FF4D4D !important;
+  background-color: #a38540 !important;
+  border-color: #a38540 !important;
 }
 
 .btn-info,
