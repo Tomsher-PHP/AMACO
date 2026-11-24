@@ -79,14 +79,7 @@
                     </li>
                 @endcanany
 
-                @canany(['manage_testimonials'])
-                    <li class="aiz-side-nav-item">
-                        <a href="{{ route('testimonials.index') }}" class="aiz-side-nav-link">
-                            <i class="las la-quote-right aiz-side-nav-icon"></i>
-                            <span class="aiz-side-nav-text">Testimonials</span>
-                        </a>
-                    </li>
-                @endcanany
+
 
                 @canany(['manage_faq'])
                     <li class="aiz-side-nav-item">
@@ -176,35 +169,9 @@
                     </li>
                 @endcanany
 
-                <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-user-friends aiz-side-nav-icon  fs-16"></i>
-                        <span class="aiz-side-nav-text">Customers</span>
-                        <span class="aiz-side-nav-arrow"></span>
-                    </a>
-                    <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('customers.index') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">Customer list</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
 
-                <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-file-alt aiz-side-nav-icon  fs-16"></i>
-                        <span class="aiz-side-nav-text">Reports</span>
-                        <span class="aiz-side-nav-arrow"></span>
-                    </a>
-                    <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('sales_report.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['sales_report.index']) }}">
-                                <span class="aiz-side-nav-text">Sales Report</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
+
+
 
                 @canany(['website_setup'])
                     <li class="aiz-side-nav-item">
@@ -257,11 +224,7 @@
                         </li> --}}
 
 
-                            <!-- <li class="aiz-side-nav-item">
-                                <a href="{{ route('testimonials.index') }}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">Testimonials</span>
-                                </a>
-                            </li> -->
+
 
                             <li class="aiz-side-nav-item">
                                 <a href="{{ route('shipping_configuration.index') }}" class="aiz-side-nav-link">

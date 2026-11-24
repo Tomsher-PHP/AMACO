@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\Bannercontroller;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\BusinessSettingsController;
-use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\FaqCategoryController;
 use App\Http\Controllers\Admin\HomeSliderController;
 use App\Http\Controllers\Admin\InvoiceController;
@@ -14,12 +13,10 @@ use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PartnersController;
-use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\StaffController;
-use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\Admin\JobApplicationController;
 use App\Http\Controllers\Admin\JobVacancyController;
@@ -90,10 +87,6 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('partners', PartnersController::class)->except('show');
     });
 
-    // Manage testimonials
-    Route::resource('testimonials', TestimonialController::class)->except('show');
-    Route::get('/testimonials/delete/{id}', [TestimonialController::class, 'destroy'])->name('testimonials.delete');
-    Route::post('/testimonials/update-status', [TestimonialController::class, 'updateStatus'])->name('testimonials.update-status');
 
     // uploaded files
     Route::any('/uploaded-files/file-info', [AizUploadController::class, 'file_info'])->name('uploaded-files.info');
@@ -114,11 +107,6 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('invoice/{order_id}', [InvoiceController::class, 'invoice_download'])->name('invoice.download');
 
-    Route::resource('customers', CustomerController::class);
-    Route::get('customers_ban/{customer}', [CustomerController::class, 'ban'])->name('customers.ban');
-    Route::get('/customers/login/{id}', [CustomerController::class, 'login'])->name('customers.login');
-    Route::get('/customers/destroy/{id}', [CustomerController::class, 'destroy'])->name('customers.destroy');
-    Route::post('/bulk-customer-delete', [CustomerController::class, 'bulk_customer_delete'])->name('bulk-customer-delete');
 
     Route::post('/business-settings/update', [BusinessSettingsController::class, 'update'])->name('business_settings.update');
 
@@ -156,21 +144,6 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/configuration/cod-charge', [BusinessSettingsController::class, 'cod_charge_settings'])->name('configuration.cod_charge_settings');
     Route::post('/configuration/payment-methods', [BusinessSettingsController::class, 'payment_methods_settings'])->name('configuration.payment_methods_settings');
 
-    //Reports
-    Route::get('/stock_report', [ReportController::class, 'stock_report'])->name('stock_report.index');
-    Route::get('/export-stock-report', [ReportController::class, 'exportStockReport'])->name('export.stock_report');
-
-    Route::get('/in_house_sa le_report', [ReportController::class, 'in_house_sale_report'])->name('in_house_sale_report.index');
-
-    Route::get('/wish_report', [ReportController::class, 'wish_report'])->name('wish_report.index');
-    Route::get('/export-wish-report', [ReportController::class, 'exportWishReport'])->name('export.wish_report');
-
-    Route::get('/user_search_report', [ReportController::class, 'user_search_report'])->name('user_search_report.index');
-    Route::get('/export-search-report', [ReportController::class, 'exportSearchReport'])->name('export.search_report');
-
-    Route::get('/sales_report', [ReportController::class, 'sales_report'])->name('sales_report.index');
-    Route::get('/sales_orders/{id}/show', [ReportController::class, 'sales_orders_show'])->name('sales_orders.show');
-    Route::get('/export-sales-report', [ReportController::class, 'exportSalesReport'])->name('export.sales_report');
 
     // Menus
     Route::prefix('menus')->name('menus.')->group(function () {
