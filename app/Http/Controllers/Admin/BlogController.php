@@ -17,7 +17,7 @@ class BlogController extends Controller
     public function __construct(SeoService $seoService)
     {
         $this->middleware('auth');
-        $this->middleware('permission:manage_blogs', ['only' => ['index', 'create', 'store', 'edit', 'update', 'destroy']]);
+        $this->middleware('permission:manage_blogs', ['only' => ['index', 'create', 'store', 'show', 'edit', 'update', 'destroy']]);
         $this->seoService = $seoService;
     }
 
@@ -179,6 +179,18 @@ class BlogController extends Controller
 
         flash('News & Update created successfully')->success();
         return redirect()->route('blog.index');
+    }
+
+    /**
+     * Display the specified resource in backend.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        $blog = Blog::with('blog_translations')->findOrFail($id);
+        return view('backend.blogs.show', compact('blog'));
     }
 
     /**

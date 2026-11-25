@@ -95,11 +95,9 @@
                                         </label>
                                     </td>
                                     <td class="text-right">
-                                        @if(Route::has('blogs.details') && $blog->slug)
-                                            <a class="btn btn-soft-info btn-icon btn-circle btn-sm" href="{{ route('blogs.details', $blog->slug) }}" target="_blank" title="View Public Page">
-                                                <i class="las la-eye"></i>
-                                            </a>
-                                        @endif
+                                        <a class="btn btn-soft-info btn-icon btn-circle btn-sm" href="{{ route('blog.show', $blog->id) }}" title="View Details">
+                                            <i class="las la-eye"></i>
+                                        </a>
 
                                         <a class="btn btn-soft-primary btn-icon btn-circle btn-sm" href="{{ route('blog.edit', $blog->id) }}" title="Edit">
                                             <i class="las la-edit"></i>
