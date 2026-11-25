@@ -328,7 +328,7 @@
             {{-- Actions Card --}}
             <div class="card mb-4">
                 <div class="card-body">
-                    <a href="{{ route('blog.edit', $blog->id) }}" class="btn btn-primary btn-block btn-sm mb-2">
+                    <a href="{{ route('blog.edit', $blog->id) }}" class="btn btn-primary btn-block btn-sm mb-1">
                         <i class="las la-edit mr-1"></i>
                         Edit News & Update
                     </a>
