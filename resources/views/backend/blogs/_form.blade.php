@@ -476,6 +476,31 @@
                     @enderror
                 </div>
 
+                {{-- Reading Time --}}
+                <div class="form-group">
+                    <label>Reading Time <span class="text-muted font-weight-normal">(Minutes)</span></label>
+                    <div class="input-group">
+                        <input
+                            type="number"
+                            name="reading_time"
+                            id="reading_time"
+                            min="1"
+                            class="form-control"
+                            value="{{ old('reading_time', $blog->reading_time ?? '') }}"
+                            placeholder="e.g. 3"
+                        >
+                        <div class="input-group-append">
+                            <span class="input-group-text">Min Read</span>
+                        </div>
+                    </div>
+                    <small class="text-muted d-block mt-1">
+                        Leave empty to calculate automatically based on content length.
+                    </small>
+                    @error('reading_time')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+                </div>
+
                 {{-- Active Status --}}
                 <div class="form-group mb-0">
                     <div class="d-flex align-items-center">

@@ -10,11 +10,17 @@
 
                     {{-- Blog Content --}}
                     <div class="blog-content w-full py-[20px] flex flex-col gap-[12px]">
-                        {{-- Date --}}
+                        {{-- Date & Reading Time --}}
                         @if ($blog->blog_date || $blog->created_at)
-                            <span class="text-white/50 text-[12px] md:text-[13px] font-normal uppercase">
-                                {{ $blog->blog_date ? date('d M Y', strtotime($blog->blog_date)) : $blog->created_at->format('d M Y') }}
-                            </span>
+                            <div class="flex items-center gap-[8px] text-white/50 text-[12px] md:text-[13px] font-normal uppercase">
+                                <span>
+                                    {{ $blog->blog_date ? date('d M Y', strtotime($blog->blog_date)) : $blog->created_at->format('d M Y') }}
+                                </span>
+                                <span>•</span>
+                                <span class="capitalize">
+                                    {{ $blog->reading_time }}
+                                </span>
+                            </div>
                         @endif
 
                         {{-- Title --}}

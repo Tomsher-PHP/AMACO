@@ -85,12 +85,20 @@
                                         </div>
                                     </td>
                                     <td class="text-center">
-                                        {{ $blog->blog_date ? date('d M, Y', strtotime($blog->blog_date)) : $blog->created_at?->format('d M, Y') }}
+                                        <div>{{ $blog->blog_date ? date('d M, Y', strtotime($blog->blog_date)) : $blog->created_at?->format('d M, Y') }}</div>
+                                        <small class="text-muted d-block mt-1">
+                                            <i class="las la-clock mr-1"></i>{{ $blog->reading_time }}
+                                        </small>
                                     </td>
                                     <td class="text-center">
                                         <label class="aiz-switch aiz-switch-success mb-0">
-                                            <input type="checkbox" onchange="update_status(this)" value="{{ $blog->id }}"
-                                                @checked($blog->status == 1)>
+                                            <input
+                                                type="checkbox"
+                                                class="blog-status-switch"
+                                                data-id="{{ $blog->id }}"
+                                                data-name="{{ $blog->name }}"
+                                                @checked($blog->status == 1)
+                                            >
                                             <span></span>
                                         </label>
                                     </td>
@@ -129,6 +137,24 @@
 
 @section('modal')
     @include('modals.delete_modal')
+
+    <!-- Status Confirmation Modal -->
+    <div id="status-modal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title h6">Status Confirmation</h4>
+                    <button type="button" class="close" data-dismiss="modal" data-bs-dismiss="modal" aria-hidden="true">&times;</button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="las la-exclamation-circle text-warning la-3x mb-2 d-block"></i>
+                    <p class="mt-1 mb-3" id="status-modal-text">Are you sure you want to change the status of this item?</p>
+                    <button type="button" class="btn btn-light btn-sm mr-2" id="status-cancel-btn" data-dismiss="modal" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="status-confirm-btn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -137,19 +163,65 @@
             $('#sort_blogs').submit();
         }
 
-        function update_status(el) {
-            var status = el.checked ? 1 : 0;
-            $.post('{{ route('blog.status') }}', {
-                _token: '{{ csrf_token() }}',
-                id: el.value,
-                status: status
-            }, function(data) {
-                if (data == 1) {
-                    AIZ.plugins.notify('success', 'Status updated successfully');
-                } else {
-                    AIZ.plugins.notify('danger', 'Something went wrong');
+        $(document).ready(function() {
+            var targetSwitch = null;
+            var pendingStatus = null;
+            var pendingId = null;
+            var isConfirmed = false;
+
+            // When switch is clicked / changed
+            $(document).on('change', '.blog-status-switch', function (e) {
+                targetSwitch = this;
+                pendingId = $(this).data('id');
+                var isChecked = $(this).is(':checked');
+                pendingStatus = isChecked ? 1 : 0;
+                var blogName = $(this).data('name') || 'this news item';
+                isConfirmed = false;
+
+                var action = isChecked ? 'activate' : 'deactivate';
+                $('#status-modal-text').html('Are you sure you want to <strong>' + action + '</strong> "' + $('<div>').text(blogName).html() + '"?');
+
+                // Show confirmation modal
+                $('#status-modal').modal('show');
+            });
+
+            // When user confirms in modal
+            $('#status-confirm-btn').on('click', function () {
+                isConfirmed = true;
+                $('#status-modal').modal('hide');
+
+                if (targetSwitch && pendingId !== null) {
+                    $.post('{{ route('blog.status') }}', {
+                        _token: '{{ csrf_token() }}',
+                        id: pendingId,
+                        status: pendingStatus
+                    }, function (data) {
+                        if (data == 1) {
+                            AIZ.plugins.notify('success', 'Status updated successfully');
+                        } else {
+                            // Revert toggle on failure
+                            $(targetSwitch).prop('checked', !targetSwitch.checked);
+                            AIZ.plugins.notify('danger', 'Something went wrong');
+                        }
+                    }).fail(function () {
+                        // Revert toggle on network/server error
+                        $(targetSwitch).prop('checked', !targetSwitch.checked);
+                        AIZ.plugins.notify('danger', 'Network error while updating status');
+                    });
                 }
             });
-        }
+
+            // When modal is closed without confirmation (cancel button, ESC, backdrop click, or X)
+            $('#status-modal').on('hidden.bs.modal', function () {
+                if (!isConfirmed && targetSwitch) {
+                    // Revert switch back to its original state
+                    $(targetSwitch).prop('checked', !targetSwitch.checked);
+                }
+                targetSwitch = null;
+                pendingStatus = null;
+                pendingId = null;
+                isConfirmed = false;
+            });
+        });
     </script>
 @endsection

@@ -14,6 +14,7 @@ class Blog extends Model
         'image',
         'status',
         'blog_date',
+        'reading_time',
         'meta_title',
         'meta_description',
         'og_title',
@@ -22,6 +23,28 @@ class Blog extends Model
         'twitter_description',
         'keywords',
     ];
+
+    /**
+     * Get formatted reading time (e.g. "3 Min Read" or "3 دقيقة للقراءة").
+     * Uses manual reading_time if provided; otherwise calculates dynamically based on 200 wpm.
+     */
+    public function getReadingTimeAttribute(): string
+    {
+        $lang = app()->getLocale();
+        $minutes = !empty($this->attributes['reading_time']) ? (int) $this->attributes['reading_time'] : null;
+
+        if (!$minutes || $minutes < 1) {
+            $text = strip_tags($this->getTranslation('description', $lang) ?: $this->description ?: '');
+            $words = count(preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY));
+            $minutes = max(1, (int) ceil($words / 200));
+        }
+
+        if ($lang === 'ar') {
+            return "{$minutes} دقيقة للقراءة";
+        }
+
+        return "{$minutes} Min Read";
+    }
 
     protected static function boot()
     {
