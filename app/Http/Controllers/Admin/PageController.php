@@ -13,6 +13,7 @@ use App\Models\PageTranslation;
 use App\Models\Service;
 use App\Models\Subscriber;
 use App\Models\SubsidiaryCompany;
+use App\Models\FaqCategory;
 use File;
 use Illuminate\Http\Request;
 use Storage;
@@ -150,6 +151,10 @@ class PageController extends Controller
         }
 
         $page_id = $page->id;
+        $faqCategories = FaqCategory::where('is_active', 1)
+            ->with(['faq_category_translations', 'faqs.faq_translations'])
+            ->orderBy('sort_order', 'asc')
+            ->get();
 
         if ($id === 'home') {
 
@@ -182,7 +187,8 @@ class PageController extends Controller
                     'page_id',
                     'sliders',
                     'banners',
-                    'subsidiary'
+                    'subsidiary',
+                    'faqCategories'
                 )
             );
         }
@@ -191,7 +197,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.contact_us',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -199,7 +205,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.about_us',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -207,20 +213,24 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.plist',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
-        elseif ($id === 'services') {
+        elseif ($id === 'services' || $id === 'service_listing') {
 
             $services = Service::select('id', 'name')
                 ->where('status', 1)
                 ->orderBy('name', 'asc')
                 ->get();
 
+            $view = view()->exists('backend.website_settings.pages.service_listing')
+                ? 'backend.website_settings.pages.service_listing'
+                : 'backend.website_settings.pages.services';
+
             return view(
-                'backend.website_settings.pages.services',
-                compact('page', 'lang', 'page_id', 'services')
+                $view,
+                compact('page', 'lang', 'page_id', 'services', 'faqCategories')
             );
         }
 
@@ -228,7 +238,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.service_details',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -239,7 +249,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.blog_listing',
-                compact('page', 'lang', 'page_id', 'blogs')
+                compact('page', 'lang', 'page_id', 'blogs', 'faqCategories')
             );
         }
 
@@ -247,7 +257,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.blog_details',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 

@@ -321,6 +321,54 @@
                     </div>
                 </div>
 
+                {{-- FAQ SECTION --}}
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">{{ __('FAQ Section') }}</h6>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div class="form-group row">
+                            <div class="col-md-12">
+                                <label class="font-weight-medium">{{ __('Select FAQ Category (Dynamic Multilingual FAQs)') }}</label>
+                                <select name="faq_category_id" class="form-control aiz-selectpicker" data-live-search="true">
+                                    <option value="">{{ __('-- None --') }}</option>
+                                    @foreach($faqCategories ?? [] as $category)
+                                        @php
+                                            $arName = $category->faq_category_translations->where('lang', 'ar')->first()?->name;
+                                        @endphp
+                                        <option value="{{ $category->id }}" @selected(($settings['faq_category_id'] ?? '') == $category->id)>
+                                            {{ $category->name }} @if($arName) | {{ $arName }} @endif ({{ $category->faqs->count() }} FAQs)
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <small class="text-muted">{{ __('If selected, the News & Updates page dynamically pulls all questions and answers from this category with full English & Arabic translation support.') }}</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-md-6">
+                                <label>{{ __('Section Title') }}</label>
+                                <input type="text"
+                                       name="faq_title"
+                                       value="{{ $settings['faq_title'] ?? '' }}"
+                                       class="form-control form-control-sm"
+                                       placeholder="{{ __('Frequently Asked Questions') }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label>{{ __('Section Description') }}</label>
+                                <input type="text"
+                                       name="faq_description"
+                                       value="{{ $settings['faq_description'] ?? '' }}"
+                                       class="form-control form-control-sm"
+                                       placeholder="{{ __('Find answers to common questions about our articles and updates') }}">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
                 {{-- SEO --}}
                 @include('backend.inc.page_seo', [
                     'settings' => $settings

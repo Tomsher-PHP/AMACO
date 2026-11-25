@@ -20,6 +20,7 @@ class Service extends Model
         'banner_image',
         'gallery_images',
         'subsidiary_id',
+        'faq_category_id',
         'status',
         'sort_order',
         'meta_title',
@@ -48,6 +49,16 @@ class Service extends Model
             'service_id',
             'subsidiary_company_id'
         );
+    }
+
+    public function faq_category()
+    {
+        return $this->belongsTo(FaqCategory::class, 'faq_category_id');
+    }
+
+    public function getFaqsListAttribute()
+    {
+        return $this->faq_category ? $this->faq_category->faq_list : collect();
     }
 
     public function getGalleryListAttribute(): array

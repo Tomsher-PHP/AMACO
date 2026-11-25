@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Service;
 use App\Models\ServiceTranslation;
 use App\Models\SubsidiaryCompany;
+use App\Models\FaqCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -17,7 +18,7 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $services = Service::with(['subsidiary', 'subsidiaries', 'service_translations'])
+        $services = Service::with(['subsidiary', 'subsidiaries', 'faq_category', 'service_translations'])
             ->orderBy('sort_order')
             ->orderBy('name')
             ->paginate(20);
@@ -35,7 +36,12 @@ class ServiceController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('backend.services.create', compact('subsidiaries'));
+        $faqCategories = FaqCategory::query()
+            ->where('is_active', 1)
+            ->orderBy('name')
+            ->get();
+
+        return view('backend.services.create', compact('subsidiaries', 'faqCategories'));
     }
 
     /**
@@ -94,6 +100,11 @@ class ServiceController extends Controller
                 'nullable',
                 'integer',
                 'exists:subsidiary_companies,id',
+            ],
+            'faq_category_id' => [
+                'nullable',
+                'integer',
+                'exists:faq_categories,id',
             ],
             'status' => [
                 'nullable',
@@ -215,6 +226,7 @@ class ServiceController extends Controller
             'banner_image' => $request->input('banner_image'),
             'gallery_images' => $request->input('gallery_images'),
             'subsidiary_id' => $primarySubsidiaryId,
+            'faq_category_id' => $request->input('faq_category_id'),
             'status' => $request->boolean('status') ? 1 : 0,
             'sort_order' => $request->input('sort_order', 0),
             'meta_title' => $request->input('meta_title'),
@@ -298,10 +310,15 @@ class ServiceController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        $service = Service::with(['subsidiary', 'subsidiaries', 'service_translations'])->findOrFail($id);
+        $service = Service::with(['subsidiary', 'subsidiaries', 'faq_category', 'service_translations'])->findOrFail($id);
 
         $subsidiaries = SubsidiaryCompany::query()
             ->where('status', 1)
+            ->orderBy('name')
+            ->get();
+
+        $faqCategories = FaqCategory::query()
+            ->where('is_active', 1)
             ->orderBy('name')
             ->get();
 
@@ -310,6 +327,7 @@ class ServiceController extends Controller
         return view('backend.services.edit', compact(
             'service',
             'subsidiaries',
+            'faqCategories',
             'lang'
         ));
     }
@@ -372,6 +390,11 @@ class ServiceController extends Controller
                 'nullable',
                 'integer',
                 'exists:subsidiary_companies,id',
+            ],
+            'faq_category_id' => [
+                'nullable',
+                'integer',
+                'exists:faq_categories,id',
             ],
             'status' => [
                 'nullable',
@@ -496,6 +519,7 @@ class ServiceController extends Controller
             'banner_image' => $request->input('banner_image'),
             'gallery_images' => $request->input('gallery_images'),
             'subsidiary_id' => $primarySubsidiaryId,
+            'faq_category_id' => $request->input('faq_category_id'),
             'status' => $request->boolean('status') ? 1 : 0,
             'sort_order' => $request->input('sort_order', 0),
             'meta_title' => $request->input('meta_title'),

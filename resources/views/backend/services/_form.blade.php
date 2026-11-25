@@ -579,6 +579,33 @@
                     @enderror
                 </div>
 
+                {{-- FAQ Category --}}
+                <div class="form-group">
+                    <label>FAQ Category</label>
+                    <select
+                        name="faq_category_id"
+                        class="form-control aiz-selectpicker"
+                        data-live-search="true"
+                        title="Select FAQ Category"
+                    >
+                        <option value="">No FAQ Category</option>
+                        @isset($faqCategories)
+                            @foreach($faqCategories as $category)
+                                <option
+                                    value="{{ $category->id }}"
+                                    @selected(old('faq_category_id', $service->faq_category_id ?? null) == $category->id)
+                                >
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        @endisset
+                    </select>
+                    <small class="text-muted d-block mt-1">Select the FAQ category tailored for this service.</small>
+                    @error('faq_category_id')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+                </div>
+
                 {{-- Sort Order --}}
                 <div class="form-group">
                     <label>Sort Order</label>
