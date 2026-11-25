@@ -68,9 +68,9 @@ Route::group(['middleware' => ['auth:frontend', 'nocache']], function () {
     Route::post('save-address', [ProfileController::class, 'saveAddress'])->name('save-address');
     Route::post('/address/delete', [ProfileController::class, 'deleteAddress'])->name('delete-address');
     Route::get('edit-address/{id}', [ProfileController::class, 'editAddress'])->name('edit-address');
-    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
-    Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
-    Route::get('/wishlist/check', [WishlistController::class, 'check'])->name('wishlist.check');
+    // Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
+    // Route::post('/wishlist/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+    // Route::get('/wishlist/check', [WishlistController::class, 'check'])->name('wishlist.check');
     Route::get('/notifications', [NotificationController::class, 'customerNotifications'])
         ->name('customer.notifications');
     Route::post('/notification/read/{id}', [NotificationController::class, 'markRead'])
@@ -78,15 +78,15 @@ Route::group(['middleware' => ['auth:frontend', 'nocache']], function () {
     Route::post('/review/store', [ReviewController::class, 'store'])->name('reviews.save');
 });
 
-Route::get(
-    '/payment/tabby/success',
-    [CheckoutController::class, 'tabbySuccess']
-)->name('tabby.success');
+// Route::get(
+//     '/payment/tabby/success',
+//     [CheckoutController::class, 'tabbySuccess']
+// )->name('tabby.success');
 
-Route::get(
-    '/payment/tabby/cancel',
-    [CheckoutController::class, 'tabbyCancel']
-)->name('tabby.cancel');
+// Route::get(
+//     '/payment/tabby/cancel',
+//     [CheckoutController::class, 'tabbyCancel']
+// )->name('tabby.cancel');
 
 Route::post(
     'webhooks/tabby',
@@ -97,5 +97,5 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])
     ->name('sitemap');
 
 Route::fallback(function () {
-    return response()->view('frontend.errors.404', [], 404);
+    return response()->view('errors.404', [], 404);
 });

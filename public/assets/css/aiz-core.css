@@ -4246,7 +4246,7 @@ input[type="number"] {
 .form-control {
     /* padding: 0.6rem 1rem; */
     padding: 0.4rem;;
-    font-size: 0.875rem;
+    font-size: 13px;
     height: calc(1.3125rem + 1.2rem + 2px);
     border: 1px solid #e2e5ec;
     color: #898b92;

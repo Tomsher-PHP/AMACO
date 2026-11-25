@@ -82,9 +82,27 @@
                                                 {{ $service->name }}
                                             </div>
 
-                                            <small class="text-muted">
+                                            <small class="text-muted d-block">
                                                 /services/{{ $service->slug }}
                                             </small>
+
+                                            <div class="mt-1">
+                                                <span class="badge badge-inline badge-soft-info" title="English">
+                                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="9" class="mr-1">EN
+                                                </span>
+                                                @php
+                                                    $arTrans = $service->service_translations ? $service->service_translations->where('lang', 'ar')->first() : null;
+                                                @endphp
+                                                @if($arTrans && !empty($arTrans->name))
+                                                    <span class="badge badge-inline badge-soft-success" title="Arabic: {{ $arTrans->name }}">
+                                                        <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="9" class="mr-1">AR
+                                                    </span>
+                                                @else
+                                                    <span class="badge badge-inline badge-soft-secondary text-muted" title="Arabic translation missing">
+                                                        <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="9" class="mr-1">AR (—)
+                                                    </span>
+                                                @endif
+                                            </div>
 
                                         </div>
 
@@ -93,7 +111,15 @@
                                 </td>
 
                                 <td>
-                                    {{ $service->subsidiary?->name ?? '—' }}
+                                    @if($service->subsidiaries && $service->subsidiaries->isNotEmpty())
+                                        @foreach($service->subsidiaries as $sub)
+                                            <span class="badge badge-inline badge-soft-primary mb-1">{{ $sub->name }}</span>
+                                        @endforeach
+                                    @elseif($service->subsidiary)
+                                        <span class="badge badge-inline badge-soft-primary mb-1">{{ $service->subsidiary->name }}</span>
+                                    @else
+                                        <span class="text-muted">—</span>
+                                    @endif
                                 </td>
 
                                 <td>
@@ -121,21 +147,31 @@
                                 <td class="text-right">
 
                                     <a
-                                        href="{{ route('service.edit', $service->id) }}"
+                                        href="{{ route('service.edit', $service->id) }}?lang=en"
                                         class="btn btn-soft-primary btn-icon btn-circle btn-sm"
-                                        title="Edit"
+                                        title="Edit English"
                                     >
                                         <i class="las la-edit"></i>
                                     </a>
 
                                     <a
-                                        href="{{ route('service.show', $service->slug) }}"
-                                        target="_blank"
-                                        class="btn btn-soft-info btn-icon btn-circle btn-sm"
-                                        title="View"
+                                        href="{{ route('service.edit', $service->id) }}?lang=ar"
+                                        class="btn btn-soft-warning btn-icon btn-circle btn-sm"
+                                        title="Edit Arabic"
                                     >
-                                        <i class="las la-eye"></i>
+                                        <i class="las la-language"></i>
                                     </a>
+
+                                    @if(Route::has('service.show'))
+                                        <a
+                                            href="{{ route('service.show', $service->slug) }}"
+                                            target="_blank"
+                                            class="btn btn-soft-info btn-icon btn-circle btn-sm"
+                                            title="View"
+                                        >
+                                            <i class="las la-eye"></i>
+                                        </a>
+                                    @endif
 
                                     <form
                                         action="{{ route('service.destroy', $service->id) }}"

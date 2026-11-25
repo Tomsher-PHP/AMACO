@@ -135,7 +135,7 @@ class RoleAndPermissionSeeder extends Seeder
             'model_id' => $user->id,
         ]);
 
-        // 6. Default Language
+        // 6. Default Languages
         DB::table('languages')->updateOrInsert(
             ['id' => 1],
             [
@@ -143,6 +143,19 @@ class RoleAndPermissionSeeder extends Seeder
                 'code' => 'en',
                 'app_lang_code' => 'en',
                 'rtl' => 0,
+                'status' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
+
+        DB::table('languages')->updateOrInsert(
+            ['id' => 2],
+            [
+                'name' => 'Arabic',
+                'code' => 'ar',
+                'app_lang_code' => 'ar',
+                'rtl' => 1,
                 'status' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),

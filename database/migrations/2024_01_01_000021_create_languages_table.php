@@ -22,14 +22,26 @@ return new class extends Migration
         });
 
         DB::table('languages')->insert([
-            'id' => 1,
-            'name' => 'English',
-            'code' => 'en',
-            'app_lang_code' => 'en',
-            'rtl' => 0,
-            'status' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
+            [
+                'id' => 1,
+                'name' => 'English',
+                'code' => 'en',
+                'app_lang_code' => 'en',
+                'rtl' => 0,
+                'status' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'id' => 2,
+                'name' => 'Arabic',
+                'code' => 'ar',
+                'app_lang_code' => 'ar',
+                'rtl' => 1,
+                'status' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 

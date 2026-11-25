@@ -47,6 +47,16 @@ class SubsidiaryCompany extends Model
         return $this->hasMany(SubsidiaryEnquiry::class);
     }
 
+    public function servicesList()
+    {
+        return $this->belongsToMany(
+            Service::class,
+            'service_subsidiaries',
+            'subsidiary_company_id',
+            'service_id'
+        );
+    }
+
     public function scopePublished($query)
     {
         return $query->where('status', 'published');

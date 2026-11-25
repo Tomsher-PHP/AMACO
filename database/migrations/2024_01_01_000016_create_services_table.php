@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('subsidiary_company_id')->nullable()->index();
             $table->string('name', 191);
             $table->string('slug', 191)->unique();
+            $table->string('title', 255)->nullable();
             $table->text('short_description')->nullable();
             $table->longText('description')->nullable();
             $table->string('image', 191)->nullable();
