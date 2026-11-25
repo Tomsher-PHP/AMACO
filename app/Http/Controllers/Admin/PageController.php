@@ -111,12 +111,12 @@ class PageController extends Controller
 
             $page_translation->save();
 
-            flash(translate('New page has been created successfully'))->success();
+            flash('New page has been created successfully')->success();
 
             return redirect()->route('website.pages');
         }
 
-        flash(translate('Slug has been used already'))->warning();
+        flash('Slug has been used already')->warning();
 
         return back();
     }
@@ -488,7 +488,7 @@ class PageController extends Controller
             $page_translation->delete();
         }
         if(Page::destroy($id)){
-            flash(translate('Page has been deleted successfully'))->success();
+            flash('Page has been deleted successfully')->success();
             return redirect()->back();
         }
         return back();

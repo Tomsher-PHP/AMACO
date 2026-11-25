@@ -10,7 +10,7 @@
 
         <div class="col-md-6 text-md-right">
             <a href="{{ route('service.create') }}"
-               class="btn btn-primary">
+               class="btn btn-primary btn-sm">
                 <i class="las la-plus"></i>
                 Add New Service
             </a>
@@ -222,7 +222,7 @@
                 </p>
 
                 <a href="{{ route('service.create') }}"
-                   class="btn btn-primary">
+                   class="btn btn-primary btn-sm">
                     Add New Service
                 </a>
 

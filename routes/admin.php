@@ -130,6 +130,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/blog/store/', [BlogController::class, 'store'])->name('blog.store');
     Route::get('/blog/edit/{id}', [BlogController::class, 'edit'])->name('blog.edit');
     Route::post('/blog/update/{id}', [BlogController::class, 'update'])->name('blog.update');
+    Route::put('/blog/update/{id}', [BlogController::class, 'update']);
     Route::post('/blog/status', [BlogController::class, 'updateStatus'])->name('blog.status');
     Route::get('/blog/delete/{id}', [BlogController::class, 'destroy'])->name('blog.delete');
 

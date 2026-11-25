@@ -57,7 +57,7 @@ class ReviewController extends Controller
         }
         $product->save();
 
-        flash(translate('Review has been submitted successfully'))->success();
+        flash('Review has been submitted successfully')->success();
         return back();
     }
 
