@@ -41,6 +41,27 @@ class JobVacancy extends Model
         return $this->hasMany(JobApplication::class);
     }
 
+    public function job_vacancy_translations(): HasMany
+    {
+        return $this->hasMany(JobVacancyTranslation::class);
+    }
+
+    public function getTranslation($field = '', $lang = null)
+    {
+        $lang = $lang ?: app()->getLocale();
+        $translations = $this->relationLoaded('job_vacancy_translations')
+            ? $this->job_vacancy_translations
+            : $this->job_vacancy_translations()->get();
+
+        $translation = $translations->where('lang', $lang)->first();
+
+        if ($translation && !empty($translation->$field)) {
+            return $translation->$field;
+        }
+
+        return $this->$field;
+    }
+
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
@@ -62,6 +83,10 @@ class JobVacancy extends Model
 
     protected static function booted(): void
     {
+        static::deleting(function (JobVacancy $vacancy) {
+            $vacancy->job_vacancy_translations()->delete();
+        });
+
         static::creating(function (JobVacancy $vacancy) {
             if (blank($vacancy->slug)) {
                 $vacancy->slug = static::generateUniqueSlug($vacancy->title);
