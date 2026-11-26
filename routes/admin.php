@@ -68,6 +68,10 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/header', [WebsiteController::class, 'header'])->name('website.header');
         Route::get('/appearance', [WebsiteController::class, 'appearance'])->name('website.appearance');
+        Route::get('/frontend-labels', [WebsiteController::class, 'frontendLabels'])->name('website.frontend_labels');
+        Route::post('/frontend-labels', [WebsiteController::class, 'updateFrontendLabels'])->name('website.frontend_labels.update');
+        Route::get('/frontend-labels/destroy/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.delete');
+        Route::delete('/frontend-labels/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.destroy');
 
         Route::post('/home-slider/update-status', [HomeSliderController::class, 'updateStatus'])->name('home-slider.update-status');
         Route::get('/home-slider/delete/{id}', [HomeSliderController::class, 'destroy'])->name('home-slider.delete');

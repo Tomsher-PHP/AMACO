@@ -62,11 +62,78 @@ if (!function_exists('getFileBaseURL')) {
 if (!function_exists('get_setting')) {
     function get_setting($key, $default = null, $lang = null)
     {
-        $settings = Cache::remember('business_settings', 86400, function () {
+        $lang = $lang ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
+
+        // 1. Check cached settings for requested language
+        $settings = Cache::remember('business_settings_' . $lang, 86400, function () use ($lang) {
+            $specific = BusinessSetting::where('lang', $lang)->pluck('value', 'type')->toArray();
+            $general = BusinessSetting::whereNull('lang')->orWhere('lang', '')->pluck('value', 'type')->toArray();
+            return array_merge($general, $specific);
+        });
+
+        if (isset($settings[$key]) && $settings[$key] !== null && $settings[$key] !== '') {
+            return $settings[$key];
+        }
+
+        // 2. Fallback to English if requested language value is missing
+        if ($lang !== 'en') {
+            $enSettings = Cache::remember('business_settings_en', 86400, function () {
+                $specific = BusinessSetting::where('lang', 'en')->pluck('value', 'type')->toArray();
+                $general = BusinessSetting::whereNull('lang')->orWhere('lang', '')->pluck('value', 'type')->toArray();
+                return array_merge($general, $specific);
+            });
+
+            if (isset($enSettings[$key]) && $enSettings[$key] !== null && $enSettings[$key] !== '') {
+                return $enSettings[$key];
+            }
+        }
+
+        // 3. Fallback to legacy un-languaged settings cache
+        $legacy = Cache::remember('business_settings', 86400, function () {
             return BusinessSetting::pluck('value', 'type')->toArray();
         });
 
-        return $settings[$key] ?? $default;
+        return $legacy[$key] ?? $default;
+    }
+}
+
+if (!function_exists('frontend_label')) {
+    /**
+     * Get a localized frontend label with fallback.
+     *
+     * @param string $key
+     * @param string|null $default
+     * @param string|null $lang
+     * @return string
+     */
+    function frontend_label(string $key, ?string $default = null, ?string $lang = null): string
+    {
+        $lang = $lang ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
+        $settingKey = 'fl_' . $key;
+
+        // Check if value is saved in database
+        $value = get_setting($settingKey, null, $lang);
+
+        if ($value !== null && $value !== '') {
+            return (string) $value;
+        }
+
+        // Check configured defaults in config/frontend_labels.php
+        $configured = config('frontend_labels.' . $key);
+        if (is_array($configured)) {
+            if ($lang === 'ar') {
+                $valAr = $configured['ar'] ?? $configured['default_ar'] ?? null;
+                if (!empty($valAr)) {
+                    return (string) $valAr;
+                }
+            }
+            $valEn = $configured['en'] ?? $configured['default_en'] ?? null;
+            if (!empty($valEn)) {
+                return (string) $valEn;
+            }
+        }
+
+        return (string) ($default ?? $key);
     }
 }
 

@@ -34,7 +34,7 @@
     @else
         <div class="w-full text-center py-[60px]">
             <p class="text-gray-400 text-[16px]">
-                No news & updates available.
+                {{ frontend_label('msg_no_news', 'No news & updates available.') }}
             </p>
         </div>
     @endif

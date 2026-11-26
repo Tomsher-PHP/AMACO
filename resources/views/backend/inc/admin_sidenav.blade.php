@@ -175,7 +175,7 @@
 
                 @canany(['website_setup'])
                     <li class="aiz-side-nav-item">
-                        <a href="#" class="aiz-side-nav-link {{ areActiveRoutes(['website.footer', 'website.header', 'banners.*']) }}">
+                        <a href="#" class="aiz-side-nav-link {{ areActiveRoutes(['website.footer', 'website.header', 'website.frontend_labels', 'banners.*']) }}">
                             <i class="las la-desktop aiz-side-nav-icon  fs-16"></i>
                             <span class="aiz-side-nav-text">Website Setup</span>
                             <span class="aiz-side-nav-arrow"></span>
@@ -208,6 +208,12 @@
                             <li class="aiz-side-nav-item">
                                 <a href="{{ route('website.pages') }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.pages', 'custom-pages.create', 'custom-pages.edit']) }}">
                                     <span class="aiz-side-nav-text">Pages</span>
+                                </a>
+                            </li>
+
+                            <li class="aiz-side-nav-item">
+                                <a href="{{ route('website.frontend_labels') }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.frontend_labels']) }}">
+                                    <span class="aiz-side-nav-text">Frontend Labels</span>
                                 </a>
                             </li>
 
