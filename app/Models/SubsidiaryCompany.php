@@ -31,16 +31,13 @@ class SubsidiaryCompany extends Model
         'created_by',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'services' => 'array',
-            'highlights' => 'array',
-            'documents' => 'array',
-            'enquiry_enabled' => 'boolean',
-            'sort_order' => 'integer',
-        ];
-    }
+    protected $casts = [
+        'services' => 'array',
+        'highlights' => 'array',
+        'documents' => 'array',
+        'enquiry_enabled' => 'boolean',
+        'sort_order' => 'integer',
+    ];
 
     public function enquiries(): HasMany
     {

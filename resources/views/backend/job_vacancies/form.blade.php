@@ -469,7 +469,7 @@
                         type="date"
                         name="application_deadline"
                         class="form-control"
-                        value="{{ old('application_deadline', $vacancy->application_deadline?->format('Y-m-d')) }}"
+                        value="{{ old('application_deadline', $vacancy->application_deadline ? date('Y-m-d', strtotime($vacancy->application_deadline)) : '') }}"
                     >
                     @error('application_deadline')
                         <small class="text-danger d-block">{{ $message }}</small>

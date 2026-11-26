@@ -27,14 +27,11 @@ class JobVacancy extends Model
         'created_by',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'application_deadline' => 'date',
-            'published_at' => 'datetime',
-            'is_featured' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'application_deadline' => 'date',
+        'published_at' => 'datetime',
+        'is_featured' => 'boolean',
+    ];
 
     public function applications(): HasMany
     {
