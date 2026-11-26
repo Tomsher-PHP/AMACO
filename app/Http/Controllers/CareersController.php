@@ -12,7 +12,6 @@ class CareersController extends Controller
     public function index()
     {
         $vacancies = JobVacancy::published()
-            ->orderByDesc('is_featured')
             ->orderByDesc('published_at')
             ->paginate(10);
 

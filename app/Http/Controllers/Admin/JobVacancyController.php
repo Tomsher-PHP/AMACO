@@ -234,7 +234,6 @@ class JobVacancyController extends Controller
             'salary_range' => ['nullable', 'string', 'max:255'],
             'application_deadline' => ['nullable', 'date'],
 
-            'is_featured' => ['nullable', 'boolean'],
             'status' => [
                 'required',
                 Rule::in(['draft', 'published', 'closed']),

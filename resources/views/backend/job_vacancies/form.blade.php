@@ -461,7 +461,7 @@
                 </div>
 
                 {{-- Application Deadline --}}
-                <div class="form-group">
+                <div class="form-group mb-0">
                     <label class="form-label font-weight-medium">
                         Application Deadline
                     </label>
@@ -474,22 +474,6 @@
                     @error('application_deadline')
                         <small class="text-danger d-block">{{ $message }}</small>
                     @enderror
-                </div>
-
-                {{-- Feature this vacancy --}}
-                <div class="form-group mb-0">
-                    <div class="d-flex align-items-center">
-                        <label class="aiz-switch aiz-switch-success mb-0 mr-2">
-                            <input
-                                type="checkbox"
-                                name="is_featured"
-                                value="1"
-                                @checked(old('is_featured', $vacancy->is_featured))
-                            >
-                            <span class="slider round"></span>
-                        </label>
-                        <span class="font-weight-medium">Feature this Vacancy</span>
-                    </div>
                 </div>
 
             </div>

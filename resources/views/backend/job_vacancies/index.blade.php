@@ -118,10 +118,6 @@
                                 @else
                                     <span class="badge badge-inline badge-danger">{{ __('Closed') }}</span>
                                 @endif
-
-                                @if($vacancy->is_featured)
-                                    <span class="badge badge-inline badge-primary mt-1 d-block">{{ __('Featured') }}</span>
-                                @endif
                             </td>
                             <td class="text-center align-middle">
                                 @if($vacancy->applications_count > 0)
