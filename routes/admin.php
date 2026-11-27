@@ -71,7 +71,7 @@ Route::group(['middleware' => ['auth']], function () {
         Route::get('/frontend-labels/destroy/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.delete');
         Route::delete('/frontend-labels/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.destroy');
 
-        Route::resource('custom-pages', PageController::class);
+        Route::resource('custom-pages', PageController::class)->except(['edit', 'destroy']);
         Route::get('/pages', [PageController::class, 'index'])->name('website.pages');
         Route::get('/custom-pages/edit/{id}', [PageController::class, 'edit'])->name('custom-pages.edit');
         Route::get('/custom-pages/destroy/{id}', [PageController::class, 'destroy'])->name('custom-pages.destroy');

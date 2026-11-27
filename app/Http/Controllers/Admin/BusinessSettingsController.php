@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\BusinessSetting;
 use App\Models\Page;
-use App\Models\PageTranslation;
 use Artisan;
 use DB;
 // use CoreComponentRepository;
