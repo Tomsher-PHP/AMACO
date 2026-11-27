@@ -24,7 +24,6 @@ class AdminController extends Controller
             'categoriesTree',
             'header_categories',
             'header_brands',
-            'homeSlider',
             'home_categories',
             'home_products',
             'home_products',

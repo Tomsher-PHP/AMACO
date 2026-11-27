@@ -7,7 +7,6 @@ use App\Http\Controllers\Admin\Bannercontroller;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\BusinessSettingsController;
 use App\Http\Controllers\Admin\FaqCategoryController;
-use App\Http\Controllers\Admin\HomeSliderController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\NotificationController;
@@ -72,11 +71,6 @@ Route::group(['middleware' => ['auth']], function () {
         Route::post('/frontend-labels', [WebsiteController::class, 'updateFrontendLabels'])->name('website.frontend_labels.update');
         Route::get('/frontend-labels/destroy/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.delete');
         Route::delete('/frontend-labels/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.destroy');
-
-        Route::post('/home-slider/update-status', [HomeSliderController::class, 'updateStatus'])->name('home-slider.update-status');
-        Route::get('/home-slider/delete/{id}', [HomeSliderController::class, 'destroy'])->name('home-slider.delete');
-        Route::resource('home-slider', HomeSliderController::class);
-
 
         Route::resource('custom-pages', PageController::class);
         Route::get('/pages', [PageController::class, 'index'])->name('website.pages');

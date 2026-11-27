@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use App\Models\Blog;
 use App\Models\Contacts;
-use App\Models\HomeSlider;
 use App\Models\Page;
 use App\Models\PageTranslation;
 use App\Models\Service;
@@ -166,10 +165,6 @@ class PageController extends Controller
 
 
 
-            $sliders = HomeSlider::where('status', 1)
-                ->orderBy('sort_order', 'asc')
-                ->get();
-
             $banners = Banner::where('status', 1)
                 ->orderBy('name', 'asc')
                 ->get();
@@ -185,7 +180,6 @@ class PageController extends Controller
                     'services',
                     'lang',
                     'page_id',
-                    'sliders',
                     'banners',
                     'subsidiary',
                     'faqCategories'

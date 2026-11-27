@@ -27,39 +27,39 @@
             <input type="hidden" name="type" value="{{ $page->slug }}">
 
             {{-- ============================================================
-                HEADER BANNER / SLIDERS
+                HEADER BANNERS
             ============================================================ --}}
             <div class="card">
                 <div class="card-header">
-                    <h5 class="mb-0 h6">Header Banner / Sliders</h5>
+                    <h5 class="mb-0 h6">Header Banners</h5>
                 </div>
 
                 <div class="card-body">
 
                     <div class="form-group row">
                         <label class="col-md-3 col-form-label">
-                            Select Sliders
+                            Select Banners
                         </label>
 
                         <div class="col-md-9">
 
                             <select
-                                name="slider_ids[]"
+                                name="home_banners[]"
                                 class="form-control aiz-selectpicker"
                                 multiple
                                 data-live-search="true"
                                 data-selected-text-format="count > 3"
-                                title="Select sliders"
+                                title="Select banners"
                             >
 
-                                @foreach($sliders as $slider)
+                                @foreach($banners as $banner)
 
                                     <option
-                                        value="{{ $slider->id }}"
-                                        {{ in_array($slider->id, $homeSettings['slider_ids'] ?? []) ? 'selected' : '' }}
+                                        value="{{ $banner->id }}"
+                                        {{ in_array($banner->id, $homeSettings['home_banners'] ?? ($homeSettings['slider_ids'] ?? [])) ? 'selected' : '' }}
                                     >
-                                        {{ $slider->title }}
-                                        ({{ ucfirst($slider->type) }})
+                                        {{ $banner->name ?: $banner->title }}
+                                        ({{ ucfirst($banner->banner_type) }})
                                     </option>
 
                                 @endforeach
@@ -67,8 +67,8 @@
                             </select>
 
                             <small class="text-muted">
-                                Select multiple active sliders to display in the homepage header banner.
-                                Slider content such as image/video, title and buttons is managed from Slider Management.
+                                Select multiple active banners to display in the homepage header banner.
+                                Banner content is managed from Banners.
                             </small>
 
                         </div>

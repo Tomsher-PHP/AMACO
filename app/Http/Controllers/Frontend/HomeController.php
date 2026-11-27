@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Banner;
-use App\Models\HomeSlider;
 use App\Models\Page;
 use App\Models\Testimonials;
 use App\Models\Upload;
@@ -67,17 +66,6 @@ class HomeController extends Controller
 
         $this->loadSEO($seoContents);
 
-        // Fetch the sliders data
-        $slider_ids = $page_content['home_slider'] ?? [];
-        $sliders = collect();
-        if (!empty($slider_ids)) {
-            $sliders = HomeSlider::with(['mainImage', 'mobileImage', 'mainVideo', 'mobileVideo'])
-                ->whereIn('id', $slider_ids)
-                ->where('status', 1)
-                ->orderByRaw("FIELD(id," . implode(',', $slider_ids) . ")")
-                ->get();
-        }
-
         // Fetch the banners data
         $banner_ids = $page_content['home_banners'] ?? [];
         $banners = collect();
@@ -136,7 +124,7 @@ class HomeController extends Controller
         $footerUploads = Upload::whereIn('id', $footerImageIds)->get()->keyBy('id');
 
 
-        return view('frontend.home', compact('page_content', 'sliders', 'banners','middleBanners', 'middleFullBanners', 'testimonialsText', 'testimonialsVideo','homePageFooters', 'footerUploads'));
+        return view('frontend.home', compact('page_content', 'banners', 'middleBanners', 'middleFullBanners', 'testimonialsText', 'testimonialsVideo', 'homePageFooters', 'footerUploads'));
     }
 
     public function about()
