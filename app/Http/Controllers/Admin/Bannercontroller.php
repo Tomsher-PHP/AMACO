@@ -150,13 +150,17 @@ class Bannercontroller extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request  $request
+     * @param  mixed  $banner
      * @return \Illuminate\Http\Response
      */
-    public function edit(Request $request, $id)
+    public function edit(Request $request, $banner)
     {
         $lang = $request->lang ?: 'en';
-        $banner = Banner::with(['mainImage', 'mobileImage', 'mainVideo', 'mobileVideo', 'banner_translations'])->findOrFail($id);
+        if (!($banner instanceof Banner)) {
+            $banner = Banner::findOrFail($banner);
+        }
+        $banner->loadMissing(['mainImage', 'mobileImage', 'mainVideo', 'mobileVideo', 'banner_translations']);
         return view('backend.banners.edit', compact('banner', 'lang'));
     }
 
@@ -164,10 +168,10 @@ class Bannercontroller extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  mixed  $banner
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $banner)
     {
         $rules = [
             'name' => 'required',
@@ -191,7 +195,9 @@ class Bannercontroller extends Controller
             'link_ref_id.required_if' => "Please select an option",
         ]);
 
-        $banner = Banner::findOrFail($id);
+        if (!($banner instanceof Banner)) {
+            $banner = Banner::findOrFail($banner);
+        }
 
         $bannerType = $request->input('banner_type', 'image');
         $videoType  = 'vimeo';

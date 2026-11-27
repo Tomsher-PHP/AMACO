@@ -55,7 +55,6 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/banners/get_form', [Bannercontroller::class, 'get_form'])->name('banners.get_form');
     Route::get('/banners/destroy/{banner}', [Bannercontroller::class, 'destroy'])->name('banners.destroy');
     Route::resource('banners', Bannercontroller::class)->except(['show', 'destroy']);
-    Route::get('/banners/edit/{id}', [Bannercontroller::class, 'edit'])->name('banners.edit');
 
     Route::get('/enquiries-contact', [PageController::class, 'enquiries'])->name('enquiries.contact');
     // website setting

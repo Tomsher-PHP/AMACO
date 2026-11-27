@@ -50,7 +50,7 @@
                                         {{ $key + 1 + ($banners->currentPage() - 1) * $banners->perPage() }}
                                     </td>
                                     <td class="align-middle">
-                                        <div class="d-flex align-items-center mb-1">
+                                        <div class="d-flex align-items-center">
                                             <span class="font-weight-bold text-dark mr-2">{{ $banner->name }}</span>
                                             @if($banner->banner_type === 'video')
                                                 <span class="badge badge-inline badge-pill badge-primary small"><i class="las la-video mr-1"></i>{{ __('Video') }}</span>
@@ -127,7 +127,7 @@
                                     <td class="text-right align-middle">
                                         <a
                                             class="btn btn-soft-primary btn-sm btn-icon btn-circle mr-1"
-                                            href="{{ route('banners.edit', ['id' => $banner->id]) }}"
+                                            href="{{ route('banners.edit', $banner) }}"
                                             title="{{ __('Edit') }}"
                                         >
                                             <i class="las la-edit"></i>
