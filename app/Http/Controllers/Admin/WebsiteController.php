@@ -187,9 +187,8 @@ class WebsiteController extends Controller
 	}
 	public function footer(Request $request)
 	{
-		$lang = $request->lang;
-		$categories = Category::where('is_active',1)->with('childrenCategories')->get();
-		return view('backend.website_settings.footer', compact('lang','categories'));
+		$lang = $request->lang ?? 'en';
+		return view('backend.website_settings.footer', compact('lang'));
 	}
 	public function pages(Request $request)
 	{

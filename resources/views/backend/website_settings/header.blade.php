@@ -9,7 +9,7 @@
             <p class="text-muted mb-0">Manage header logo and slide-out navigation drawer contents</p>
         </div>
         <div class="col-auto">
-            <button type="button" onclick="document.getElementById('header-settings-form').submit();" class="btn btn-primary" style="background-color: #bd9d54; border-color: #bd9d54;">
+            <button type="button" onclick="document.getElementById('header-settings-form').submit();" class="btn btn-sm btn-primary" style="background-color: #bd9d54; border-color: #bd9d54;">
                 <i class="las la-save mr-1"></i> Save Settings
             </button>
         </div>
@@ -70,7 +70,7 @@
             </div>
 
             {{-- Section 3: Contact & Top Bar Info --}}
-            <div class="card shadow-sm border-0 mb-4">
+            <div class="card shadow-sm border-0 mb-4 d-none">
                 <div class="card-header bg-white border-bottom py-3">
                     <h6 class="mb-0 font-weight-bold text-dark d-flex align-items-center">
                         <i class="las la-phone text-primary mr-2 font-size-18" style="color: #bd9d54 !important;"></i>
@@ -118,7 +118,7 @@
                             <a class="nav-link active" data-toggle="pill" href="#drawer_en" role="tab">English</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" data-toggle="pill" href="#drawer_ar" role="tab">العربية</a>
+                            <a class="nav-link" data-toggle="pill" href="#drawer_ar" role="tab">Arabic</a>
                         </li>
                     </ul>
                 </div>
@@ -205,7 +205,7 @@
 
             {{-- Action Button Card --}}
             <div class="text-right mb-4">
-                <button type="submit" class="btn btn-primary btn-lg shadow-sm font-weight-bold px-4" style="background-color: #bd9d54; border-color: #bd9d54;">
+                <button type="submit" class="btn btn-sm btn-primary shadow-sm font-weight-bold px-4" style="background-color: #bd9d54; border-color: #bd9d54;">
                     <i class="las la-save mr-1"></i> Save Header Settings
                 </button>
             </div>
