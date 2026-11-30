@@ -907,6 +907,379 @@
                     </div>
                 </div>
 
+                {{-- ============================================================
+                    4. MISSION, VISION, VALUES & CONCRETE SOLUTIONS SECTION
+                ============================================================ --}}
+                @php
+                    $rawTabs = $settings['tabs'] ?? [];
+                    if (empty($rawTabs) || !is_array($rawTabs)) {
+                        $rawTabs = [
+                            [
+                                'tab_title' => $settings['mission_tab_title'] ?? 'MISSION',
+                                'ar_tab_title' => $settings['ar_mission_tab_title'] ?? 'الرسالة',
+                                'title' => $settings['mission_title'] ?? 'Why We Exist?',
+                                'ar_title' => $settings['ar_mission_title'] ?? 'لماذا نحن هنا؟',
+                                'description' => $settings['mission_description'] ?? 'Our mission is to help individuals and corporations to determine and achieve their financial and fund raising goals through a comprehensive financial management process. Our role is that of an independent and trusted financial counselor, providing personalized service with uncompromising integrity.',
+                                'ar_description' => $settings['ar_mission_description'] ?? 'تتمثل مهمتنا في مساعدة الأفراد والشركات على تحديد وتحقيق أهدافهم المالية وتطلعاتهم في زيادة رأس المال من خلال عملية إدارة مالية شاملة. إن دورنا هو دور المستشار المالي المستقل والموثوق، حيث نقدم خدمات مخصصة بنزاهة لا تهاون فيها.',
+                                'icon' => $settings['mission_icon'] ?? null,
+                                'image' => $settings['mission_image'] ?? null,
+                            ],
+                            [
+                                'tab_title' => $settings['vision_tab_title'] ?? 'VISION',
+                                'ar_tab_title' => $settings['ar_vision_tab_title'] ?? 'الرؤية',
+                                'title' => $settings['vision_title'] ?? 'Where We Are Headed',
+                                'ar_title' => $settings['ar_vision_title'] ?? 'إلى أين نتجه؟',
+                                'description' => $settings['vision_description'] ?? 'To be a pioneering and internationally recognized investment leader, establishing benchmarks for excellence, innovative financial stewardship, and sustainable wealth creation across industries.',
+                                'ar_description' => $settings['ar_vision_description'] ?? 'أن نكون رواداً استثماريين معترفاً بنا إقليمياً ودولياً، نضع معايير جديدة للتميز والإشراف المالي المبتكر وخلق ثروات مستدامة عبر مختلف القطاعات الصناعية والتجارية.',
+                                'icon' => $settings['vision_icon'] ?? null,
+                                'image' => $settings['vision_image'] ?? null,
+                            ],
+                            [
+                                'tab_title' => $settings['values_tab_title'] ?? 'VALUES',
+                                'ar_tab_title' => $settings['ar_values_tab_title'] ?? 'القيم',
+                                'title' => $settings['values_title'] ?? 'What Guides Us',
+                                'ar_title' => $settings['ar_values_title'] ?? 'قيمنا ومبادئنا',
+                                'description' => $settings['values_description'] ?? 'Integrity, transparency, continuous innovation, and client-centric commitment form the core pillars that guide our every strategic decision and long-term partnership.',
+                                'ar_description' => $settings['ar_values_description'] ?? 'النزاهة والشفافية والابتكار المستمر والالتزام الذي يضع العميل في المقام الأول، تشكل الركائز الأساسية التي توجه كافة قراراتنا الاستراتيجية وشراكاتنا طويلة الأجل.',
+                                'icon' => $settings['values_icon'] ?? null,
+                                'image' => $settings['values_image'] ?? null,
+                            ],
+                        ];
+                    }
+                @endphp
+
+                <div class="card mb-4 shadow-sm border">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0 h6 font-weight-bold">
+                                <i class="las la-bullseye mr-1 text-primary"></i> {{ __('Mission, Vision, Values & Solutions Section') }}
+                            </h5>
+                            <small class="text-muted">{{ __('Section title, concrete solutions overview, and dynamic Mission/Vision/Values tabs') }}</small>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary font-weight-bold" onclick="addNewTabItem()">
+                            <i class="las la-plus mr-1"></i> {{ __('Add New Tab') }}
+                        </button>
+                    </div>
+
+                    <div class="card-body">
+
+                        {{-- Section Top Heading & Solutions Intro (with Language Switcher) --}}
+                        <div class="card mb-4 shadow-none border">
+                            <div class="card-header bg-soft-secondary py-2 px-3">
+                                <h6 class="mb-0 font-weight-bold text-dark small text-uppercase">
+                                    <i class="las la-heading mr-1 text-primary"></i> {{ __('Section Top Header & Solutions Description') }}
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                {{-- Language Switcher for Header --}}
+                                <div class="card mb-3 shadow-none border">
+                                    <div class="card-header p-2 bg-light">
+                                        <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="aboutMvvHeaderLangTabs" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" id="about-mvv-header-en-tab" data-toggle="tab" href="#about-mvv-header-tab-en" role="tab" aria-controls="about-mvv-header-tab-en" aria-selected="true">
+                                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                                    <span>{{ __('English Content') }}</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="about-mvv-header-ar-tab" data-toggle="tab" href="#about-mvv-header-tab-ar" role="tab" aria-controls="about-mvv-header-tab-ar" aria-selected="false">
+                                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                                    <span>{{ __('Arabic Content') }}</span>
+                                                    @if(!empty($settings['ar_mvv_section_title']) || !empty($settings['ar_mvv_section_description']))
+                                                        <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                                    @else
+                                                        <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                                    @endif
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content">
+                                    {{-- ENGLISH TAB --}}
+                                    <div class="tab-pane fade show active" id="about-mvv-header-tab-en" role="tabpanel">
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Section Title') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="mvv_section_title"
+                                                    value="{{ $settings['mvv_section_title'] ?? 'Building Strong Foundations with Quality Concrete Solutions' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. Building Strong Foundations with Quality Concrete Solutions') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Intro Description') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="mvv_section_description"
+                                                    rows="6"
+                                                    class="form-control"
+                                                    placeholder="{{ __('Enter overview of concrete solutions and infrastructure...') }}"
+                                                >{{ $settings['mvv_section_description'] ?? "Amaco Concrete Industries LLC was established in 2021 , our factory located in Khia5-14 A-8 Khalifa Port and Industrial zone , ABU Dhabi .\n\nOur vision to be a leading supplier of all types of Ready-mix concrete and cement based plastering materials. We use the latest Technology and equipment ,and our experienced personnel have expertise in all concrete-related services, from production to final product placing.\n\nAmaco Concrete Industries has consolidated its position in the demanding construction market through a strong and integrated supply chain.\n\nAmaco Concrete Industries is certified in accordance with ISO 9001:2015, ISO 14001:2015 & OHSAS 45001:2018 later on with other affiliations in the process of distinguishing our establishment throughout its middle east planned operations." }}</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- ARABIC TAB --}}
+                                    <div class="tab-pane fade" id="about-mvv-header-tab-ar" role="tabpanel">
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Section Title (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_mvv_section_title"
+                                                    value="{{ $settings['ar_mvv_section_title'] ?? 'بناء أسس متينة بحلول خرسانية فائقة الجودة' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Section Title in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Intro Description (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="ar_mvv_section_description"
+                                                    rows="6"
+                                                    class="form-control text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Intro description in Arabic') }}"
+                                                >{{ $settings['ar_mvv_section_description'] ?? "تأسست شركة أماكو للصناعات الخرسانية ذ.م.م في عام 2021، ويقع مصنعنا في منطقة ميناء خليفة والمنطقة الصناعية (كيزاد) في أبوظبي.\n\nتتمثل رؤيتنا في أن نكون المورد الرائد لكافة أنواع الخرسانة الجاهزة ومواد اللياسة والتشطيبات الإسمنتية. نعتمد أحدث التقنيات والمعدات المتطورة، ويمتلك كادرنا المتخصص خبرات واسعة في كافة الخدمات المتعلقة بالخرسانة، بدءاً من مراحل الإنتاج وحتى الصب النهائي في مواقع المشاريع.\n\nرسخت أماكو للصناعات الخرسانية مكانتها القوية في سوق الإنشاءات المتنامي بفضل سلسلة إمداد متكاملة وعالية الكفاءة.\n\nالشركة حاصلة على شهادات الآيزو ISO 9001:2015 وISO 14001:2015 وOHSAS 45001:2018، إلى جانب اعتمادات مهنية متميزة تؤكد ريادتنا في جميع عملياتنا التشغيلية والتوسعية في منطقة الشرق الأوسط." }}</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Dynamic Tabs Container --}}
+                        <div id="dynamicTabsContainer">
+                            @foreach($rawTabs as $index => $tabItem)
+                                <div class="card border mb-3 tab-item-card shadow-none" data-tab-index="{{ $index }}">
+                                    <div class="card-header bg-soft-secondary py-2 px-3 d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <span class="badge badge-primary mr-2 tab-number-badge">#{{ $index + 1 }}</span>
+                                            <span class="font-weight-bold text-dark tab-display-title">
+                                                {{ !empty($tabItem['tab_title']) ? $tabItem['tab_title'] : __('Tab') . ' #' . ($index + 1) }}
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <button type="button" class="btn btn-sm btn-outline-danger btn-icon" onclick="removeTabCard(this)" title="{{ __('Delete Tab') }}">
+                                                <i class="las la-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body">
+                                        {{-- Language Switcher for this Tab Item --}}
+                                        <div class="card mb-3 shadow-none border">
+                                            <div class="card-header p-2 bg-light">
+                                                <ul class="nav nav-pills nav-fill w-100 page-lang-nav" role="tablist">
+                                                    <li class="nav-item">
+                                                        <a class="nav-link active" data-toggle="tab" href="#tab-item-en-{{ $index }}" role="tab">
+                                                            <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                                            <span>{{ __('English Content') }}</span>
+                                                        </a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-toggle="tab" href="#tab-item-ar-{{ $index }}" role="tab">
+                                                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                                            <span>{{ __('Arabic Content') }}</span>
+                                                            @if(!empty($tabItem['ar_title']) || !empty($tabItem['ar_description']))
+                                                                <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                                            @else
+                                                                <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                                            @endif
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        {{-- Translatable Text Fields --}}
+                                        <div class="tab-content mb-4">
+                                            {{-- English Tab --}}
+                                            <div class="tab-pane fade show active" id="tab-item-en-{{ $index }}" role="tabpanel">
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Tab Label / Navigation Title') }}
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input
+                                                            type="text"
+                                                            name="tabs[{{ $index }}][tab_title]"
+                                                            value="{{ $tabItem['tab_title'] ?? '' }}"
+                                                            class="form-control form-control-sm tab-title-input"
+                                                            placeholder="{{ __('e.g. MISSION, VISION, VALUES, GOALS...') }}"
+                                                            oninput="updateTabHeaderTitle(this)"
+                                                        >
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Heading / Title') }}
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input
+                                                            type="text"
+                                                            name="tabs[{{ $index }}][title]"
+                                                            value="{{ $tabItem['title'] ?? '' }}"
+                                                            class="form-control form-control-sm"
+                                                            placeholder="{{ __('e.g. Why We Exist?') }}"
+                                                        >
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Description') }}
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <textarea
+                                                            name="tabs[{{ $index }}][description]"
+                                                            rows="4"
+                                                            class="form-control"
+                                                            placeholder="{{ __('Enter tab description text...') }}"
+                                                        >{{ $tabItem['description'] ?? '' }}</textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            {{-- Arabic Tab --}}
+                                            <div class="tab-pane fade" id="tab-item-ar-{{ $index }}" role="tabpanel">
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Tab Label / Navigation Title (Arabic)') }}
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input
+                                                            type="text"
+                                                            name="tabs[{{ $index }}][ar_tab_title]"
+                                                            value="{{ $tabItem['ar_tab_title'] ?? '' }}"
+                                                            class="form-control form-control-sm text-right"
+                                                            dir="rtl"
+                                                            placeholder="{{ __('Optional Arabic tab title') }}"
+                                                        >
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Heading / Title (Arabic)') }}
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <input
+                                                            type="text"
+                                                            name="tabs[{{ $index }}][ar_title]"
+                                                            value="{{ $tabItem['ar_title'] ?? '' }}"
+                                                            class="form-control form-control-sm text-right"
+                                                            dir="rtl"
+                                                            placeholder="{{ __('Optional Arabic heading') }}"
+                                                        >
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Description (Arabic)') }}
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <textarea
+                                                            name="tabs[{{ $index }}][ar_description]"
+                                                            rows="4"
+                                                            class="form-control text-right"
+                                                            dir="rtl"
+                                                            placeholder="{{ __('Optional Arabic description text...') }}"
+                                                        >{{ $tabItem['ar_description'] ?? '' }}</textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {{-- Media Configuration --}}
+                                        <div class="card shadow-none border bg-light mb-0">
+                                            <div class="card-header bg-white py-2 px-3">
+                                                <h6 class="mb-0 font-weight-bold text-muted small text-uppercase">
+                                                    <i class="las la-photo-video mr-1 text-primary"></i> {{ __('Tab Graphics & Visuals') }}
+                                                </h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="form-group row">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Tab Icon (Left Graphic)') }}
+                                                        <small class="d-block text-muted">{{ __('Recommended: SVG or PNG, approx 80x80 px') }}</small>
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                                            <div class="input-group-prepend">
+                                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                                            </div>
+                                                            <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                                            <input
+                                                                value="{{ $tabItem['icon'] ?? '' }}"
+                                                                type="hidden"
+                                                                name="tabs[{{ $index }}][icon]"
+                                                                class="selected-files"
+                                                            >
+                                                        </div>
+                                                        <div class="file-preview box sm"></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row mb-0">
+                                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                                        {{ __('Featured Image (Right Graphic)') }}
+                                                        <small class="d-block text-muted">{{ __('Recommended: High quality photo or graphic, approx 800x600 px') }}</small>
+                                                    </label>
+                                                    <div class="col-md-9">
+                                                        <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                                            <div class="input-group-prepend">
+                                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                                            </div>
+                                                            <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                                            <input
+                                                                value="{{ $tabItem['image'] ?? '' }}"
+                                                                type="hidden"
+                                                                name="tabs[{{ $index }}][image]"
+                                                                class="selected-files"
+                                                            >
+                                                        </div>
+                                                        <div class="file-preview box sm"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                    </div>
+                </div>
+
                 @include('backend.inc.page_seo', ['settings' => $settings])
 
 
@@ -1073,6 +1446,236 @@
                 </div>`;
             var $newElem = $(html);
             $('#dynamicCountersContainer').append($newElem);
+            $newElem.fadeIn(300);
+            if (typeof AIZ !== 'undefined' && AIZ.uploader) {
+                AIZ.uploader.initFor($newElem);
+            }
+        }
+
+        /*
+         * Dynamic Tabs Helper Functions
+         */
+        var nextTabIndex = {{ count($rawTabs) }};
+
+        function updateTabHeaderTitle(input) {
+            var $card = $(input).closest('.tab-item-card');
+            var val = $(input).val().trim();
+            var titleText = val ? val : '{{ __("Tab") }} #' + ($card.index() + 1);
+            $card.find('.tab-display-title').text(titleText);
+        }
+
+        function removeTabCard(btn) {
+            var $cards = $('#dynamicTabsContainer .tab-item-card');
+            if ($cards.length <= 1) {
+                AIZ.plugins.notify('warning', '{{ __("At least one tab item is required.") }}');
+                return;
+            }
+            $(btn).closest('.tab-item-card').slideUp(200, function() {
+                $(this).remove();
+                renumberTabs();
+            });
+        }
+
+        function renumberTabs() {
+            $('#dynamicTabsContainer .tab-item-card').each(function(idx) {
+                $(this).attr('data-tab-index', idx);
+                $(this).find('.tab-number-badge').text('#' + (idx + 1));
+                $(this).find('input[name*="[tab_title]"]').attr('name', 'tabs[' + idx + '][tab_title]');
+                $(this).find('input[name*="[ar_tab_title]"]').attr('name', 'tabs[' + idx + '][ar_tab_title]');
+                $(this).find('input[name*="[title]"]').attr('name', 'tabs[' + idx + '][title]');
+                $(this).find('input[name*="[ar_title]"]').attr('name', 'tabs[' + idx + '][ar_title]');
+                $(this).find('textarea[name*="[description]"]').attr('name', 'tabs[' + idx + '][description]');
+                $(this).find('textarea[name*="[ar_description]"]').attr('name', 'tabs[' + idx + '][ar_description]');
+                $(this).find('input[name*="[icon]"]').attr('name', 'tabs[' + idx + '][icon]');
+                $(this).find('input[name*="[image]"]').attr('name', 'tabs[' + idx + '][image]');
+            });
+        }
+
+        function addNewTabItem() {
+            var newIndex = nextTabIndex++;
+            var count = $('#dynamicTabsContainer .tab-item-card').length + 1;
+
+            var html = `
+                <div class="card border mb-3 tab-item-card shadow-none" data-tab-index="${newIndex}" style="display:none;">
+                    <div class="card-header bg-soft-secondary py-2 px-3 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <span class="badge badge-primary mr-2 tab-number-badge">#${count}</span>
+                            <span class="font-weight-bold text-dark tab-display-title">{{ __('New Tab') }} #${count}</span>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-sm btn-outline-danger btn-icon" onclick="removeTabCard(this)" title="{{ __('Delete Tab') }}">
+                                <i class="las la-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="card mb-3 shadow-none border">
+                            <div class="card-header p-2 bg-light">
+                                <ul class="nav nav-pills nav-fill w-100 page-lang-nav" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" data-toggle="tab" href="#tab-item-en-${newIndex}" role="tab">
+                                            <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                            <span>{{ __('English Content') }}</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" data-toggle="tab" href="#tab-item-ar-${newIndex}" role="tab">
+                                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                            <span>{{ __('Arabic Content') }}</span>
+                                            <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="tab-content mb-4">
+                            <div class="tab-pane fade show active" id="tab-item-en-${newIndex}" role="tabpanel">
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Tab Label / Navigation Title') }} <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <input
+                                            type="text"
+                                            name="tabs[${newIndex}][tab_title]"
+                                            value=""
+                                            class="form-control form-control-sm tab-title-input"
+                                            placeholder="{{ __('e.g. MISSION, VISION, VALUES, GOALS...') }}"
+                                            oninput="updateTabHeaderTitle(this)"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Heading / Title') }} <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <input
+                                            type="text"
+                                            name="tabs[${newIndex}][title]"
+                                            value=""
+                                            class="form-control form-control-sm"
+                                            placeholder="{{ __('e.g. Why We Exist?') }}"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Description') }} <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <textarea
+                                            name="tabs[${newIndex}][description]"
+                                            rows="4"
+                                            class="form-control"
+                                            placeholder="{{ __('Enter tab description text...') }}"
+                                        ></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="tab-item-ar-${newIndex}" role="tabpanel">
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Tab Label / Navigation Title (Arabic)') }}
+                                    </label>
+                                    <div class="col-md-9">
+                                        <input
+                                            type="text"
+                                            name="tabs[${newIndex}][ar_tab_title]"
+                                            value=""
+                                            class="form-control form-control-sm text-right"
+                                            dir="rtl"
+                                            placeholder="{{ __('Optional Arabic tab title') }}"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Heading / Title (Arabic)') }}
+                                    </label>
+                                    <div class="col-md-9">
+                                        <input
+                                            type="text"
+                                            name="tabs[${newIndex}][ar_title]"
+                                            value=""
+                                            class="form-control form-control-sm text-right"
+                                            dir="rtl"
+                                            placeholder="{{ __('Optional Arabic heading') }}"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Description (Arabic)') }}
+                                    </label>
+                                    <div class="col-md-9">
+                                        <textarea
+                                            name="tabs[${newIndex}][ar_description]"
+                                            rows="4"
+                                            class="form-control text-right"
+                                            dir="rtl"
+                                            placeholder="{{ __('Optional Arabic description text...') }}"
+                                        ></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-none border bg-light mb-0">
+                            <div class="card-header bg-white py-2 px-3">
+                                <h6 class="mb-0 font-weight-bold text-muted small text-uppercase">
+                                    <i class="las la-photo-video mr-1 text-primary"></i> {{ __('Tab Graphics & Visuals') }}
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Tab Icon (Left Graphic)') }}
+                                        <small class="d-block text-muted">{{ __('Recommended: SVG or PNG, approx 80x80 px') }}</small>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                            </div>
+                                            <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                            <input type="hidden" name="tabs[${newIndex}][icon]" class="selected-files">
+                                        </div>
+                                        <div class="file-preview box sm"></div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row mb-0">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        {{ __('Featured Image (Right Graphic)') }}
+                                        <small class="d-block text-muted">{{ __('Recommended: approx 800x600 px') }}</small>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                            </div>
+                                            <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                            <input type="hidden" name="tabs[${newIndex}][image]" class="selected-files">
+                                        </div>
+                                        <div class="file-preview box sm"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>`;
+
+            var $newElem = $(html);
+            $('#dynamicTabsContainer').append($newElem);
             $newElem.fadeIn(300);
             if (typeof AIZ !== 'undefined' && AIZ.uploader) {
                 AIZ.uploader.initFor($newElem);
