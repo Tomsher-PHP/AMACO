@@ -684,7 +684,7 @@
 
     {{-- Bottom Submit Action --}}
     <div class="text-right mb-5">
-        <button type="submit" class="btn btn-primary shadow-sm font-weight-bold px-4" style="background-color: #bd9d54; border-color: #bd9d54;">
+        <button type="submit" class="btn btn-sm btn-primary shadow-sm font-weight-bold px-4" style="background-color: #bd9d54; border-color: #bd9d54;">
             <i class="las la-save mr-1"></i> Save Footer Settings
         </button>
     </div>
