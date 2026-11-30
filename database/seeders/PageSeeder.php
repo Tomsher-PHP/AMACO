@@ -350,6 +350,8 @@ class PageSeeder extends Seeder
                             'image' => null,
                         ],
                     ],
+                    'news_title' => 'News & Events',
+                    'ar_news_title' => 'الأخبار والفعاليات',
                 ]),
                 'status' => 1,
             ],

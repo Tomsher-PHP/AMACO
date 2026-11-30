@@ -1572,6 +1572,101 @@
                     </div>
                 </div>
 
+                {{-- ============================================================
+                    6. NEWS & EVENTS SECTION (TITLE ONLY)
+                ============================================================ --}}
+                <div class="card mb-4 shadow-sm border">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0 h6 font-weight-bold">
+                                <i class="las la-newspaper mr-1 text-primary"></i> {{ __('News & Events Section') }}
+                            </h5>
+                            <small class="text-muted">{{ __('Section title with English & Arabic translations (articles are populated dynamically from the News module)') }}</small>
+                        </div>
+                        <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+                    </div>
+
+                    <div class="card-body">
+
+                        {{-- Language Switcher for News Section Title --}}
+                        <div class="card mb-3 shadow-none border">
+                            <div class="card-header p-2 bg-light">
+                                <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="aboutNewsLangTabs" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="about-news-en-tab" data-toggle="tab" href="#about-news-tab-en" role="tab" aria-controls="about-news-tab-en" aria-selected="true">
+                                            <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                            <span>{{ __('English Content') }}</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="about-news-ar-tab" data-toggle="tab" href="#about-news-tab-ar" role="tab" aria-controls="about-news-tab-ar" aria-selected="false">
+                                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                            <span>{{ __('Arabic Content') }}</span>
+                                            @if(!empty($settings['ar_news_title']))
+                                                <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                            @else
+                                                <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                            @endif
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        {{-- Translatable Section Title --}}
+                        <div class="card shadow-none border mb-0">
+                            <div class="card-body">
+                                <div class="tab-content" id="aboutNewsTabContent">
+
+                                    {{-- ENGLISH TAB --}}
+                                    <div class="tab-pane fade show active" id="about-news-tab-en" role="tabpanel" aria-labelledby="about-news-en-tab">
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Section Title') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="news_title"
+                                                    value="{{ $settings['news_title'] ?? 'News & Events' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. News & Events') }}"
+                                                >
+                                                <small class="text-muted mt-1 d-block">
+                                                    <i class="las la-info-circle mr-1"></i> {{ __('Articles from the Blog/News module will automatically be displayed under this heading.') }}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- ARABIC TAB --}}
+                                    <div class="tab-pane fade" id="about-news-tab-ar" role="tabpanel" aria-labelledby="about-news-ar-tab">
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Section Title (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_news_title"
+                                                    value="{{ $settings['ar_news_title'] ?? 'الأخبار والفعاليات' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Section Title in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
                 @include('backend.inc.page_seo', ['settings' => $settings])
 
 
