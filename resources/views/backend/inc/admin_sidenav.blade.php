@@ -193,11 +193,6 @@
                                     <span class="aiz-side-nav-text">Header</span>
                                 </a>
                             </li>
-                            <li class="aiz-side-nav-item">
-                                <a href="{{ route('menus.index') }}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">Menus</span>
-                                </a>
-                            </li>
 
                             <li class="aiz-side-nav-item">
                                 <a href="{{ route('website.pages') }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.pages', 'custom-pages.create', 'custom-pages.edit']) }}">
@@ -216,29 +211,6 @@
                                     <span class="aiz-side-nav-text">Footer</span>
                                 </a>
                             </li>
-
-                            {{-- <li class="aiz-side-nav-item">
-                            <a href="{{ route('website.appearance') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">Appearance</span>
-                            </a>
-                        </li> --}}
-
-
-
-
-                            <li class="aiz-side-nav-item">
-                                <a href="{{ route('shipping_configuration.index') }}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">General Settings</span>
-                                </a>
-                            </li>
-
-
-                            {{-- <li class="aiz-side-nav-item">
-                            <a href="{{ route('partners.index') }}"
-                                class="aiz-side-nav-link {{ areActiveRoutes(['partners.index', 'partners.create', 'partners.edit']) }}">
-                                <span class="aiz-side-nav-text">Partners</span>
-                            </a>
-                        </li> --}}
                         </ul>
                     </li>
                 @endcanany
