@@ -236,7 +236,15 @@ class PageSeeder extends Seeder
             [
                 'type' => 'about_us',
                 'slug' => 'About Us',
-                'data' => json_encode(['type' => 'about_us']),
+                'data' => json_encode([
+                    'type' => 'about_us',
+                    'banner_title' => 'ABOUT AMACO',
+                    'ar_banner_title' => 'عن أماكو',
+                    'banner_image' => null,
+                    'banner_mobile_image' => null,
+                    'ar_banner_image' => null,
+                    'ar_banner_mobile_image' => null,
+                ]),
                 'status' => 1,
             ],
             [
