@@ -260,7 +260,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.subsidiary',
-                compact('page', 'lang', 'page_id', 'subsidiary')
+                compact('page', 'lang', 'page_id', 'subsidiary', 'faqCategories')
             );
         }
 
