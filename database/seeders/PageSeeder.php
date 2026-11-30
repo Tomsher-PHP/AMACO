@@ -394,7 +394,15 @@ class PageSeeder extends Seeder
             [
                 'type' => 'subsidiary_listing',
                 'slug' => 'Subsidiary Listing',
-                'data' => json_encode(['type' => 'subsidiary_listing']),
+                'data' => json_encode([
+                    'type' => 'subsidiary_listing',
+                    'banner_title' => 'SHARES & INVESTMENT',
+                    'ar_banner_title' => 'الأسهم والاستثمار',
+                    'banner_image' => null,
+                    'banner_mobile_image' => null,
+                    'ar_banner_image' => null,
+                    'ar_banner_mobile_image' => null,
+                ]),
                 'status' => 1,
             ],
             [
