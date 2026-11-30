@@ -639,6 +639,274 @@
 
                     </div>
                 </div>
+
+                {{-- ============================================================
+                    3. PRESIDENT / CHAIRMAN MESSAGE SECTION
+                ============================================================ --}}
+                <div class="card mb-4 shadow-sm border">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0 h6 font-weight-bold">
+                                <i class="las la-quote-left mr-1 text-primary"></i> {{ __('President Message Section') }}
+                            </h5>
+                            <small class="text-muted">{{ __('Executive leader photo, quote/message text, author credentials, and direct contact buttons') }}</small>
+                        </div>
+                        <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+                    </div>
+
+                    <div class="card-body">
+
+                        {{-- Language Switcher Tabs --}}
+                        <div class="card mb-3 shadow-none border">
+                            <div class="card-header p-2 bg-light">
+                                <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="aboutPresidentLangTabs" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="about-president-en-tab" data-toggle="tab" href="#about-president-tab-en" role="tab" aria-controls="about-president-tab-en" aria-selected="true">
+                                            <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                            <span>{{ __('English Content') }}</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="about-president-ar-tab" data-toggle="tab" href="#about-president-tab-ar" role="tab" aria-controls="about-president-tab-ar" aria-selected="false">
+                                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                            <span>{{ __('Arabic Content') }}</span>
+                                            @if(!empty($settings['ar_president_title']) || !empty($settings['ar_president_message']) || !empty($settings['ar_president_name']))
+                                                <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                            @else
+                                                <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                            @endif
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        {{-- Language Tab Content --}}
+                        <div class="card shadow-none border mb-4">
+                            <div class="card-body">
+                                <div class="tab-content" id="aboutPresidentTabContent">
+
+                                    {{-- ENGLISH TAB --}}
+                                    <div class="tab-pane fade show active" id="about-president-tab-en" role="tabpanel" aria-labelledby="about-president-en-tab">
+                                        {{-- Message Heading --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Section Heading') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="president_title"
+                                                    value="{{ $settings['president_title'] ?? 'AMACO Investment President Message' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. AMACO Investment President Message') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Message Body / Content --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Message Content') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="president_message"
+                                                    rows="8"
+                                                    class="form-control"
+                                                    placeholder="{{ __('Enter president / chairman message...') }}"
+                                                >{{ $settings['president_message'] ?? "At AMACO Investment Group, we believe that real growth is built on vision, operational excellence, and long-term value creation.\n\nFrom our industrial foundations in construction materials and concrete industries to our expansion into sustainable development and strategic investment, our goal has always been to build businesses that contribute meaningfully to the future of the United Arab Emirates.\n\nOver the years, AMACO has continued to strengthen its position through quality-driven operations, infrastructure development, and a commitment to internationally aligned standards in governance, sustainability, and operational efficiency. We see ESG not as a trend, but as a responsibility that shapes the way modern companies should operate and grow." }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        {{-- Leader Name --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Leader Name') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="president_name"
+                                                    value="{{ $settings['president_name'] ?? 'Ahmad Al Ahmadi' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. Ahmad Al Ahmadi') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Leader Designation / Title --}}
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Designation / Role') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="president_designation"
+                                                    value="{{ $settings['president_designation'] ?? 'Chairman & CEO, AMACO Investment Group LLC' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. Chairman & CEO, AMACO Investment Group LLC') }}"
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- ARABIC TAB --}}
+                                    <div class="tab-pane fade" id="about-president-tab-ar" role="tabpanel" aria-labelledby="about-president-ar-tab">
+                                        {{-- Arabic Message Heading --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Section Heading (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_president_title"
+                                                    value="{{ $settings['ar_president_title'] ?? 'رسالة رئيس مجلس إدارة مجموعة أماكو للاستثمار' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Section Heading in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Message Content --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Message Content (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="ar_president_message"
+                                                    rows="8"
+                                                    class="form-control text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Message content in Arabic') }}"
+                                                >{{ $settings['ar_president_message'] ?? "نؤمن في مجموعة أماكو للاستثمار بأن النمو الحقيقي والراسخ يرتكز على الرؤية الثاقبة، والتميز التشغيلي، وخلق قيمة مستدامة طويلة الأجل.\n\nانطلاقاً من جذورنا الصناعية الراسخة في قطاع مواد البناء والصناعات الخرسانية، وصولاً إلى توسعنا الاستراتيجي في مجالات التطوير المستدام والاستثمار المتنوع، كان هدفنا الدائم بناء منظومة اقتصادية متكاملة تسهم بفاعلية في مسيرة الازدهار والتنمية الشاملة لدولة الإمارات العربية المتحدة.\n\nوعلى مدار السنوات، واصلت أماكو ترسيخ مكانتها الريادية عبر عمليات تشغيلية تعتمد أعلى معايير الجودة، وتطوير بنية تحتية متقدمة، والالتزام بأرقى المعايير الدولية في الحوكمة والاستدامة والكفاءة التشغيلية؛ إذ نرى في ممارسات الاستدامة البيئية والاجتماعية والحوكمة (ESG) التزاماً ومسؤولية جوهرية تصوغ منهجية عمل الشركات المعاصرة ونموها المستدام." }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Leader Name --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Leader Name (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_president_name"
+                                                    value="{{ $settings['ar_president_name'] ?? 'أحمد الأحمدي' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Leader name in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Designation --}}
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Designation / Role (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_president_designation"
+                                                    value="{{ $settings['ar_president_designation'] ?? 'رئيس مجلس الإدارة والرئيس التنفيذي، مجموعة أماكو للاستثمار ش.ذ.م.م' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Designation in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Photo & Contact Configuration --}}
+                        <div class="card shadow-none border mb-0">
+                            <div class="card-header bg-light py-2">
+                                <h6 class="mb-0 font-weight-bold">{{ __('Leader Portrait Photo & Direct Contact Buttons') }}</h6>
+                            </div>
+                            <div class="card-body">
+
+                                {{-- Portrait Photo --}}
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        <i class="las la-user-circle mr-1 text-primary"></i>
+                                        {{ __('Leader Portrait Photo') }}
+                                        <small class="d-block text-muted">{{ __('Recommended: 600x750 px (Portrait)') }}</small>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                            </div>
+                                            <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                            <input
+                                                value="{{ $settings['president_photo'] ?? '' }}"
+                                                type="hidden"
+                                                name="president_photo"
+                                                class="selected-files"
+                                            >
+                                        </div>
+                                        <div class="file-preview box sm"></div>
+                                    </div>
+                                </div>
+
+                                {{-- Contact Phone Button --}}
+                                <div class="form-group row">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        <i class="las la-phone mr-1 text-success"></i>
+                                        {{ __('Direct Phone Button') }}
+                                        <small class="d-block text-muted">{{ __('Phone icon button link or number') }}</small>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <input
+                                            type="text"
+                                            name="president_phone"
+                                            value="{{ $settings['president_phone'] ?? '' }}"
+                                            class="form-control form-control-sm"
+                                            placeholder="{{ __('e.g. +971 4 000 0000 or tel:+97140000000') }}"
+                                        >
+                                    </div>
+                                </div>
+
+                                {{-- Contact Email Button --}}
+                                <div class="form-group row mb-0">
+                                    <label class="col-md-3 col-form-label font-weight-medium">
+                                        <i class="las la-envelope mr-1 text-warning"></i>
+                                        {{ __('Direct Email Button') }}
+                                        <small class="d-block text-muted">{{ __('Mail icon button address or link') }}</small>
+                                    </label>
+                                    <div class="col-md-9">
+                                        <input
+                                            type="text"
+                                            name="president_email"
+                                            value="{{ $settings['president_email'] ?? '' }}"
+                                            class="form-control form-control-sm"
+                                            placeholder="{{ __('e.g. ceo@amaco.ae or mailto:ceo@amaco.ae') }}"
+                                        >
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
                 @include('backend.inc.page_seo', ['settings' => $settings])
 
 
