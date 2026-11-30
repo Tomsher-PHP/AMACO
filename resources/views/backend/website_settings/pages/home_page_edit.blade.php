@@ -2385,6 +2385,11 @@
                 </div>
             </div>
 
+            {{-- ============================================================
+                10. SEO DETAILS SECTION (WITH ARABIC SUPPORT)
+            ============================================================ --}}
+            @include('backend.inc.page_seo', ['settings' => $homeSettings])
+
             {{-- Update Button --}}
             <div class="text-right mb-4">
                 <button type="submit" class="btn btn-primary">
