@@ -256,1079 +256,389 @@
                 </div>
 
                 {{-- ============================================================
-                    COMPANY OVERVIEW
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">Company Overview</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Title</label>
-
-                                <input
-                                    type="text"
-                                    name="overview_title"
-                                    value="{{ $settings['overview_title'] ?? '' }}"
-                                    class="form-control form-control-sm"
-                                    placeholder="About Our Company"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Overview Heading</label>
-
-                                <input
-                                    type="text"
-                                    name="overview_heading"
-                                    value="{{ $settings['overview_heading'] ?? '' }}"
-                                    class="form-control form-control-sm"
-                                    placeholder="Who We Are"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Overview Description</label>
-
-                                <textarea
-                                    name="overview_description"
-                                    class="form-control aiz-text-editor"
-                                    rows="6"
-                                    placeholder="Enter company overview..."
-                                >{{ $settings['overview_description'] ?? '' }}</textarea>
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Overview Image</label>
-
-                                <div class="input-group" data-toggle="aizuploader" data-type="image">
-
-                                    <div class="input-group-prepend">
-                                        <div class="input-group-text bg-soft-secondary font-weight-medium">
-                                            Browse
-                                        </div>
-                                    </div>
-
-                                    <div class="form-control file-amount form-control-sm">
-                                        Choose File
-                                    </div>
-
-                                    <input
-                                        value="{{ old('overview_image', $settings['overview_image'] ?? '') }}"
-                                        type="hidden"
-                                        name="overview_image"
-                                        class="selected-files"
-                                    >
-
-                                </div>
-
-                                <div class="file-preview box sm"></div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                {{-- ============================================================
-                    MISSION & VISION
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">Mission & Vision</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        {{-- Mission --}}
-                        <div class="border-bottom pb-4 mb-4">
-
-                            <h6 class="mb-3">
-                                <u>Mission</u>
-                            </h6>
-
-                            <div class="form-group row">
-                                <div class="col-md-12">
-                                    <label class="col-form-label">Mission Title</label>
-
-                                    <input
-                                        type="text"
-                                        name="mission_title"
-                                        value="{{ $settings['mission_title'] ?? 'Our Mission' }}"
-                                        class="form-control form-control-sm"
-                                    >
-                                </div>
-                            </div>
-
-                            <div class="form-group row mb-0">
-                                <div class="col-md-12">
-                                    <label class="col-form-label">Mission Description</label>
-
-                                    <textarea
-                                        name="mission_description"
-                                        class="form-control aiz-text-editor"
-                                        rows="5"
-                                    >{{ $settings['mission_description'] ?? '' }}</textarea>
-                                </div>
-                            </div>
-
-                        </div>
-
-
-                        {{-- Vision --}}
+                    2. ABOUT COMPANY & ACHIEVEMENTS SECTION (WITH COUNTERS)
+                ============================================================ --}}
+                <div class="card mb-4 shadow-sm border">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
                         <div>
+                            <h5 class="mb-0 h6 font-weight-bold">
+                                <i class="las la-building mr-1 text-primary"></i> {{ __('About Company & Statistics Section') }}
+                            </h5>
+                            <small class="text-muted">{{ __('Company intro, detailed overview, action button, and key counters') }}</small>
+                        </div>
+                        <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+                    </div>
 
-                            <h6 class="mb-3">
-                                <u>Vision</u>
-                            </h6>
+                    <div class="card-body">
 
-                            <div class="form-group row">
-                                <div class="col-md-12">
-                                    <label class="col-form-label">Vision Title</label>
+                        {{-- Language Switcher Tabs --}}
+                        <div class="card mb-3 shadow-none border">
+                            <div class="card-header p-2 bg-light">
+                                <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="aboutIntroLangTabs" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="about-intro-en-tab" data-toggle="tab" href="#about-intro-tab-en" role="tab" aria-controls="about-intro-tab-en" aria-selected="true">
+                                            <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                            <span>{{ __('English Content') }}</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="about-intro-ar-tab" data-toggle="tab" href="#about-intro-tab-ar" role="tab" aria-controls="about-intro-tab-ar" aria-selected="false">
+                                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                            <span>{{ __('Arabic Content') }}</span>
+                                            @if(!empty($settings['ar_about_title']) || !empty($settings['ar_about_subtitle']) || !empty($settings['ar_about_description']) || !empty($settings['ar_about_short_description']))
+                                                <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                            @else
+                                                <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                            @endif
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
 
-                                    <input
-                                        type="text"
-                                        name="vision_title"
-                                        value="{{ $settings['vision_title'] ?? 'Our Vision' }}"
-                                        class="form-control form-control-sm"
-                                    >
+                        {{-- Language Tab Content --}}
+                        <div class="card shadow-none border mb-4">
+                            <div class="card-body">
+                                <div class="tab-content" id="aboutIntroTabContent">
+
+                                    {{-- ENGLISH TAB --}}
+                                    <div class="tab-pane fade show active" id="about-intro-tab-en" role="tabpanel" aria-labelledby="about-intro-en-tab">
+                                        {{-- Subtitle / Tagline --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Top Subtitle / Tagline') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="about_subtitle"
+                                                    value="{{ $settings['about_subtitle'] ?? 'ABOUT AMACO INVESTMENT GROUP LLC' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. ABOUT AMACO INVESTMENT GROUP LLC') }}"
+                                                >
+                                                <small class="text-muted">{{ __('Small uppercase badge/label displayed above the heading.') }}</small>
+                                            </div>
+                                        </div>
+
+                                        {{-- Main Heading --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Main Heading') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="about_title"
+                                                    value="{{ $settings['about_title'] ?? 'A Legacy Of Excellence, Innovation & Growth' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. A Legacy Of Excellence, Innovation & Growth') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Left Column Short Intro --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Short Intro (Left Column)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="about_short_description"
+                                                    rows="3"
+                                                    class="form-control"
+                                                    placeholder="{{ __('Enter short introduction...') }}"
+                                                >{{ $settings['about_short_description'] ?? 'Amaco Investment group was founded in 2004. A locally based company headquartered in Dubai office : The Curve Bldg. Office M61 , Shik Zayed Rd , Dubai , UAE .' }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        {{-- Right Column Detailed Description --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Detailed Description (Right Column)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="about_description"
+                                                    rows="5"
+                                                    class="form-control"
+                                                    placeholder="{{ __('Enter detailed company description...') }}"
+                                                >{{ $settings['about_description'] ?? "Amaco's history has been characterized by far-reaching decisions and progressive thinking. It is a story of a dynamic, internationally oriented company with an unwavering appreciation of customer needs.\n\nAmaco targets both new and established sectors with a strong commitment to boost business growth and diversification across the U.A.E and regional markets." }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        {{-- Button Text & Link --}}
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Action Button') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-2 mb-md-0">
+                                                        <input
+                                                            type="text"
+                                                            name="about_button_text"
+                                                            value="{{ $settings['about_button_text'] ?? 'VIEW MORE ABOUT US' }}"
+                                                            class="form-control form-control-sm"
+                                                            placeholder="{{ __('Button Text, e.g. VIEW MORE ABOUT US') }}"
+                                                        >
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <input
+                                                            type="text"
+                                                            name="about_button_link"
+                                                            value="{{ $settings['about_button_link'] ?? '/about' }}"
+                                                            class="form-control form-control-sm"
+                                                            placeholder="{{ __('Button Link, e.g. /about') }}"
+                                                        >
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- ARABIC TAB --}}
+                                    <div class="tab-pane fade" id="about-intro-tab-ar" role="tabpanel" aria-labelledby="about-intro-ar-tab">
+                                        {{-- Arabic Subtitle / Tagline --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Top Subtitle / Tagline (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_about_subtitle"
+                                                    value="{{ $settings['ar_about_subtitle'] ?? 'عن مجموعة أماكو للاستثمار ش.ذ.م.م' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Subtitle in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Main Heading --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Main Heading (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_about_title"
+                                                    value="{{ $settings['ar_about_title'] ?? 'إرث عريق من التميز والابتكار والنمو' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Heading in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Left Column Short Intro --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Short Intro (Left Column - Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="ar_about_short_description"
+                                                    rows="3"
+                                                    class="form-control text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Short intro in Arabic') }}"
+                                                >{{ $settings['ar_about_short_description'] ?? 'تأسست مجموعة أماكو للاستثمار في عام 2004، وهي شركة وطنية يقع مقرها الرئيسي في دبي: مبنى ذا كيرف، مكتب M61، شارع الشيخ زايد، دبي، الإمارات العربية المتحدة.' }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Right Column Detailed Description --}}
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Detailed Description (Right Column - Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="ar_about_description"
+                                                    rows="5"
+                                                    class="form-control text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Detailed description in Arabic') }}"
+                                                >{{ $settings['ar_about_description'] ?? "تميز مسار أماكو بقرارات استراتيجية بعيدة المدى وتفكير متطور، يجسد مسيرة شركة ديناميكية ذات رؤية دولية وتقدير راسخ لتطلعات عملائها.\n\nتستهدف أماكو القطاعات الحيوية والناشئة مع التزام وثيق بدفع عجلة نمو الأعمال وتوسيع آفاق التنويع الاستثماري في أسواق دولة الإمارات والمنطقة." }}</textarea>
+                                            </div>
+                                        </div>
+
+                                        {{-- Arabic Button Text --}}
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Action Button Text (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_about_button_text"
+                                                    value="{{ $settings['ar_about_button_text'] ?? 'تعرف على المزيد عنا' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Button text in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
-
-                            <div class="form-group row mb-0">
-                                <div class="col-md-12">
-                                    <label class="col-form-label">Vision Description</label>
-
-                                    <textarea
-                                        name="vision_description"
-                                        class="form-control aiz-text-editor"
-                                        rows="5"
-                                    >{{ $settings['vision_description'] ?? '' }}</textarea>
-                                </div>
-                            </div>
-
                         </div>
 
-                    </div>
-                </div>
+                        {{-- ============================================================
+                            COUNTERS / STATISTICS REPEATER
+                        ============================================================ --}}
+                        @php
+                            $rawCounters = $settings['counters'] ?? [];
+                            if (empty($rawCounters) || !is_array($rawCounters)) {
+                                $rawCounters = [
+                                    [
+                                        'count' => '14+',
+                                        'label' => 'Years Of Experience',
+                                        'ar_label' => 'سنوات من الخبرة والريادة',
+                                        'icon' => null,
+                                    ],
+                                    [
+                                        'count' => '06+',
+                                        'label' => 'Business Verticles',
+                                        'ar_label' => 'قطاعات أعمال رئيسية',
+                                        'icon' => null,
+                                    ],
+                                    [
+                                        'count' => '3,500+',
+                                        'label' => 'Professional Individuals',
+                                        'ar_label' => 'كفاءات ومتخصصون',
+                                        'icon' => null,
+                                    ],
+                                    [
+                                        'count' => '1,000+',
+                                        'label' => 'Completed Projects',
+                                        'ar_label' => 'مشاريع منجزة بنجاح',
+                                        'icon' => null,
+                                    ],
+                                ];
+                            }
+                        @endphp
 
-
-                {{-- ============================================================
-                    CORE VALUES
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">Core Values</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Title</label>
-
-                                <input
-                                    type="text"
-                                    name="core_values_title"
-                                    value="{{ $settings['core_values_title'] ?? 'Our Core Values' }}"
-                                    class="form-control form-control-sm"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Description</label>
-
-                                <textarea
-                                    name="core_values_description"
-                                    class="form-control"
-                                    rows="3"
-                                >{{ $settings['core_values_description'] ?? '' }}</textarea>
-                            </div>
-                        </div>
-
-                        <div class="core-values-repeater">
-
-                            <div data-repeater-list="core_values">
-
-                                @forelse($coreValues as $value)
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-4">
-                                                <label>Value Title</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="title"
-                                                    value="{{ $value['title'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="Integrity"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <label>Icon</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="icon"
-                                                    value="{{ $value['icon'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="la la-heart"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Description</label>
-
-                                                <textarea
-                                                    name="description"
-                                                    class="form-control form-control-sm"
-                                                    rows="2"
-                                                >{{ $value['description'] ?? '' }}</textarea>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @empty
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-4">
-                                                <label>Value Title</label>
-                                                <input
-                                                    type="text"
-                                                    name="title"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="Integrity"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <label>Icon</label>
-                                                <input
-                                                    type="text"
-                                                    name="icon"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="la la-heart"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Description</label>
-                                                <textarea
-                                                    name="description"
-                                                    class="form-control form-control-sm"
-                                                    rows="2"
-                                                ></textarea>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @endforelse
-
+                        <div class="card shadow-none border mb-0">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center py-2 px-3">
+                                <h6 class="mb-0 font-weight-bold text-dark">
+                                    <i class="las la-sort-numeric-up mr-1 text-primary"></i> {{ __('Statistics & Milestones (Counters)') }}
+                                </h6>
+                                <button type="button" class="btn btn-xs btn-primary font-weight-bold" onclick="addNewCounterItem()">
+                                    <i class="las la-plus mr-1"></i> {{ __('Add Counter') }}
+                                </button>
                             </div>
 
-                            <button
-                                type="button"
-                                data-repeater-create
-                                class="btn btn-soft-primary btn-sm"
-                            >
-                                + Add Core Value
-                            </button>
-
-                        </div>
-
-                    </div>
-                </div>
-
-
-                {{-- ============================================================
-                    MANAGEMENT & TEAM
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">Management & Team</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Title</label>
-
-                                <input
-                                    type="text"
-                                    name="team_title"
-                                    value="{{ $settings['team_title'] ?? 'Management & Team' }}"
-                                    class="form-control form-control-sm"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Description</label>
-
-                                <textarea
-                                    name="team_description"
-                                    class="form-control"
-                                    rows="3"
-                                >{{ $settings['team_description'] ?? '' }}</textarea>
-                            </div>
-                        </div>
-
-                        <div class="team-repeater">
-
-                            <div data-repeater-list="team_members">
-
-                                @forelse($teamMembers as $member)
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-4">
-                                                <label>Name</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="name"
-                                                    value="{{ $member['name'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="John Smith"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <label>Designation</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="designation"
-                                                    value="{{ $member['designation'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="Chief Executive Officer"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Profile Image</label>
-
-                                                <div
-                                                    class="input-group"
-                                                    data-toggle="aizuploader"
-                                                    data-type="image"
-                                                >
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text bg-soft-secondary">
-                                                            Browse
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-control file-amount">
-                                                        Choose File
-                                                    </div>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="image"
-                                                        value="{{ $member['image'] ?? '' }}"
-                                                        class="selected-files"
-                                                    >
+                            <div class="card-body p-3">
+                                <div id="dynamicCountersContainer">
+                                    @foreach($rawCounters as $cIndex => $counter)
+                                        <div class="card border mb-3 counter-item-card shadow-none" data-counter-index="{{ $cIndex }}">
+                                            <div class="card-header bg-soft-secondary py-2 px-3 d-flex justify-content-between align-items-center">
+                                                <div class="d-flex align-items-center">
+                                                    <span class="badge badge-primary mr-2 counter-number-badge">#{{ $cIndex + 1 }}</span>
+                                                    <span class="font-weight-bold text-dark counter-display-title">
+                                                        {{ !empty($counter['label']) ? $counter['label'] : __('Counter Item') }}
+                                                        @if(!empty($counter['count']))
+                                                            <span class="badge badge-secondary ml-1 counter-display-count">{{ $counter['count'] }}</span>
+                                                        @endif
+                                                    </span>
                                                 </div>
-
-                                                <div class="file-preview box sm"></div>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
+                                                <button type="button" class="btn btn-xs btn-outline-danger" onclick="removeCounterItem(this)" title="{{ __('Remove Counter') }}">
+                                                    <i class="las la-trash"></i> {{ __('Remove') }}
                                                 </button>
                                             </div>
 
-                                        </div>
-
-                                        <div class="row mt-3">
-
-                                            <div class="col-md-6">
-                                                <label>Short Description</label>
-
-                                                <textarea
-                                                    name="description"
-                                                    class="form-control form-control-sm"
-                                                    rows="3"
-                                                >{{ $member['description'] ?? '' }}</textarea>
-                                            </div>
-
-                                            <div class="col-md-6">
-                                                <label>Profile / LinkedIn URL</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="profile_url"
-                                                    value="{{ $member['profile_url'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="https://..."
-                                                >
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @empty
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-4">
-                                                <label>Name</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="name"
-                                                    class="form-control form-control-sm"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <label>Designation</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="designation"
-                                                    class="form-control form-control-sm"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Profile Image</label>
-
-                                                <div
-                                                    class="input-group"
-                                                    data-toggle="aizuploader"
-                                                    data-type="image"
-                                                >
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text bg-soft-secondary">
-                                                            Browse
+                                            <div class="card-body p-3">
+                                                <div class="row align-items-center">
+                                                    {{-- Counter Icon --}}
+                                                    <div class="col-lg-3 col-md-12 mb-3 mb-lg-0">
+                                                        <label class="form-label font-weight-medium small mb-1">
+                                                            <i class="las la-icons mr-1 text-primary"></i> {{ __('Counter Graphic / Icon') }}
+                                                        </label>
+                                                        <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                                            <div class="input-group-prepend">
+                                                                <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                                            </div>
+                                                            <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                                            <input
+                                                                type="hidden"
+                                                                name="counters[{{ $cIndex }}][icon]"
+                                                                value="{{ $counter['icon'] ?? '' }}"
+                                                                class="selected-files"
+                                                            >
                                                         </div>
+                                                        <div class="file-preview box sm"></div>
                                                     </div>
 
-                                                    <div class="form-control file-amount">
-                                                        Choose File
+                                                    {{-- Metric / Number Value --}}
+                                                    <div class="col-lg-3 col-md-4 mb-2 mb-lg-0">
+                                                        <label class="form-label font-weight-medium small mb-1">
+                                                            {{ __('Number / Metric') }} <span class="text-danger">*</span>
+                                                        </label>
+                                                        <input
+                                                            type="text"
+                                                            name="counters[{{ $cIndex }}][count]"
+                                                            value="{{ $counter['count'] ?? '' }}"
+                                                            class="form-control form-control-sm counter-value-input"
+                                                            placeholder="{{ __('e.g. 14+, 3,500+') }}"
+                                                            oninput="updateCounterHeaderTitle(this)"
+                                                        >
+                                                        <small class="text-muted">{{ __('Include suffix like + or %') }}</small>
                                                     </div>
 
-                                                    <input
-                                                        type="hidden"
-                                                        name="image"
-                                                        value=""
-                                                        class="selected-files"
-                                                    >
-                                                </div>
-
-                                                <div class="file-preview box sm"></div>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                        <div class="row mt-3">
-
-                                            <div class="col-md-6">
-                                                <label>Short Description</label>
-
-                                                <textarea
-                                                    name="description"
-                                                    class="form-control form-control-sm"
-                                                    rows="3"
-                                                ></textarea>
-                                            </div>
-
-                                            <div class="col-md-6">
-                                                <label>Profile / LinkedIn URL</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="profile_url"
-                                                    class="form-control form-control-sm"
-                                                >
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @endforelse
-
-                            </div>
-
-                            <button
-                                type="button"
-                                data-repeater-create
-                                class="btn btn-soft-primary btn-sm"
-                            >
-                                + Add Team Member
-                            </button>
-
-                        </div>
-
-                    </div>
-                </div>
-
-
-                {{-- ============================================================
-                    COMPANY TIMELINE & MILESTONES
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">Company Timeline & Milestones</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Title</label>
-
-                                <input
-                                    type="text"
-                                    name="timeline_title"
-                                    value="{{ $settings['timeline_title'] ?? 'Our Journey' }}"
-                                    class="form-control form-control-sm"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Description</label>
-
-                                <textarea
-                                    name="timeline_description"
-                                    class="form-control"
-                                    rows="3"
-                                >{{ $settings['timeline_description'] ?? '' }}</textarea>
-                            </div>
-                        </div>
-
-                        <div class="timeline-repeater">
-
-                            <div data-repeater-list="timeline">
-
-                                @forelse($timeline as $item)
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-2">
-                                                <label>Year / Date</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="year"
-                                                    value="{{ $item['year'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="2026"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Milestone Title</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="title"
-                                                    value="{{ $item['title'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-5">
-                                                <label>Description</label>
-
-                                                <textarea
-                                                    name="description"
-                                                    class="form-control form-control-sm"
-                                                    rows="2"
-                                                >{{ $item['description'] ?? '' }}</textarea>
-                                            </div>
-
-                                            <div class="col-md-1">
-                                                <label>Image</label>
-
-                                                <div
-                                                    class="input-group"
-                                                    data-toggle="aizuploader"
-                                                    data-type="image"
-                                                >
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text bg-soft-secondary">
-                                                            Browse
-                                                        </div>
+                                                    {{-- English Label --}}
+                                                    <div class="col-lg-3 col-md-4 mb-2 mb-lg-0">
+                                                        <label class="form-label font-weight-medium small mb-1">
+                                                            <img src="{{ static_asset('assets/img/flags/en.png') }}" height="10" class="mr-1" alt="EN">
+                                                            {{ __('Label (English)') }} <span class="text-danger">*</span>
+                                                        </label>
+                                                        <input
+                                                            type="text"
+                                                            name="counters[{{ $cIndex }}][label]"
+                                                            value="{{ $counter['label'] ?? '' }}"
+                                                            class="form-control form-control-sm counter-label-input"
+                                                            placeholder="{{ __('e.g. Years Of Experience') }}"
+                                                            oninput="updateCounterHeaderTitle(this)"
+                                                        >
                                                     </div>
 
-                                                    <div class="form-control file-amount">
-                                                        File
+                                                    {{-- Arabic Label --}}
+                                                    <div class="col-lg-3 col-md-4 mb-2 mb-lg-0">
+                                                        <label class="form-label font-weight-medium small mb-1">
+                                                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="10" class="mr-1" alt="AR">
+                                                            {{ __('Label (Arabic)') }}
+                                                        </label>
+                                                        <input
+                                                            type="text"
+                                                            name="counters[{{ $cIndex }}][ar_label]"
+                                                            value="{{ $counter['ar_label'] ?? '' }}"
+                                                            class="form-control form-control-sm text-right"
+                                                            dir="rtl"
+                                                            placeholder="{{ __('Arabic label') }}"
+                                                        >
                                                     </div>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="image"
-                                                        value="{{ $item['image'] ?? '' }}"
-                                                        class="selected-files"
-                                                    >
                                                 </div>
                                             </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
                                         </div>
-
-                                    </div>
-
-                                @empty
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-2">
-                                                <label>Year / Date</label>
-                                                <input
-                                                    type="text"
-                                                    name="year"
-                                                    class="form-control form-control-sm"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Milestone Title</label>
-                                                <input
-                                                    type="text"
-                                                    name="title"
-                                                    class="form-control form-control-sm"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-5">
-                                                <label>Description</label>
-                                                <textarea
-                                                    name="description"
-                                                    class="form-control form-control-sm"
-                                                    rows="2"
-                                                ></textarea>
-                                            </div>
-
-                                            <div class="col-md-1">
-                                                <label>Image</label>
-
-                                                <div
-                                                    class="input-group"
-                                                    data-toggle="aizuploader"
-                                                    data-type="image"
-                                                >
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text bg-soft-secondary">
-                                                            Browse
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-control file-amount">
-                                                        File
-                                                    </div>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="image"
-                                                        value=""
-                                                        class="selected-files"
-                                                    >
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @endforelse
-
-                            </div>
-
-                            <button
-                                type="button"
-                                data-repeater-create
-                                class="btn btn-soft-primary btn-sm"
-                            >
-                                + Add Milestone
-                            </button>
-
-                        </div>
-
-                    </div>
-                </div>
-
-
-                {{-- ============================================================
-                    IMPORTANT DOCUMENTS
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">Important Documents</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Title</label>
-
-                                <input
-                                    type="text"
-                                    name="documents_title"
-                                    value="{{ $settings['documents_title'] ?? 'Important Documents' }}"
-                                    class="form-control form-control-sm"
-                                >
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="col-form-label">Section Description</label>
-
-                                <textarea
-                                    name="documents_description"
-                                    class="form-control"
-                                    rows="3"
-                                >{{ $settings['documents_description'] ?? '' }}</textarea>
-                            </div>
-                        </div>
-
-                        <div class="documents-repeater">
-
-                            <div data-repeater-list="documents">
-
-                                @forelse($documents as $document)
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-3">
-                                                <label>Document Title</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="title"
-                                                    value="{{ $document['title'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="Company Profile"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Document Type</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="type"
-                                                    value="{{ $document['type'] ?? '' }}"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="PDF"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <label>Document File</label>
-
-                                                <div
-                                                    class="input-group"
-                                                    data-toggle="aizuploader"
-                                                    data-type="document"
-                                                >
-
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text bg-soft-secondary">
-                                                            Browse
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-control file-amount">
-                                                        Choose File
-                                                    </div>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="file"
-                                                        value="{{ $document['file'] ?? '' }}"
-                                                        class="selected-files"
-                                                    >
-
-                                                </div>
-
-                                                <div class="file-preview box sm"></div>
-                                            </div>
-
-                                            <div class="col-md-1">
-                                                <label>Status</label>
-
-                                                <select name="status" class="form-control form-control-sm">
-                                                    <option
-                                                        value="1"
-                                                        {{ ($document['status'] ?? 1) == 1 ? 'selected' : '' }}
-                                                    >
-                                                        Active
-                                                    </option>
-
-                                                    <option
-                                                        value="0"
-                                                        {{ ($document['status'] ?? 1) == 0 ? 'selected' : '' }}
-                                                    >
-                                                        Inactive
-                                                    </option>
-                                                </select>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @empty
-
-                                    <div data-repeater-item class="border rounded p-3 mb-3">
-
-                                        <div class="row">
-
-                                            <div class="col-md-3">
-                                                <label>Document Title</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="title"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="Company Profile"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <label>Document Type</label>
-
-                                                <input
-                                                    type="text"
-                                                    name="type"
-                                                    class="form-control form-control-sm"
-                                                    placeholder="PDF"
-                                                >
-                                            </div>
-
-                                            <div class="col-md-4">
-                                                <label>Document File</label>
-
-                                                <div
-                                                    class="input-group"
-                                                    data-toggle="aizuploader"
-                                                    data-type="document"
-                                                >
-
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text bg-soft-secondary">
-                                                            Browse
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="form-control file-amount">
-                                                        Choose File
-                                                    </div>
-
-                                                    <input
-                                                        type="hidden"
-                                                        name="file"
-                                                        value=""
-                                                        class="selected-files"
-                                                    >
-
-                                                </div>
-
-                                                <div class="file-preview box sm"></div>
-                                            </div>
-
-                                            <div class="col-md-1">
-                                                <label>Status</label>
-
-                                                <select name="status" class="form-control form-control-sm">
-                                                    <option value="1" selected>Active</option>
-                                                    <option value="0">Inactive</option>
-                                                </select>
-                                            </div>
-
-                                            <div class="col-md-1 d-flex align-items-center">
-                                                <button
-                                                    type="button"
-                                                    data-repeater-delete
-                                                    class="btn btn-danger btn-sm"
-                                                >
-                                                    ×
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                @endforelse
-
-                            </div>
-
-                            <button
-                                type="button"
-                                data-repeater-create
-                                class="btn btn-soft-primary btn-sm"
-                            >
-                                + Add Document
-                            </button>
-
-                        </div>
-
-                    </div>
-                </div>
-
-
-                {{-- ============================================================
-                    FAQ SECTION
-                ============================================================= --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">FAQ Section</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group row">
-                            <div class="col-md-12">
-                                <label class="font-weight-medium">Select FAQ Category (Dynamic Multilingual FAQs)</label>
-                                <select name="faq_category_id" class="form-control aiz-selectpicker" data-live-search="true">
-                                    <option value="">-- None --</option>
-                                    @foreach($faqCategories ?? [] as $category)
-                                        @php
-                                            $arName = $category->faq_category_translations->where('lang', 'ar')->first()?->name;
-                                        @endphp
-                                        <option value="{{ $category->id }}" @selected(($settings['faq_category_id'] ?? '') == $category->id)>
-                                            {{ $category->name }} @if($arName) | {{ $arName }} @endif ({{ $category->faqs->count() }} FAQs)
-                                        </option>
                                     @endforeach
-                                </select>
-                                <small class="text-muted">If selected, the About Us page dynamically pulls all questions and answers from this category with full English & Arabic translation support.</small>
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <div class="col-md-6">
-                                <label>Section Title</label>
-                                <input type="text"
-                                       name="faq_title"
-                                       value="{{ $settings['faq_title'] ?? '' }}"
-                                       class="form-control form-control-sm"
-                                       placeholder="Frequently Asked Questions">
-                            </div>
-                            <div class="col-md-6">
-                                <label>Section Description</label>
-                                <input type="text"
-                                       name="faq_description"
-                                       value="{{ $settings['faq_description'] ?? '' }}"
-                                       class="form-control form-control-sm"
-                                       placeholder="Find answers to common questions about our company">
+                                </div>
                             </div>
                         </div>
 
                     </div>
                 </div>
-
-                {{-- ============================================================
-                    SEO
-                ============================================================= --}}
                 @include('backend.inc.page_seo', ['settings' => $settings])
 
 
@@ -1383,63 +693,123 @@
             }
 
 
-            /*
-             * Initialize Repeater
-             */
-            function initializeRepeater(selector) {
-
-                $(selector).repeater({
-
-                    initEmpty: false,
-
-                    show: function () {
-                        $(this).slideDown();
-
-                        /*
-                         * Reinitialize AIZ uploader for newly
-                         * created repeater items.
-                         */
-                        if (
-                            typeof AIZ !== 'undefined' &&
-                            typeof AIZ.uploader === 'function'
-                        ) {
-                            AIZ.uploader();
-                        }
-                    },
-
-                    hide: function (deleteElement) {
-                        $(this).slideUp(deleteElement);
-                    }
-
-                });
-
-            }
-
-
-            /*
-             * Core Values
-             */
-            initializeRepeater('.core-values-repeater');
-
-
-            /*
-             * Management & Team
-             */
-            initializeRepeater('.team-repeater');
-
-
-            /*
-             * Company Timeline
-             */
-            initializeRepeater('.timeline-repeater');
-
-
-            /*
-             * Important Documents
-             */
-            initializeRepeater('.documents-repeater');
-
         });
+
+        /*
+         * Counter Helper Functions
+         */
+        function updateCounterHeaderTitle(input) {
+            var $card = $(input).closest('.counter-item-card');
+            var label = $card.find('.counter-label-input').val().trim();
+            var count = $card.find('.counter-value-input').val().trim();
+            var titleText = label ? label : '{{ __("Counter Item") }}';
+            var countBadge = count ? ' <span class="badge badge-secondary ml-1 counter-display-count">' + $('<div>').text(count).html() + '</span>' : '';
+            $card.find('.counter-display-title').html($('<div>').text(titleText).html() + countBadge);
+        }
+
+        function removeCounterItem(btn) {
+            var $cards = $('#dynamicCountersContainer .counter-item-card');
+            if ($cards.length <= 1) {
+                AIZ.plugins.notify('warning', '{{ __("At least one counter item is required.") }}');
+                return;
+            }
+            $(btn).closest('.counter-item-card').slideUp(200, function() {
+                $(this).remove();
+                renumberCounters();
+            });
+        }
+
+        function renumberCounters() {
+            $('#dynamicCountersContainer .counter-item-card').each(function(idx) {
+                $(this).attr('data-counter-index', idx);
+                $(this).find('.counter-number-badge').text('#' + (idx + 1));
+                $(this).find('input[name*="[icon]"]').attr('name', 'counters[' + idx + '][icon]');
+                $(this).find('input[name*="[count]"]').attr('name', 'counters[' + idx + '][count]');
+                $(this).find('input[name*="[label]"]').attr('name', 'counters[' + idx + '][label]');
+                $(this).find('input[name*="[ar_label]"]').attr('name', 'counters[' + idx + '][ar_label]');
+            });
+        }
+
+        function addNewCounterItem() {
+            var newIndex = $('#dynamicCountersContainer .counter-item-card').length;
+            var count = newIndex + 1;
+            var html = `
+                <div class="card border mb-3 counter-item-card shadow-none" data-counter-index="${newIndex}" style="display:none;">
+                    <div class="card-header bg-soft-secondary py-2 px-3 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <span class="badge badge-primary mr-2 counter-number-badge">#${count}</span>
+                            <span class="font-weight-bold text-dark counter-display-title">{{ __('New Counter Item') }}</span>
+                        </div>
+                        <button type="button" class="btn btn-xs btn-outline-danger" onclick="removeCounterItem(this)" title="{{ __('Remove Counter') }}">
+                            <i class="las la-trash"></i> {{ __('Remove') }}
+                        </button>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3 col-md-12 mb-3 mb-lg-0">
+                                <label class="form-label font-weight-medium small mb-1">
+                                    <i class="las la-icons mr-1 text-primary"></i> {{ __('Counter Graphic / Icon') }}
+                                </label>
+                                <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                    </div>
+                                    <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                    <input type="hidden" name="counters[${newIndex}][icon]" class="selected-files">
+                                </div>
+                                <div class="file-preview box sm"></div>
+                            </div>
+                            <div class="col-lg-3 col-md-4 mb-2 mb-lg-0">
+                                <label class="form-label font-weight-medium small mb-1">
+                                    {{ __('Number / Metric') }} <span class="text-danger">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    name="counters[${newIndex}][count]"
+                                    value=""
+                                    class="form-control form-control-sm counter-value-input"
+                                    placeholder="{{ __('e.g. 14+, 3,500+') }}"
+                                    oninput="updateCounterHeaderTitle(this)"
+                                >
+                            </div>
+                            <div class="col-lg-3 col-md-4 mb-2 mb-lg-0">
+                                <label class="form-label font-weight-medium small mb-1">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="10" class="mr-1" alt="EN">
+                                    {{ __('Label (English)') }} <span class="text-danger">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    name="counters[${newIndex}][label]"
+                                    value=""
+                                    class="form-control form-control-sm counter-label-input"
+                                    placeholder="{{ __('e.g. Years Of Experience') }}"
+                                    oninput="updateCounterHeaderTitle(this)"
+                                >
+                            </div>
+                            <div class="col-lg-3 col-md-4 mb-2 mb-lg-0">
+                                <label class="form-label font-weight-medium small mb-1">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="10" class="mr-1" alt="AR">
+                                    {{ __('Label (Arabic)') }}
+                                </label>
+                                <input
+                                    type="text"
+                                    name="counters[${newIndex}][ar_label]"
+                                    value=""
+                                    class="form-control form-control-sm text-right"
+                                    dir="rtl"
+                                    placeholder="{{ __('Arabic label') }}"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            var $newElem = $(html);
+            $('#dynamicCountersContainer').append($newElem);
+            $newElem.fadeIn(300);
+            if (typeof AIZ !== 'undefined' && AIZ.uploader) {
+                AIZ.uploader.initFor($newElem);
+            }
+        }
     </script>
 
 @endsection
