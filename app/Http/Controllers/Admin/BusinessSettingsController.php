@@ -54,7 +54,7 @@ class BusinessSettingsController extends Controller
                     else {
                         $business_settings->value = $request[$type];
                     }
-                    $business_settings->lang = $lang;
+                    $business_settings->lang = str_starts_with($type, 'ar_') ? 'ar' : $lang;
                     $business_settings->save();
                 }
                 else{
@@ -66,13 +66,16 @@ class BusinessSettingsController extends Controller
                     else {
                         $business_settings->value = $request[$type];
                     }
-                    $business_settings->lang = $lang;
+                    $business_settings->lang = str_starts_with($type, 'ar_') ? 'ar' : $lang;
                     $business_settings->save();
                 }
             }
         }
 
         Artisan::call('cache:clear');
+        \Illuminate\Support\Facades\Cache::forget('business_settings');
+        \Illuminate\Support\Facades\Cache::forget('business_settings_en');
+        \Illuminate\Support\Facades\Cache::forget('business_settings_ar');
 
         flash(trans("messages.settings").' '.trans("messages.updated_msg"))->success();
         return back();

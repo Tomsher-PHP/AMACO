@@ -180,8 +180,8 @@ class WebsiteController extends Controller
 
 	public function header(Request $request)
 	{
-		$categories = Category::where('is_active',1)->with('childrenCategories')->get();
-		$brands = Brand::where('is_active',1)->orderBy('name', 'asc')->get();
+		$categories = [];
+		$brands = [];
 		$occasions = [];
 		return view('backend.website_settings.header', compact('categories','brands','occasions'));
 	}

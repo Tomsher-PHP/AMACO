@@ -71,6 +71,10 @@ if (!function_exists('get_setting')) {
             return array_merge($general, $specific);
         });
 
+        if ($lang === 'ar' && isset($settings['ar_' . $key]) && $settings['ar_' . $key] !== null && $settings['ar_' . $key] !== '') {
+            return $settings['ar_' . $key];
+        }
+
         if (isset($settings[$key]) && $settings[$key] !== null && $settings[$key] !== '') {
             return $settings[$key];
         }
@@ -92,6 +96,10 @@ if (!function_exists('get_setting')) {
         $legacy = Cache::remember('business_settings', 86400, function () {
             return BusinessSetting::pluck('value', 'type')->toArray();
         });
+
+        if ($lang === 'ar' && isset($legacy['ar_' . $key]) && $legacy['ar_' . $key] !== null && $legacy['ar_' . $key] !== '') {
+            return $legacy['ar_' . $key];
+        }
 
         return $legacy[$key] ?? $default;
     }
