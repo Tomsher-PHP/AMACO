@@ -223,6 +223,52 @@ class Page extends Model
     }
 
     /**
+     * Get dynamic multiple contact locations with Arabic support.
+     *
+     * @param string|null $lang
+     * @return array
+     */
+    public function getLocations($lang = null)
+    {
+        $lang = $lang ?: App::getLocale();
+        $isAr = in_array(strtolower($lang), ['ar', 'ae']);
+        $settings = json_decode($this->data, true) ?: [];
+
+        $locations = $settings['contact_locations'] ?? ($settings['locations'] ?? []);
+        if (!empty($locations) && is_array($locations)) {
+            $items = [];
+            foreach ($locations as $item) {
+                if (empty($item['title']) && empty($item['ar_title']) && empty($item['name']) && empty($item['address'])) {
+                    continue;
+                }
+                $title = ($isAr && !empty($item['ar_title'])) ? $item['ar_title'] : ($item['title'] ?? ($item['name'] ?? ''));
+                $address = ($isAr && !empty($item['ar_address'])) ? $item['ar_address'] : ($item['address'] ?? '');
+                $emailSubtitle = ($isAr && !empty($item['ar_email_subtitle'])) ? $item['ar_email_subtitle'] : ($item['email_subtitle'] ?? 'Please mail us at');
+                $phoneSubtitle = ($isAr && !empty($item['ar_phone_subtitle'])) ? $item['ar_phone_subtitle'] : ($item['phone_subtitle'] ?? 'Call us at');
+                $addressSubtitle = ($isAr && !empty($item['ar_address_subtitle'])) ? $item['ar_address_subtitle'] : ($item['address_subtitle'] ?? 'Address');
+
+                $items[] = [
+                    'title' => $title,
+                    'email' => $item['email'] ?? '',
+                    'email_subtitle' => $emailSubtitle,
+                    'phone' => $item['phone'] ?? '',
+                    'phone_subtitle' => $phoneSubtitle,
+                    'address' => $address,
+                    'address_subtitle' => $addressSubtitle,
+                    'image' => $item['image'] ?? null,
+                    'map_url' => $item['map_url'] ?? '',
+                    'raw' => $item,
+                ];
+            }
+            if (!empty($items)) {
+                return $items;
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * Get selected services for display on the home page.
      *
      * @return \Illuminate\Database\Eloquent\Collection
