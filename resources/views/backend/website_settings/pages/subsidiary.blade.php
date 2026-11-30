@@ -261,7 +261,168 @@
         </div>
     </div>
 
+    {{-- ============================================================
+        2. OVERVIEW SECTION (OUR COMPANIES)
+    ============================================================ --}}
+    <div class="card mb-4 shadow-sm border">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0 h6 font-weight-bold">
+                    <i class="las la-building mr-1 text-primary"></i> {{ __('Overview Section (Our Companies)') }}
+                </h5>
+                <small class="text-muted">{{ __('Top tagline, main heading, and overview description') }}</small>
+            </div>
+            <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+        </div>
 
+        <div class="card-body">
+
+            {{-- Language Switcher Tabs --}}
+            <div class="card mb-3 shadow-none border">
+                <div class="card-header p-2 bg-light">
+                    <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="subsidiaryOverviewLangTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="subsidiary-overview-en-tab" data-toggle="tab" href="#subsidiary-overview-tab-en" role="tab" aria-controls="subsidiary-overview-tab-en" aria-selected="true">
+                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                <span>{{ __('English Content') }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="subsidiary-overview-ar-tab" data-toggle="tab" href="#subsidiary-overview-tab-ar" role="tab" aria-controls="subsidiary-overview-tab-ar" aria-selected="false">
+                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                <span>{{ __('Arabic Content') }}</span>
+                                @if(!empty($settings['ar_overview_title']) || !empty($settings['ar_overview_subtitle']) || !empty($settings['ar_overview_description']))
+                                    <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                @else
+                                    <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                @endif
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            {{-- Language Tab Content --}}
+            <div class="card shadow-none border mb-0">
+                <div class="card-body">
+                    <div class="tab-content" id="subsidiaryOverviewTabContent">
+
+                        {{-- ENGLISH TAB --}}
+                        <div class="tab-pane fade show active" id="subsidiary-overview-tab-en" role="tabpanel" aria-labelledby="subsidiary-overview-en-tab">
+                            {{-- Top Subtitle / Tagline --}}
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                    {{ __('Top Subtitle / Tagline') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="overview_subtitle"
+                                        value="{{ $settings['overview_subtitle'] ?? 'OUR COMPANIES' }}"
+                                        class="form-control form-control-sm"
+                                        placeholder="{{ __('e.g. OUR COMPANIES') }}"
+                                    >
+                                    <small class="text-muted">{{ __('Small uppercase badge/label displayed above the heading.') }}</small>
+                                </div>
+                            </div>
+
+                            {{-- Main Heading --}}
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                    {{ __('Main Heading') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="overview_title"
+                                        value="{{ $settings['overview_title'] ?? 'Our Companies - One Group, Multiple Industries' }}"
+                                        class="form-control form-control-sm"
+                                        placeholder="{{ __('e.g. Our Companies - One Group, Multiple Industries') }}"
+                                    >
+                                </div>
+                            </div>
+
+                            {{-- Overview Description --}}
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                    {{ __('Overview Description') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <textarea
+                                        name="overview_description"
+                                        rows="4"
+                                        class="form-control"
+                                        placeholder="{{ __('Enter companies overview description...') }}"
+                                    >{{ $settings['overview_description'] ?? 'AMACO Investment Group brings together businesses operating across complementary industries. Each company contributes its expertise to the Group\'s wider investment strategy and long-term development.' }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- ARABIC TAB --}}
+                        <div class="tab-pane fade" id="subsidiary-overview-tab-ar" role="tabpanel" aria-labelledby="subsidiary-overview-ar-tab">
+                            {{-- Arabic Subtitle / Tagline --}}
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                    {{ __('Top Subtitle / Tagline (Arabic)') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="ar_overview_subtitle"
+                                        value="{{ $settings['ar_overview_subtitle'] ?? 'شركاتنا التابعة' }}"
+                                        class="form-control form-control-sm text-right"
+                                        dir="rtl"
+                                        placeholder="{{ __('Subtitle in Arabic') }}"
+                                    >
+                                </div>
+                            </div>
+
+                            {{-- Arabic Main Heading --}}
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                    {{ __('Main Heading (Arabic)') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="ar_overview_title"
+                                        value="{{ $settings['ar_overview_title'] ?? 'شركاتنا - مجموعة واحدة، قطاعات متعددة' }}"
+                                        class="form-control form-control-sm text-right"
+                                        dir="rtl"
+                                        placeholder="{{ __('Heading in Arabic') }}"
+                                    >
+                                </div>
+                            </div>
+
+                            {{-- Arabic Overview Description --}}
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                    {{ __('Overview Description (Arabic)') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <textarea
+                                        name="ar_overview_description"
+                                        rows="4"
+                                        class="form-control text-right"
+                                        dir="rtl"
+                                        placeholder="{{ __('Overview description in Arabic') }}"
+                                    >{{ $settings['ar_overview_description'] ?? 'تضم مجموعة أماكو للاستثمار باقة رائدة من الشركات العاملة في قطاعات حيوية ومتكاملة، تسهم كل منها بخبراتها المتخصصة في تحقيق الرؤية الاستثمارية الشاملة للمجموعة ودعم مسيرة التنمية طويلة الأجل.' }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
 
     {{-- SEO --}}
     @include('backend.inc.page_seo', ['settings' => $settings])
