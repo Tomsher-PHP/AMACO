@@ -34,7 +34,17 @@ class PageController extends Controller
      */
     public function index(Request $request)
 	{
-		$pages = \App\Models\Page::where('status',1)->get();
+		$excludedTypes = [
+			'service_details',
+			'blog_details',
+			'subsidiary_single_page',
+			'terms',
+			'privacy_policy',
+		];
+
+		$pages = \App\Models\Page::where('status', 1)
+			->whereNotIn('type', $excludedTypes)
+			->get();
 
         return view('backend.website_settings.pages.index', compact('pages'));
 	}

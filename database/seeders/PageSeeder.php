@@ -484,12 +484,6 @@ class PageSeeder extends Seeder
                 'status' => 1,
             ],
             [
-                'type' => 'service_details',
-                'slug' => 'Service Details Page',
-                'data' => json_encode(['type' => 'service_details']),
-                'status' => 1,
-            ],
-            [
                 'type' => 'blog_listing',
                 'slug' => 'Blogs Listing',
                 'data' => json_encode([
@@ -511,12 +505,6 @@ class PageSeeder extends Seeder
                     'keywords' => 'Amaco, News, Events, Updates, Dubai, UAE, Investment',
                     'ar_keywords' => 'أماكو, أخبار, فعاليات, استثمار, دبي, الإمارات',
                 ]),
-                'status' => 1,
-            ],
-            [
-                'type' => 'blog_details',
-                'slug' => 'Blog Details',
-                'data' => json_encode(['type' => 'blog_details']),
                 'status' => 1,
             ],
             [
@@ -548,12 +536,6 @@ class PageSeeder extends Seeder
                     'keywords' => 'Amaco, Subsidiary Companies, Investment Portfolio, Shares, UAE, Dubai, Construction',
                     'ar_keywords' => 'أماكو, شركات تابعة, محفظة استثمارية, أسهم, الإمارات, دبي, صناعات',
                 ]),
-                'status' => 1,
-            ],
-            [
-                'type' => 'subsidiary_single_page',
-                'slug' => 'Subsidiary Single',
-                'data' => json_encode(['type' => 'subsidiary_single_page']),
                 'status' => 1,
             ],
             [
@@ -591,19 +573,16 @@ class PageSeeder extends Seeder
                 ]),
                 'status' => 1,
             ],
-            [
-                'type' => 'terms',
-                'slug' => 'Terms & Conditions',
-                'data' => json_encode(['type' => 'terms']),
-                'status' => 1,
-            ],
-            [
-                'type' => 'privacy_policy',
-                'slug' => 'Privacy Policy',
-                'data' => json_encode(['type' => 'privacy_policy']),
-                'status' => 1,
-            ],
         ];
+
+        // Remove pages that are no longer managed in page management
+        Page::whereIn('type', [
+            'service_details',
+            'blog_details',
+            'subsidiary_single_page',
+            'terms',
+            'privacy_policy',
+        ])->delete();
 
         foreach ($pages as $pageData) {
             Page::updateOrCreate(
