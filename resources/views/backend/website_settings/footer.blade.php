@@ -548,7 +548,7 @@
                         </label>
                         <div class="col-md-9">
                             <input type="hidden" name="types[]" value="footer_office_email">
-                            <input type="text" class="form-control form-control-sm aiz-tag-input" name="footer_office_email"
+                            <input type="text" class="form-control form-control-sm" name="footer_office_email"
                                 value="{{ get_setting('footer_office_email', 'info@hubtecdubai.com') }}"
                                 placeholder="e.g. info@hubtecdubai.com">
                         </div>
@@ -630,14 +630,13 @@
                     <div class="form-group row mb-0">
                         <label class="col-md-3 col-form-label font-weight-medium">
                             <i class="las la-envelope mr-1 text-primary"></i> Email Address
-                            <small class="d-block text-muted">Multiple emails allowed</small>
                         </label>
                         <div class="col-md-9">
                             <input type="hidden" name="types[]" value="footer_factory_email">
-                            <input type="text" class="form-control form-control-sm aiz-tag-input" name="footer_factory_email"
+                            <input type="text" class="form-control form-control-sm" name="footer_factory_email"
                                 value="{{ get_setting('footer_factory_email', 'info@amacodubai.com, sales@amacodubai.com') }}"
                                 placeholder="e.g. info@amacodubai.com, sales@amacodubai.com">
-                            <small class="text-muted d-block mt-1">Enter one or more email addresses separated by comma or press Enter.</small>
+                            <small class="text-muted d-block mt-1">Separate multiple email addresses with commas.</small>
                         </div>
                     </div>
                 </div>
