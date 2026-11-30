@@ -24,13 +24,6 @@
     </div>
 </div>
 
-<div class="alert alert-info">
-    <strong>Note:</strong>
-    These settings control the common layout and content of the page
-    displaying all subsidiaries. Individual subsidiary details, images,
-    descriptions, and SEO should be managed through the Subsidiary module.
-</div>
-
 <form
     action="{{ route('business_settings.update') }}"
     method="POST"
