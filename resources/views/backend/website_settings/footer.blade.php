@@ -344,21 +344,21 @@
                     @foreach ($compLabelsEn as $k => $cName)
                         <div class="card shadow-none border bg-light p-2 mb-2 repeater-row">
                             <div class="row gutters-10 align-items-center">
-                                <div class="col-md-4 mb-2 mb-md-0">
+                                <div class="col-md-4 mb-md-0">
                                     <div class="input-group input-group-sm">
                                         <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/en.png') }}" height="11"></span></div>
                                         <input type="text" class="form-control" name="footer_companies_labels[]"
                                             value="{{ $cName }}" placeholder="Company Name (EN)">
                                     </div>
                                 </div>
-                                <div class="col-md-4 mb-2 mb-md-0">
+                                <div class="col-md-4 mb-md-0">
                                     <div class="input-group input-group-sm">
                                         <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11"></span></div>
                                         <input type="text" class="form-control text-right" dir="rtl" name="ar_footer_companies_labels[]"
                                             value="{{ $compLabelsAr[$k] ?? '' }}" placeholder="اسم الشركة (AR)">
                                     </div>
                                 </div>
-                                <div class="col-md-3 mb-2 mb-md-0">
+                                <div class="col-md-3 mb-md-0">
                                     <input type="text" class="form-control form-control-sm" name="footer_companies_links[]"
                                         value="{{ $compLinks[$k] ?? '#' }}" placeholder="URL (e.g. /subsidiary/...)">
                                 </div>
@@ -437,21 +437,21 @@
                     @foreach ($usefulLabelsEn as $k => $uLabel)
                         <div class="card shadow-none border bg-light p-2 mb-2 repeater-row">
                             <div class="row gutters-10 align-items-center">
-                                <div class="col-md-4 mb-2 mb-md-0">
+                                <div class="col-md-4 mb-md-0">
                                     <div class="input-group input-group-sm">
                                         <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/en.png') }}" height="11"></span></div>
                                         <input type="text" class="form-control" name="footer_useful_links_labels[]"
                                             value="{{ $uLabel }}" placeholder="Link Label (EN)">
                                     </div>
                                 </div>
-                                <div class="col-md-4 mb-2 mb-md-0">
+                                <div class="col-md-4 mb-md-0">
                                     <div class="input-group input-group-sm">
                                         <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11"></span></div>
                                         <input type="text" class="form-control text-right" dir="rtl" name="ar_footer_useful_links_labels[]"
                                             value="{{ $usefulLabelsAr[$k] ?? '' }}" placeholder="عنوان الرابط (AR)">
                                     </div>
                                 </div>
-                                <div class="col-md-3 mb-2 mb-md-0">
+                                <div class="col-md-3 mb-md-0">
                                     <input type="text" class="form-control form-control-sm" name="footer_useful_links_urls[]"
                                         value="{{ $usefulUrls[$k] ?? '#' }}" placeholder="URL (e.g. /about)">
                                 </div>
@@ -548,9 +548,9 @@
                         </label>
                         <div class="col-md-9">
                             <input type="hidden" name="types[]" value="footer_office_email">
-                            <input type="email" class="form-control form-control-sm" name="footer_office_email"
+                            <input type="text" class="form-control form-control-sm aiz-tag-input" name="footer_office_email"
                                 value="{{ get_setting('footer_office_email', 'info@hubtecdubai.com') }}"
-                                placeholder="info@hubtecdubai.com">
+                                placeholder="e.g. info@hubtecdubai.com">
                         </div>
                     </div>
                 </div>
@@ -627,27 +627,17 @@
                         </div>
                     </div>
 
-                    <div class="form-group row">
+                    <div class="form-group row mb-0">
                         <label class="col-md-3 col-form-label font-weight-medium">
-                            <i class="las la-envelope mr-1 text-primary"></i> Primary Email
+                            <i class="las la-envelope mr-1 text-primary"></i> Email Address
+                            <small class="d-block text-muted">Multiple emails allowed</small>
                         </label>
                         <div class="col-md-9">
                             <input type="hidden" name="types[]" value="footer_factory_email">
-                            <input type="email" class="form-control form-control-sm" name="footer_factory_email"
-                                value="{{ get_setting('footer_factory_email', 'info@amacodubai.com') }}"
-                                placeholder="info@amacodubai.com">
-                        </div>
-                    </div>
-
-                    <div class="form-group row mb-0">
-                        <label class="col-md-3 col-form-label font-weight-medium">
-                            <i class="las la-envelope-open mr-1 text-info"></i> Sales Email
-                        </label>
-                        <div class="col-md-9">
-                            <input type="hidden" name="types[]" value="footer_factory_email_secondary">
-                            <input type="email" class="form-control form-control-sm" name="footer_factory_email_secondary"
-                                value="{{ get_setting('footer_factory_email_secondary', 'sales@amacodubai.com') }}"
-                                placeholder="sales@amacodubai.com">
+                            <input type="text" class="form-control form-control-sm aiz-tag-input" name="footer_factory_email"
+                                value="{{ get_setting('footer_factory_email', 'info@amacodubai.com, sales@amacodubai.com') }}"
+                                placeholder="e.g. info@amacodubai.com, sales@amacodubai.com">
+                            <small class="text-muted d-block mt-1">Enter one or more email addresses separated by comma or press Enter.</small>
                         </div>
                     </div>
                 </div>
@@ -749,7 +739,7 @@
                             <input type="text" class="form-control text-right" dir="rtl" name="ar_footer_companies_labels[]" placeholder="اسم الشركة (AR)">
                         </div>
                     </div>
-                    <div class="col-md-3 mb-2 mb-md-0">
+                    <div class="col-md-3 mb-md-0">
                         <input type="text" class="form-control form-control-sm" name="footer_companies_links[]" placeholder="URL (e.g. /subsidiary/...)">
                     </div>
                     <div class="col-md-1 text-center">
@@ -779,7 +769,7 @@
                             <input type="text" class="form-control text-right" dir="rtl" name="ar_footer_useful_links_labels[]" placeholder="عنوان الرابط (AR)">
                         </div>
                     </div>
-                    <div class="col-md-3 mb-2 mb-md-0">
+                    <div class="col-md-3 mb-md-0">
                         <input type="text" class="form-control form-control-sm" name="footer_useful_links_urls[]" placeholder="URL (e.g. /services)">
                     </div>
                     <div class="col-md-1 text-center">

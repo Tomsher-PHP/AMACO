@@ -47,12 +47,20 @@ class BusinessSettingsController extends Controller
                 }
 
                 
+                $val = $request[$type] ?? null;
+                if (is_string($val) && str_starts_with(trim($val), '[{') && str_ends_with(trim($val), '}]')) {
+                    $decoded = json_decode($val, true);
+                    if (is_array($decoded) && isset($decoded[0]['value'])) {
+                        $val = implode(', ', array_column($decoded, 'value'));
+                    }
+                }
+
                 if($business_settings!=null){
-                    if(gettype($request[$type]) == 'array'){
-                        $business_settings->value = json_encode($request[$type]);
+                    if(gettype($val) == 'array'){
+                        $business_settings->value = json_encode($val);
                     }
                     else {
-                        $business_settings->value = $request[$type];
+                        $business_settings->value = $val;
                     }
                     $business_settings->lang = str_starts_with($type, 'ar_') ? 'ar' : $lang;
                     $business_settings->save();
@@ -60,11 +68,11 @@ class BusinessSettingsController extends Controller
                 else{
                     $business_settings = new BusinessSetting;
                     $business_settings->type = $type;
-                    if(gettype($request[$type]) == 'array'){
-                        $business_settings->value = json_encode($request[$type]);
+                    if(gettype($val) == 'array'){
+                        $business_settings->value = json_encode($val);
                     }
                     else {
-                        $business_settings->value = $request[$type];
+                        $business_settings->value = $val;
                     }
                     $business_settings->lang = str_starts_with($type, 'ar_') ? 'ar' : $lang;
                     $business_settings->save();
