@@ -189,6 +189,40 @@ class Page extends Model
     }
 
     /**
+     * Get dynamic timeline milestones with Arabic support.
+     *
+     * @param string|null $lang
+     * @return array
+     */
+    public function getTimeline($lang = null)
+    {
+        $lang = $lang ?: App::getLocale();
+        $isAr = in_array(strtolower($lang), ['ar', 'ae']);
+        $settings = json_decode($this->data, true) ?: [];
+
+        if (!empty($settings['timeline']) && is_array($settings['timeline'])) {
+            $items = [];
+            foreach ($settings['timeline'] as $item) {
+                if (empty($item['year']) && empty($item['title']) && empty($item['ar_title'])) {
+                    continue;
+                }
+                $items[] = [
+                    'year' => $item['year'] ?? '',
+                    'title' => ($isAr && !empty($item['ar_title'])) ? $item['ar_title'] : ($item['title'] ?? ''),
+                    'description' => ($isAr && !empty($item['ar_description'])) ? $item['ar_description'] : ($item['description'] ?? ''),
+                    'image' => $item['image'] ?? null,
+                    'raw' => $item,
+                ];
+            }
+            if (!empty($items)) {
+                return $items;
+            }
+        }
+
+        return [];
+    }
+
+    /**
      * Get selected services for display on the home page.
      *
      * @return \Illuminate\Database\Eloquent\Collection

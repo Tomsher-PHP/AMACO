@@ -1280,6 +1280,298 @@
                     </div>
                 </div>
 
+                {{-- ============================================================
+                    5. COMPANY HISTORY & TIMELINE SECTION
+                ============================================================ --}}
+                @php
+                    $rawTimeline = $settings['timeline'] ?? [];
+                    if (empty($rawTimeline) || !is_array($rawTimeline)) {
+                        $rawTimeline = [
+                            [
+                                'year' => '2004',
+                                'title' => 'Foundation',
+                                'ar_title' => 'التأسيس والانطلاقة',
+                                'description' => 'Establishment and initial business activities in building materials trading and distribution.',
+                                'ar_description' => 'تأسيس الشركة وانطلاق أولى العمليات التشغيلية في قطاع تجارة وتوزيع مواد البناء.',
+                                'image' => null,
+                            ],
+                            [
+                                'year' => '2021',
+                                'title' => 'Amaco Concrete Industries',
+                                'ar_title' => 'أماكو للصناعات الخرسانية',
+                                'description' => 'Expansion into advanced concrete manufacturing and industrial production facilities.',
+                                'ar_description' => 'التوسع نحو التصنيع الخرساني المتقدم وتدشين المصانع والمنشآت الإنتاجية الحديثة.',
+                                'image' => null,
+                            ],
+                        ];
+                    }
+                @endphp
+
+                <div class="card mb-4 shadow-sm border">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0 h6 font-weight-bold">
+                                <i class="las la-history mr-1 text-primary"></i> {{ __('History & Timeline Section') }}
+                            </h5>
+                            <small class="text-muted">{{ __('Section title, intro text, and dynamic milestones with year, title, description, and image') }}</small>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary font-weight-bold" onclick="addNewTimelineItem()">
+                            <i class="las la-plus mr-1"></i> {{ __('Add Timeline Milestone') }}
+                        </button>
+                    </div>
+
+                    <div class="card-body">
+
+                        {{-- Section Header Texts --}}
+                        <div class="card mb-4 shadow-none border">
+                            <div class="card-header bg-soft-secondary py-2 px-3">
+                                <h6 class="mb-0 font-weight-bold text-dark small text-uppercase">
+                                    <i class="las la-heading mr-1 text-primary"></i> {{ __('History Section Header') }}
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="card mb-3 shadow-none border">
+                                    <div class="card-header p-2 bg-light">
+                                        <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="aboutHistoryLangTabs" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" id="about-history-en-tab" data-toggle="tab" href="#about-history-tab-en" role="tab">
+                                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                                    <span>{{ __('English Content') }}</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" id="about-history-ar-tab" data-toggle="tab" href="#about-history-tab-ar" role="tab">
+                                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                                    <span>{{ __('Arabic Content') }}</span>
+                                                    @if(!empty($settings['ar_history_title']) || !empty($settings['ar_history_description']))
+                                                        <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                                    @else
+                                                        <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                                    @endif
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content">
+                                    {{-- ENGLISH TAB --}}
+                                    <div class="tab-pane fade show active" id="about-history-tab-en" role="tabpanel">
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Section Title') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="history_title"
+                                                    value="{{ $settings['history_title'] ?? 'The History Of Dynamic And Progressive Thinking' }}"
+                                                    class="form-control form-control-sm"
+                                                    placeholder="{{ __('e.g. The History Of Dynamic And Progressive Thinking') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                                {{ __('Section Description') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="history_description"
+                                                    rows="4"
+                                                    class="form-control"
+                                                    placeholder="{{ __('Enter history section description...') }}"
+                                                >{{ $settings['history_description'] ?? 'AMACO\'s history has been characterized by far-reaching decisions and progressive thinking. It is a story of a dynamic, internationally oriented company with an unwavering appreciation of customer needs.' }}</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- ARABIC TAB --}}
+                                    <div class="tab-pane fade" id="about-history-tab-ar" role="tabpanel">
+                                        <div class="form-group row">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Section Title (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <input
+                                                    type="text"
+                                                    name="ar_history_title"
+                                                    value="{{ $settings['ar_history_title'] ?? 'تاريخ حافل بالفكر المتطور والقرارات الاستراتيجية' }}"
+                                                    class="form-control form-control-sm text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Section Title in Arabic') }}"
+                                                >
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row mb-0">
+                                            <label class="col-md-3 col-form-label font-weight-medium">
+                                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                                {{ __('Section Description (Arabic)') }}
+                                            </label>
+                                            <div class="col-md-9">
+                                                <textarea
+                                                    name="ar_history_description"
+                                                    rows="4"
+                                                    class="form-control text-right"
+                                                    dir="rtl"
+                                                    placeholder="{{ __('Section description in Arabic') }}"
+                                                >{{ $settings['ar_history_description'] ?? 'تميز مسار أماكو بقرارات بعيدة المدى وفكر تقدمي متطور، يجسد قصة نجاح شركة ديناميكية ذات رؤية دولية ترتكز على تلبية تطلعات واحتياجات عملائها بأعلى معايير التميز.' }}</textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Dynamic Timeline Milestones Container --}}
+                        <div id="dynamicTimelineContainer">
+                            @foreach($rawTimeline as $tIndex => $timelineItem)
+                                <div class="card border mb-3 timeline-item-card shadow-none" data-timeline-index="{{ $tIndex }}">
+                                    <div class="card-header bg-soft-secondary py-2 px-3 d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <span class="badge badge-primary mr-2 timeline-number-badge">#{{ $tIndex + 1 }}</span>
+                                            <span class="font-weight-bold text-dark timeline-display-title">
+                                                {{ !empty($timelineItem['year']) ? $timelineItem['year'] . ' - ' : '' }}
+                                                {{ !empty($timelineItem['title']) ? $timelineItem['title'] : __('Milestone') }}
+                                            </span>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-outline-danger btn-icon" onclick="removeTimelineItem(this)" title="{{ __('Remove Milestone') }}">
+                                            <i class="las la-trash"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="card-body">
+                                        <div class="row">
+                                            {{-- Milestone Year & Image --}}
+                                            <div class="col-lg-4 col-md-12 mb-3 mb-lg-0 border-right">
+                                                <div class="form-group">
+                                                    <label class="form-label font-weight-medium small">
+                                                        <i class="las la-calendar mr-1 text-primary"></i> {{ __('Year') }} <span class="text-danger">*</span>
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        name="timeline[{{ $tIndex }}][year]"
+                                                        value="{{ $timelineItem['year'] ?? '' }}"
+                                                        class="form-control form-control-sm timeline-year-input"
+                                                        placeholder="{{ __('e.g. 2004, 2021') }}"
+                                                        oninput="updateTimelineHeader(this)"
+                                                    >
+                                                </div>
+
+                                                <div class="form-group mb-0">
+                                                    <label class="form-label font-weight-medium small">
+                                                        <i class="las la-image mr-1 text-primary"></i> {{ __('Milestone Image') }}
+                                                    </label>
+                                                    <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                                        <div class="input-group-prepend">
+                                                            <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                                        </div>
+                                                        <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                                        <input
+                                                            value="{{ $timelineItem['image'] ?? '' }}"
+                                                            type="hidden"
+                                                            name="timeline[{{ $tIndex }}][image]"
+                                                            class="selected-files"
+                                                        >
+                                                    </div>
+                                                    <div class="file-preview box sm"></div>
+                                                </div>
+                                            </div>
+
+                                            {{-- Bilingual Milestone Title & Description --}}
+                                            <div class="col-lg-8 col-md-12">
+                                                <div class="card mb-3 shadow-none border">
+                                                    <div class="card-header p-2 bg-light">
+                                                        <ul class="nav nav-pills nav-fill w-100 page-lang-nav" role="tablist">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active" data-toggle="tab" href="#timeline-item-en-{{ $tIndex }}" role="tab">
+                                                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                                                    <span>{{ __('English Content') }}</span>
+                                                                </a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" data-toggle="tab" href="#timeline-item-ar-{{ $tIndex }}" role="tab">
+                                                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                                                    <span>{{ __('Arabic Content') }}</span>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                                <div class="tab-content">
+                                                    {{-- English Tab --}}
+                                                    <div class="tab-pane fade show active" id="timeline-item-en-{{ $tIndex }}" role="tabpanel">
+                                                        <div class="form-group">
+                                                            <label class="form-label font-weight-medium small">
+                                                                {{ __('Title') }} <span class="text-danger">*</span>
+                                                            </label>
+                                                            <input
+                                                                type="text"
+                                                                name="timeline[{{ $tIndex }}][title]"
+                                                                value="{{ $timelineItem['title'] ?? '' }}"
+                                                                class="form-control form-control-sm timeline-title-input"
+                                                                placeholder="{{ __('e.g. Foundation, Expansion') }}"
+                                                                oninput="updateTimelineHeader(this)"
+                                                            >
+                                                        </div>
+                                                        <div class="form-group mb-0">
+                                                            <label class="form-label font-weight-medium small">
+                                                                {{ __('Description') }}
+                                                            </label>
+                                                            <textarea
+                                                                name="timeline[{{ $tIndex }}][description]"
+                                                                rows="3"
+                                                                class="form-control"
+                                                                placeholder="{{ __('Enter milestone description...') }}"
+                                                            >{{ $timelineItem['description'] ?? '' }}</textarea>
+                                                        </div>
+                                                    </div>
+
+                                                    {{-- Arabic Tab --}}
+                                                    <div class="tab-pane fade" id="timeline-item-ar-{{ $tIndex }}" role="tabpanel">
+                                                        <div class="form-group">
+                                                            <label class="form-label font-weight-medium small">
+                                                                {{ __('Title (Arabic)') }}
+                                                            </label>
+                                                            <input
+                                                                type="text"
+                                                                name="timeline[{{ $tIndex }}][ar_title]"
+                                                                value="{{ $timelineItem['ar_title'] ?? '' }}"
+                                                                class="form-control form-control-sm text-right"
+                                                                dir="rtl"
+                                                                placeholder="{{ __('Milestone title in Arabic') }}"
+                                                            >
+                                                        </div>
+                                                        <div class="form-group mb-0">
+                                                            <label class="form-label font-weight-medium small">
+                                                                {{ __('Description (Arabic)') }}
+                                                            </label>
+                                                            <textarea
+                                                                name="timeline[{{ $tIndex }}][ar_description]"
+                                                                rows="3"
+                                                                class="form-control text-right"
+                                                                dir="rtl"
+                                                                placeholder="{{ __('Milestone description in Arabic') }}"
+                                                            >{{ $timelineItem['ar_description'] ?? '' }}</textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                    </div>
+                </div>
+
                 @include('backend.inc.page_seo', ['settings' => $settings])
 
 
@@ -1676,6 +1968,181 @@
 
             var $newElem = $(html);
             $('#dynamicTabsContainer').append($newElem);
+            $newElem.fadeIn(300);
+            if (typeof AIZ !== 'undefined' && AIZ.uploader) {
+                AIZ.uploader.initFor($newElem);
+            }
+        }
+
+        /*
+         * Dynamic Timeline Helper Functions
+         */
+        var nextTimelineIndex = {{ count($rawTimeline) }};
+
+        function updateTimelineHeader(input) {
+            var $card = $(input).closest('.timeline-item-card');
+            var year = $card.find('.timeline-year-input').val().trim();
+            var title = $card.find('.timeline-title-input').val().trim();
+            var text = (year ? year + ' - ' : '') + (title ? title : '{{ __("Milestone") }}');
+            $card.find('.timeline-display-title').text(text);
+        }
+
+        function removeTimelineItem(btn) {
+            var $cards = $('#dynamicTimelineContainer .timeline-item-card');
+            if ($cards.length <= 1) {
+                AIZ.plugins.notify('warning', '{{ __("At least one timeline milestone is required.") }}');
+                return;
+            }
+            $(btn).closest('.timeline-item-card').slideUp(200, function() {
+                $(this).remove();
+                renumberTimeline();
+            });
+        }
+
+        function renumberTimeline() {
+            $('#dynamicTimelineContainer .timeline-item-card').each(function(idx) {
+                $(this).attr('data-timeline-index', idx);
+                $(this).find('.timeline-number-badge').text('#' + (idx + 1));
+                $(this).find('input[name*="[year]"]').attr('name', 'timeline[' + idx + '][year]');
+                $(this).find('input[name*="[image]"]').attr('name', 'timeline[' + idx + '][image]');
+                $(this).find('input[name*="[title]"]').attr('name', 'timeline[' + idx + '][title]');
+                $(this).find('input[name*="[ar_title]"]').attr('name', 'timeline[' + idx + '][ar_title]');
+                $(this).find('textarea[name*="[description]"]').attr('name', 'timeline[' + idx + '][description]');
+                $(this).find('textarea[name*="[ar_description]"]').attr('name', 'timeline[' + idx + '][ar_description]');
+            });
+        }
+
+        function addNewTimelineItem() {
+            var newIndex = nextTimelineIndex++;
+            var count = $('#dynamicTimelineContainer .timeline-item-card').length + 1;
+
+            var html = `
+                <div class="card border mb-3 timeline-item-card shadow-none" data-timeline-index="${newIndex}" style="display:none;">
+                    <div class="card-header bg-soft-secondary py-2 px-3 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <span class="badge badge-primary mr-2 timeline-number-badge">#${count}</span>
+                            <span class="font-weight-bold text-dark timeline-display-title">{{ __('New Milestone') }} #${count}</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-icon" onclick="removeTimelineItem(this)" title="{{ __('Remove Milestone') }}">
+                            <i class="las la-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-lg-4 col-md-12 mb-3 mb-lg-0 border-right">
+                                <div class="form-group">
+                                    <label class="form-label font-weight-medium small">
+                                        <i class="las la-calendar mr-1 text-primary"></i> {{ __('Year') }} <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        name="timeline[${newIndex}][year]"
+                                        value=""
+                                        class="form-control form-control-sm timeline-year-input"
+                                        placeholder="{{ __('e.g. 2004, 2021') }}"
+                                        oninput="updateTimelineHeader(this)"
+                                    >
+                                </div>
+
+                                <div class="form-group mb-0">
+                                    <label class="form-label font-weight-medium small">
+                                        <i class="las la-image mr-1 text-primary"></i> {{ __('Milestone Image') }}
+                                    </label>
+                                    <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                        </div>
+                                        <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                        <input type="hidden" name="timeline[${newIndex}][image]" class="selected-files">
+                                    </div>
+                                    <div class="file-preview box sm"></div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-8 col-md-12">
+                                <div class="card mb-3 shadow-none border">
+                                    <div class="card-header p-2 bg-light">
+                                        <ul class="nav nav-pills nav-fill w-100 page-lang-nav" role="tablist">
+                                            <li class="nav-item">
+                                                <a class="nav-link active" data-toggle="tab" href="#timeline-item-en-${newIndex}" role="tab">
+                                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                                    <span>{{ __('English Content') }}</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link" data-toggle="tab" href="#timeline-item-ar-${newIndex}" role="tab">
+                                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                                    <span>{{ __('Arabic Content') }}</span>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="timeline-item-en-${newIndex}" role="tabpanel">
+                                        <div class="form-group">
+                                            <label class="form-label font-weight-medium small">
+                                                {{ __('Title') }} <span class="text-danger">*</span>
+                                            </label>
+                                            <input
+                                                type="text"
+                                                name="timeline[${newIndex}][title]"
+                                                value=""
+                                                class="form-control form-control-sm timeline-title-input"
+                                                placeholder="{{ __('e.g. Foundation, Expansion') }}"
+                                                oninput="updateTimelineHeader(this)"
+                                            >
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label font-weight-medium small">
+                                                {{ __('Description') }}
+                                            </label>
+                                            <textarea
+                                                name="timeline[${newIndex}][description]"
+                                                rows="3"
+                                                class="form-control"
+                                                placeholder="{{ __('Enter milestone description...') }}"
+                                            ></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="tab-pane fade" id="timeline-item-ar-${newIndex}" role="tabpanel">
+                                        <div class="form-group">
+                                            <label class="form-label font-weight-medium small">
+                                                {{ __('Title (Arabic)') }}
+                                            </label>
+                                            <input
+                                                type="text"
+                                                name="timeline[${newIndex}][ar_title]"
+                                                value=""
+                                                class="form-control form-control-sm text-right"
+                                                dir="rtl"
+                                                placeholder="{{ __('Milestone title in Arabic') }}"
+                                            >
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label font-weight-medium small">
+                                                {{ __('Description (Arabic)') }}
+                                            </label>
+                                            <textarea
+                                                name="timeline[${newIndex}][ar_description]"
+                                                rows="3"
+                                                class="form-control text-right"
+                                                dir="rtl"
+                                                placeholder="{{ __('Milestone description in Arabic') }}"
+                                            ></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+            var $newElem = $(html);
+            $('#dynamicTimelineContainer').append($newElem);
             $newElem.fadeIn(300);
             if (typeof AIZ !== 'undefined' && AIZ.uploader) {
                 AIZ.uploader.initFor($newElem);
