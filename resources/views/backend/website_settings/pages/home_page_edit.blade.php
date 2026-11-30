@@ -2249,6 +2249,142 @@
                 </div>
             </div>
 
+            {{-- ============================================================
+                9. FAQ SECTION (FREQUENTLY ASKED QUESTIONS)
+            ============================================================ --}}
+            @php
+                $allFaqCategories = $faqCategories ?? \App\Models\FaqCategory::where('is_active', 1)->withCount('faqs')->orderBy('sort_order', 'asc')->get();
+                $selectedFaqCatId = $homeSettings['faq_category_id'] ?? '';
+            @endphp
+
+            <div class="card mb-4 shadow-sm border">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0 h6 font-weight-bold">
+                            <i class="las la-question-circle mr-1 text-primary"></i> {{ __('FAQ Section (Frequently Asked Questions)') }}
+                        </h5>
+                        <small class="text-muted">{{ __('Section title (with Arabic translation) and category selection to display questions') }}</small>
+                    </div>
+                    <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+                </div>
+
+                <div class="card-body">
+
+                    {{-- Language Switcher for FAQ Section Title --}}
+                    <div class="card mb-3 shadow-none border">
+                        <div class="card-header p-2 bg-light">
+                            <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="faqLangTabs" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="faq-en-tab" data-toggle="tab" href="#faq-tab-en" role="tab" aria-controls="faq-tab-en" aria-selected="true">
+                                        <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                        <span>{{ __('English Content') }}</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" id="faq-ar-tab" data-toggle="tab" href="#faq-tab-ar" role="tab" aria-controls="faq-tab-ar" aria-selected="false">
+                                        <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                        <span>{{ __('Arabic Content') }}</span>
+                                        @if(!empty($homeSettings['ar_faq_title']))
+                                            <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                        @else
+                                            <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                        @endif
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    {{-- Translatable Section Title --}}
+                    <div class="card shadow-none border mb-4">
+                        <div class="card-body">
+                            <div class="tab-content" id="faqLangTabContent">
+
+                                {{-- ENGLISH TAB --}}
+                                <div class="tab-pane fade show active" id="faq-tab-en" role="tabpanel" aria-labelledby="faq-en-tab">
+                                    <div class="form-group row mb-0">
+                                        <label class="col-md-3 col-form-label font-weight-medium">
+                                            {{ __('Section Title') }}
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <div class="col-md-9">
+                                            <input
+                                                type="text"
+                                                name="faq_title"
+                                                value="{{ $homeSettings['faq_title'] ?? 'Frequently Asked Questions' }}"
+                                                class="form-control form-control-sm"
+                                                placeholder="{{ __('e.g. Frequently Asked Questions') }}"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {{-- ARABIC TAB --}}
+                                <div class="tab-pane fade" id="faq-tab-ar" role="tabpanel" aria-labelledby="faq-ar-tab">
+                                    <div class="form-group row mb-0">
+                                        <label class="col-md-3 col-form-label font-weight-medium">
+                                            {{ __('Section Title (Arabic)') }}
+                                        </label>
+                                        <div class="col-md-9">
+                                            <input
+                                                type="text"
+                                                name="ar_faq_title"
+                                                value="{{ $homeSettings['ar_faq_title'] ?? '' }}"
+                                                class="form-control form-control-sm text-right"
+                                                dir="rtl"
+                                                placeholder="{{ __('Optional Arabic heading (defaults to English if left blank)') }}"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- FAQ Category Selection --}}
+                    <div class="card shadow-none border mb-0">
+                        <div class="card-header bg-light py-2 px-3">
+                            <h6 class="mb-0 font-weight-bold text-dark">
+                                <i class="las la-list-ul mr-1 text-primary"></i> {{ __('Select FAQ Category') }}
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    {{ __('Choose FAQ Category') }}
+                                    <small class="text-muted d-block">{{ __('Questions from this category will show on the homepage') }}</small>
+                                </label>
+                                <div class="col-md-9">
+                                    <select
+                                        name="faq_category_id"
+                                        class="form-control aiz-selectpicker"
+                                        data-live-search="true"
+                                        title="{{ __('Select FAQ Category...') }}"
+                                    >
+                                        <option value="" {{ empty($selectedFaqCatId) ? 'selected' : '' }}>
+                                            {{ __('All Active Questions (No category filter)') }}
+                                        </option>
+                                        @foreach($allFaqCategories as $category)
+                                            <option
+                                                value="{{ $category->id }}"
+                                                {{ (string)$selectedFaqCatId === (string)$category->id ? 'selected' : '' }}
+                                            >
+                                                {{ $category->name }} ({{ $category->faqs_count ?? $category->faqs->count() }} {{ __('Questions') }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small class="text-muted mt-1 d-block">
+                                        <i class="las la-info-circle mr-1"></i> {{ __('Questions and answers from the selected category will be rendered in an interactive accordion on the homepage.') }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
             {{-- Update Button --}}
             <div class="text-right mb-4">
                 <button type="submit" class="btn btn-primary">

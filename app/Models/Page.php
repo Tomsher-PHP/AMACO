@@ -338,4 +338,22 @@ class Page extends Model
             ],
         ];
     }
+
+    /**
+     * Get FAQs to display on the home page based on the selected FAQ category.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function getFaqs()
+    {
+        $settings = json_decode($this->data, true) ?: [];
+        $categoryId = $settings['faq_category_id'] ?? null;
+
+        $query = Faq::where('is_active', 1)->orderBy('sort_order', 'asc');
+        if (!empty($categoryId)) {
+            $query->where('faq_category_id', $categoryId);
+        }
+
+        return $query->get();
+    }
 }
