@@ -1,15 +1,17 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/css/app.css',
-                'resources/js/app.js',
+                'resources/css/frontend.css',
+                'resources/js/frontend.js',
             ],
             refresh: true,
         }),
+        tailwindcss(),
     ],
 
     server: {
@@ -17,14 +19,7 @@ export default defineConfig({
         port: 5173,
         strictPort: false,
         hmr: {
-            host: '127.0.0.1'
-        }
-    },
-
-    build: {
-        target: 'esnext',
-        commonjsOptions: {
-            transformMixedEsModules: true,
+            host: '127.0.0.1',
         },
     },
 });

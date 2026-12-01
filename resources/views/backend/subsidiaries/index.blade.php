@@ -57,7 +57,7 @@
                                 <a href="{{ route('subsidiaries.edit', $company) }}"
                                    class="btn btn-sm btn-info">Edit</a>
 
-                                @if($company->status === 'published')
+                                @if($company->status === 'published' && \Illuminate\Support\Facades\Route::has('subsidiaries.show'))
                                     <a href="{{ route('subsidiaries.show', $company->slug) }}"
                                        target="_blank" rel="noopener noreferrer"
                                        class="btn btn-sm btn-secondary">

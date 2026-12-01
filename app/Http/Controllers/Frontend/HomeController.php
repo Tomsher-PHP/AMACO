@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
-use App\Models\Banner;
-use App\Models\Page;
-use App\Models\Testimonials;
-use App\Models\Upload;
+use App\Models\Blog;
 use App\Models\Contacts;
+use App\Models\Faq;
+use App\Models\Page;
+use App\Models\Service;
+use App\Models\SubsidiaryCompany;
 use Illuminate\Http\Request;
 use Artesaos\SEOTools\Facades\JsonLd;
 use Artesaos\SEOTools\Facades\OpenGraph;
@@ -23,108 +24,128 @@ class HomeController extends Controller
 {
     public function loadSEO($model)
     {
-        SEOTools::setTitle($model['title']);
-        OpenGraph::setTitle($model['title']);
-        TwitterCard::setTitle($model['title']);
+        $title = $model['title'] ?? '';
+        if (!empty($title)) {
+            SEOTools::setTitle($title);
+            SEOMeta::setTitle($title);
+            JsonLd::setTitle($title);
+        }
+        if (!empty($model['og_title'] ?: $title)) {
+            OpenGraph::setTitle($model['og_title'] ?: $title);
+        }
+        if (!empty($model['twitter_title'] ?: $title)) {
+            TwitterCard::setTitle($model['twitter_title'] ?: $title);
+        }
 
-        SEOMeta::setTitle($model['title']);
-        SEOMeta::setDescription($model['meta_description']);
-        SEOMeta::addKeyword($model['keywords']);
+        if (!empty($model['meta_description'])) {
+            SEOMeta::setDescription($model['meta_description']);
+            JsonLd::setDescription($model['meta_description']);
+        }
+        if (!empty($model['keywords'])) {
+            SEOMeta::addKeyword($model['keywords']);
+        }
 
-        OpenGraph::setTitle($model['og_title']);
-        OpenGraph::setDescription($model['og_description']);
+        if (!empty($model['og_description'])) {
+            OpenGraph::setDescription($model['og_description']);
+        }
         OpenGraph::setUrl(URL::full());
-        OpenGraph::addProperty('locale', 'en_US');
+        OpenGraph::addProperty('locale', app()->getLocale() === 'ar' ? 'ar_AE' : 'en_US');
         OpenGraph::addProperty('type', $model['og_type'] ?? 'website');
-        OpenGraph::addImage(uploaded_asset(get_setting('default_seo_og_image')) ?? URL::to(asset('assets/img/logo.png')));
 
-        JsonLd::setTitle($model['title']);
-        JsonLd::setDescription($model['meta_description']);
-        JsonLd::setType('Page');
+        $ogImage = !empty($model['meta_image'])
+            ? uploaded_asset($model['meta_image'])
+            : (!empty(get_setting('default_seo_og_image')) ? uploaded_asset(get_setting('default_seo_og_image')) : null);
+        if (!empty($ogImage)) {
+            OpenGraph::addImage($ogImage);
+        }
 
-        TwitterCard::setTitle($model['twitter_title']);
-        TwitterCard::setSite('@pcgarage');
-        TwitterCard::setDescription($model['twitter_description']);
+        JsonLd::setType('WebPage');
 
-        SEOTools::jsonLd()->addImage(URL::to(asset('assets/img/favicon.ico')));
+        if (!empty($model['twitter_description'])) {
+            TwitterCard::setDescription($model['twitter_description']);
+        }
     }
 
     public function index()
     {
-        $page = Page::where('slug', 'home')->first();
-        $page_content = $page ? json_decode($page->data, true) : [];
+        $locale = app()->getLocale() ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
+        $page = Page::where('type', 'home')->first() ?? Page::where('slug', 'Home')->first();
+        $page_content = $page ? (json_decode($page->data, true) ?? []) : [];
+
+        $getLocalized = function (string $key, $default = '') use ($page, $page_content, $locale) {
+            if ($page) {
+                $val = $page->getContent($key, $locale);
+                if (!empty($val)) {
+                    return $val;
+                }
+            }
+            return $page_content[$key] ?? $default;
+        };
 
         $seoContents = [
-            'title' => $page_content['meta_title'] ?? '',
-            'meta_description' => $page_content['meta_description'] ?? '',
-            'keywords' => $page_content['keywords'] ?? '',
-            'og_title' => $page_content['og_title'] ?? '',
-            'og_description' => $page_content['og_description'] ?? '',
-            'twitter_title' => $page_content['twitter_title'] ?? '',
-            'twitter_description' => $page_content['twitter_description'] ?? '',
+            'title' => $getLocalized('meta_title', ''),
+            'meta_description' => $getLocalized('meta_description', ''),
+            'keywords' => $getLocalized('keywords', ''),
+            'og_title' => $getLocalized('og_title', $getLocalized('meta_title', '')),
+            'og_description' => $getLocalized('og_description', $getLocalized('meta_description', '')),
+            'twitter_title' => $getLocalized('twitter_title', $getLocalized('meta_title', '')),
+            'twitter_description' => $getLocalized('twitter_description', $getLocalized('meta_description', '')),
+            'meta_image' => $page_content['meta_image'] ?? null,
         ];
 
         $this->loadSEO($seoContents);
 
-        // Fetch the banners data
-        $banner_ids = $page_content['home_banners'] ?? [];
-        $banners = collect();
-        if (!empty($banner_ids)) {
-            $banners = Banner::with(['mainImage', 'mobileImage'])
-                ->whereIn('id', $banner_ids)
-                ->where('status', 1)
-                ->orderByRaw("FIELD(id," . implode(',', $banner_ids) . ")")
-                ->get();
-        }
-
-
-
-
-
-        // --- Middle Banners ---
-        $middleBannerIds = $page_content['middle_banners'] ?? [];
-        $middleBanners = collect();
-        if (!empty($middleBannerIds)) {
-            $middleBanners = Banner::with(['mainImage', 'mobileImage'])
-                ->whereIn('id', $middleBannerIds)
-                ->where('status', 1)
-                ->orderByRaw("FIELD(id," . implode(',', $middleBannerIds) . ")")
-                ->get();
-        }
-
-
-
-        //Middle full banner
-        $middleFullBannerIds = $page_content['middle_full_banner'] ?? [];
-        $middleFullBanners = collect();
-        if (!empty($middleFullBannerIds)) {
-            $middleFullBanners = Banner::with(['mainImage', 'mobileImage'])
-                ->whereIn('id', $middleFullBannerIds)
-                ->where('status', 1)
-                ->orderByRaw("FIELD(id," . implode(',', $middleFullBannerIds) . ")")
-                ->get();
-        }
-
-
-
-        //Testimoanials details
-        $testimonialsText = Testimonials::where('type', 'text')
-            ->where('status', 1)
-            ->latest()
+        // Subsidiaries
+        $subsidiaries = SubsidiaryCompany::published()
+            ->orderBy('sort_order')
+            ->orderBy('id')
             ->get();
 
-        $testimonialsVideo = Testimonials::where('type', 'video')
+        // Services (Selected on Home Page, or empty if none selected/present)
+        $selectedServiceIds = array_values(array_filter((array) ($page_content['selected_services'] ?? ($page_content['services'] ?? []))));
+        if (!empty($selectedServiceIds)) {
+            $servicesMap = Service::with('service_translations')
+                ->whereIn('id', $selectedServiceIds)
+                ->where('status', 1)
+                ->get()
+                ->keyBy('id');
+            $services = collect($selectedServiceIds)
+                ->map(fn ($id) => $servicesMap->get($id))
+                ->filter()
+                ->values();
+        } else {
+            $services = Service::with('service_translations')
+                ->where('status', 1)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get();
+        }
+
+        // Latest News & Events (1 featured + up to 3 vertical list)
+        $blogs = Blog::with('blog_translations')
             ->where('status', 1)
-            ->latest()
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->take(4)
             ->get();
 
-        // Footer content
-        $homePageFooters = $page_content['footers'] ?? [];
-        $footerImageIds = collect($homePageFooters)->pluck('footer_image')->filter()->toArray();
-        $footerUploads = Upload::whereIn('id', $footerImageIds)->get()->keyBy('id');
+        // FAQs filtered by selected category if set
+        $faqCategoryId = $page_content['faq_category_id'] ?? null;
+        $faqs = Faq::with('faq_translations')
+            ->where('is_active', 1)
+            ->when(!empty($faqCategoryId), fn ($q) => $q->where('faq_category_id', $faqCategoryId))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
-
-        return view('frontend.home', compact('page_content', 'banners', 'middleBanners', 'middleFullBanners', 'testimonialsText', 'testimonialsVideo', 'homePageFooters', 'footerUploads'));
+        return view('frontend.home', compact(
+            'page',
+            'page_content',
+            'subsidiaries',
+            'services',
+            'blogs',
+            'faqs'
+        ));
     }
 
     public function about()
