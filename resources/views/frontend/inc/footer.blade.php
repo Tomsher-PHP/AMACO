@@ -19,7 +19,6 @@
         return asset('storage/' . ltrim((string) $idOrPath, '/'));
     };
 
-    $ctaBgImage = $resolveAsset(get_setting('footer_cta_bg'));
     $ctaTitle = get_setting('footer_cta_title', '', $locale);
     $ctaDesc = get_setting('footer_cta_description', '', $locale);
     $ctaBtnText = get_setting('footer_cta_btn_text', '', $locale);

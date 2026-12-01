@@ -47,25 +47,6 @@
         <div class="card-body bg-white">
             <div class="form-group row">
                 <label class="col-md-3 col-form-label font-weight-medium">
-                    <i class="las la-image mr-1 text-primary"></i> Background Banner Image
-                    <small class="d-block text-muted">Recommended: 1920x450px or gold gradient texture</small>
-                </label>
-                <div class="col-md-9">
-                    <div class="input-group" data-toggle="aizuploader" data-type="image">
-                        <div class="input-group-prepend">
-                            <div class="input-group-text bg-soft-secondary font-weight-medium">Browse</div>
-                        </div>
-                        <div class="form-control form-control-sm file-amount">Choose File</div>
-                        <input type="hidden" name="types[]" value="footer_cta_bg">
-                        <input type="hidden" name="footer_cta_bg" class="selected-files"
-                            value="{{ get_setting('footer_cta_bg') }}">
-                    </div>
-                    <div class="file-preview box sm mt-2"></div>
-                </div>
-            </div>
-
-            <div class="form-group row">
-                <label class="col-md-3 col-form-label font-weight-medium">
                     <i class="las la-link mr-1 text-primary"></i> Button Destination URL
                 </label>
                 <div class="col-md-9">
