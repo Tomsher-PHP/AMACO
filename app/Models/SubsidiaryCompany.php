@@ -26,18 +26,26 @@ class SubsidiaryCompany extends Model
         'enquiry_enabled',
         'meta_title',
         'meta_description',
+        'data',
+        'faq_category_id',
         'sort_order',
         'status',
         'created_by',
     ];
 
     protected $casts = [
+        'data' => 'array',
         'services' => 'array',
         'highlights' => 'array',
         'documents' => 'array',
         'enquiry_enabled' => 'boolean',
         'sort_order' => 'integer',
     ];
+
+    public function faqCategory()
+    {
+        return $this->belongsTo(FaqCategory::class, 'faq_category_id');
+    }
 
     public function enquiries(): HasMany
     {
