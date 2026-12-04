@@ -206,6 +206,74 @@ class HomeController extends Controller
         ));
     }
 
+    public function subsidiaryDetail(string $slug)
+    {
+        $locale = app()->getLocale() ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
+        $isAr = in_array(strtolower($locale), ['ar', 'ae'], true);
+
+        $company = SubsidiaryCompany::published()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $cData = $company->data ?? [];
+
+        $companyName = ($isAr && !empty($cData['ar_name'])) ? $cData['ar_name'] : $company->name;
+        $metaTitle = ($isAr && !empty($cData['ar_meta_title']))
+            ? $cData['ar_meta_title']
+            : ($company->meta_title ?: $companyName);
+        $metaDesc = ($isAr && !empty($cData['ar_meta_description']))
+            ? $cData['ar_meta_description']
+            : ($company->meta_description ?: ($company->short_description ?: $company->tagline));
+
+        $this->loadSEO([
+            'title' => $metaTitle,
+            'meta_description' => $metaDesc,
+            'keywords' => $cData['keywords'] ?? '',
+            'og_title' => $cData['og_title'] ?? $metaTitle,
+            'og_description' => $cData['og_description'] ?? $metaDesc,
+            'twitter_title' => $cData['twitter_title'] ?? $metaTitle,
+            'twitter_description' => $cData['twitter_description'] ?? $metaDesc,
+            'meta_image' => $cData['image'] ?? $cData['banner_image'] ?? $company->banner_image,
+        ]);
+
+        $companyServices = Service::with('service_translations')
+            ->where('status', 1)
+            ->where(function ($q) use ($company) {
+                $q->where('subsidiary_id', $company->id)
+                    ->orWhereHas('subsidiaries', function ($sq) use ($company) {
+                        $sq->where('subsidiary_company_id', $company->id);
+                    });
+            })
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $otherServices = Service::with('service_translations')
+            ->where('status', 1)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $faqCategoryId = $company->faq_category_id;
+        $faqs = Faq::with('faq_translations')
+            ->where('is_active', 1)
+            ->when(!empty($faqCategoryId), fn ($q) => $q->where('faq_category_id', $faqCategoryId))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $homePage = Page::where('type', 'home')->first();
+        $homeContent = $homePage ? (json_decode($homePage->data, true) ?: []) : [];
+
+        return view('frontend.subsidiary_show', compact(
+            'company',
+            'companyServices',
+            'otherServices',
+            'faqs',
+            'homeContent'
+        ));
+    }
+
     public function terms()
     {
         $page = Page::where('type', 'terms')->first();

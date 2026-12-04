@@ -720,4 +720,33 @@
             });
         });
     }
+
+    /* ============================================================
+       10. HORIZONTAL SCROLL GALLERY PARALLAX
+    ============================================================ */
+    var gallerySection = document.getElementById('scroll-gallery-section');
+    var galleryTrack = document.getElementById('scroll-gallery-track');
+    if (gallerySection && galleryTrack) {
+        var galleryTicking = false;
+        function updateGalleryScroll() {
+            var rect = gallerySection.getBoundingClientRect();
+            var vh = window.innerHeight;
+            if (rect.top <= vh && rect.bottom >= 0) {
+                var progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+                var overflow = Math.max(0, galleryTrack.scrollWidth - galleryTrack.parentElement.clientWidth);
+                var shift = Math.min(overflow, Math.max(120, overflow)) * progress * 0.6;
+                var dirSign = isRtl ? 1 : -1;
+                galleryTrack.style.transform = 'translate3d(' + (dirSign * shift) + 'px, 0, 0)';
+            }
+            galleryTicking = false;
+        }
+        window.addEventListener('scroll', function () {
+            if (!galleryTicking) {
+                window.requestAnimationFrame(updateGalleryScroll);
+                galleryTicking = true;
+            }
+        }, { passive: true });
+        window.addEventListener('resize', updateGalleryScroll, { passive: true });
+        updateGalleryScroll();
+    }
 })();

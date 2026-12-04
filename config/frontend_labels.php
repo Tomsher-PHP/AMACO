@@ -105,4 +105,24 @@ return [
         'en' => 'X (Twitter)',
         'ar' => 'إكس (تويتر)',
     ],
+    'name' => [
+        'en' => 'Name',
+        'ar' => 'الاسم',
+    ],
+    'email' => [
+        'en' => 'Email',
+        'ar' => 'البريد الإلكتروني',
+    ],
+    'phone' => [
+        'en' => 'Phone',
+        'ar' => 'رقم الهاتف',
+    ],
+    'subject' => [
+        'en' => 'Subject',
+        'ar' => 'الموضوع',
+    ],
+    'message' => [
+        'en' => 'Message',
+        'ar' => 'الرسالة',
+    ],
 ];
