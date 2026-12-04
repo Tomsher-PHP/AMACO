@@ -166,9 +166,9 @@
                                         <i class="las la-edit"></i>
                                     </a>
 
-                                    @if(Route::has('service.show'))
+                                    @if(Route::has('services.show'))
                                         <a
-                                            href="{{ route('service.show', $service->slug) }}"
+                                            href="{{ route('services.show', $service->slug) }}"
                                             target="_blank"
                                             class="btn btn-soft-info btn-icon btn-circle btn-sm"
                                             title="View"

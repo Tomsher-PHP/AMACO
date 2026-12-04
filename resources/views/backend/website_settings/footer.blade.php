@@ -412,7 +412,7 @@
                     @php
                         $usefulLabelsEn = json_decode(get_setting('footer_useful_links_labels', '[]', 'en'), true) ?: ['Home', 'About Us', 'Shares & Investment', 'Services', 'News', 'Contact Us'];
                         $usefulLabelsAr = json_decode(get_setting('ar_footer_useful_links_labels', '[]', 'ar'), true) ?: ['الرئيسية', 'من نحن', 'الأسهم والاستثمار', 'خدماتنا', 'الأخبار', 'اتصل بنا'];
-                        $usefulUrls = json_decode(get_setting('footer_useful_links_urls', '[]'), true) ?: ['/', '/about', '/shares-and-investment', '/services', '/blogs', '/contact'];
+                        $usefulUrls = json_decode(get_setting('footer_useful_links_urls', '[]'), true) ?: ['/', '/about', '/shares-and-investment', '/services', '/news', '/contact'];
                     @endphp
 
                     @foreach ($usefulLabelsEn as $k => $uLabel)

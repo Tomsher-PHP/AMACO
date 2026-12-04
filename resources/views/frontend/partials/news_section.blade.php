@@ -24,7 +24,7 @@
                     $fBlogTitle = $featuredBlog->getTranslation('name', $locale) ?: $featuredBlog->name;
                     $fBlogImg = $resolveAsset($featuredBlog->image);
                     $fBlogDate = $featuredBlog->blog_date ? \Carbon\Carbon::parse($featuredBlog->blog_date)->format('d M Y') : ($featuredBlog->created_at ? $featuredBlog->created_at->format('d M Y') : '');
-                    $fBlogUrl = \Illuminate\Support\Facades\Route::has('blogs.details') ? route('blogs.details', $featuredBlog->slug) : url('/blogs/' . $featuredBlog->slug);
+                    $fBlogUrl = \Illuminate\Support\Facades\Route::has('blogs.details') ? route('blogs.details', $featuredBlog->slug) : url('/news/' . $featuredBlog->slug);
                 @endphp
                 <article class="lg:col-span-6 group cursor-pointer">
                     <a href="{{ $fBlogUrl }}" class="block">
@@ -55,7 +55,7 @@
                             $bTitle = $blog->getTranslation('name', $locale) ?: $blog->name;
                             $bImg = $resolveAsset($blog->image);
                             $bDate = $blog->blog_date ? \Carbon\Carbon::parse($blog->blog_date)->format('d M Y') : ($blog->created_at ? $blog->created_at->format('d M Y') : '');
-                            $bUrl = \Illuminate\Support\Facades\Route::has('blogs.details') ? route('blogs.details', $blog->slug) : url('/blogs/' . $blog->slug);
+                            $bUrl = \Illuminate\Support\Facades\Route::has('blogs.details') ? route('blogs.details', $blog->slug) : url('/news/' . $blog->slug);
                         @endphp
                         <article class="group cursor-pointer {{ $loop->first ? 'pb-8 pt-0' : ($loop->last ? 'pt-8' : 'pb-8 pt-8') }}">
                             <a href="{{ $bUrl }}" class="flex items-start gap-6 sm:gap-8">

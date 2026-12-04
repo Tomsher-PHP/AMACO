@@ -125,4 +125,12 @@ return [
         'en' => 'Message',
         'ar' => 'الرسالة',
     ],
+    'recent_news' => [
+        'en' => 'Recent News',
+        'ar' => 'أحدث الأخبار',
+    ],
+    'share_via' => [
+        'en' => 'Share via',
+        'ar' => 'مشاركة عبر',
+    ],
 ];

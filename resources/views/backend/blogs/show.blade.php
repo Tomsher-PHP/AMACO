@@ -316,7 +316,7 @@
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0">
                             <span class="text-muted">Slug</span>
                             <span class="font-weight-medium text-truncate ml-2" style="max-width: 180px;" title="{{ $blog->slug }}">
-                                /blogs/{{ $blog->slug }}
+                                /news/{{ $blog->slug }}
                             </span>
                         </li>
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0">

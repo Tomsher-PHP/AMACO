@@ -62,7 +62,7 @@
                                                     {{ $blog->name }}
                                                 </div>
                                                 <small class="text-muted d-block">
-                                                    /blogs/{{ $blog->slug }}
+                                                    /news/{{ $blog->slug }}
                                                 </small>
                                                 <div class="mt-1">
                                                     <span class="badge badge-inline badge-soft-info" title="English">

@@ -298,6 +298,122 @@ class HomeController extends Controller
         ));
     }
 
+    public function serviceDetail(string $slug)
+    {
+        $locale = app()->getLocale() ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
+
+        $service = Service::with(['service_translations', 'faq_category'])
+            ->where('slug', $slug)
+            ->where('status', 1)
+            ->firstOrFail();
+
+        $serviceName = $service->getTranslation('name', $locale) ?: $service->name;
+        $serviceTitle = $service->getTranslation('title', $locale) ?: $serviceName;
+        $metaTitle = $service->getTranslation('meta_title', $locale) ?: $serviceTitle;
+        $metaDesc = $service->getTranslation('meta_description', $locale)
+            ?: ($service->getTranslation('short_description', $locale) ?: '');
+
+        $this->loadSEO([
+            'title' => $metaTitle,
+            'meta_description' => $metaDesc,
+            'keywords' => $service->getTranslation('meta_keywords', $locale) ?: ($service->meta_keywords ?? ''),
+            'og_title' => $service->getTranslation('og_title', $locale) ?: $metaTitle,
+            'og_description' => $service->getTranslation('og_description', $locale) ?: $metaDesc,
+            'twitter_title' => $service->getTranslation('twitter_title', $locale) ?: $metaTitle,
+            'twitter_description' => $service->getTranslation('twitter_description', $locale) ?: $metaDesc,
+            'meta_image' => $service->banner_image ?: $service->image,
+        ]);
+
+        $faqCategoryId = $service->faq_category_id;
+        $faqs = Faq::with('faq_translations')
+            ->where('is_active', 1)
+            ->when(!empty($faqCategoryId), fn ($q) => $q->where('faq_category_id', $faqCategoryId))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $blogs = Blog::with('blog_translations')
+            ->where('status', 1)
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
+
+        $listingPage = Page::where('type', 'service_listing')->first();
+        $listingContent = $listingPage ? (json_decode($listingPage->data, true) ?: []) : [];
+
+        return view('frontend.service_show', compact(
+            'service',
+            'faqs',
+            'blogs',
+            'listingContent'
+        ));
+    }
+
+    public function blogs()
+    {
+        [, $page, $page_content] = $this->resolvePageContext('blog_listing', 'News & Events');
+
+        $blogs = Blog::with('blog_translations')
+            ->where('status', 1)
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('frontend.blogs', compact(
+            'page',
+            'page_content',
+            'blogs'
+        ));
+    }
+
+    public function blogDetail(string $slug)
+    {
+        $locale = app()->getLocale() ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
+
+        $blog = Blog::with('blog_translations')
+            ->where('slug', $slug)
+            ->where('status', 1)
+            ->firstOrFail();
+
+        $blogTitle = $blog->getTranslation('name', $locale) ?: $blog->name;
+        $metaTitle = $blog->getTranslation('meta_title', $locale) ?: $blogTitle;
+        $metaDesc = $blog->getTranslation('meta_description', $locale)
+            ?: \Illuminate\Support\Str::limit(strip_tags((string) ($blog->getTranslation('description', $locale) ?: $blog->description)), 160);
+
+        $this->loadSEO([
+            'title' => $metaTitle,
+            'meta_description' => $metaDesc,
+            'keywords' => $blog->getTranslation('keywords', $locale) ?: ($blog->keywords ?? ''),
+            'og_title' => $blog->getTranslation('og_title', $locale) ?: $metaTitle,
+            'og_description' => $blog->getTranslation('og_description', $locale) ?: $metaDesc,
+            'twitter_title' => $blog->getTranslation('twitter_title', $locale) ?: $metaTitle,
+            'twitter_description' => $blog->getTranslation('twitter_description', $locale) ?: $metaDesc,
+            'meta_image' => $blog->image,
+        ]);
+
+        $recentBlogs = Blog::with('blog_translations')
+            ->where('status', 1)
+            ->where('id', '!=', $blog->id)
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
+
+        $listingPage = Page::where('type', 'blog_listing')->first();
+        $listingContent = $listingPage ? (json_decode($listingPage->data, true) ?: []) : [];
+
+        $detailsPage = Page::where('type', 'blog_details')->first();
+        $detailsContent = $detailsPage ? (json_decode($detailsPage->data, true) ?: []) : [];
+
+        return view('frontend.blog_show', compact(
+            'blog',
+            'recentBlogs',
+            'listingContent',
+            'detailsContent'
+        ));
+    }
+
     public function terms()
     {
         $page = Page::where('type', 'terms')->first();
