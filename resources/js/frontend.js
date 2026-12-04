@@ -734,8 +734,8 @@
             if (rect.top <= vh && rect.bottom >= 0) {
                 var progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
                 var overflow = Math.max(0, galleryTrack.scrollWidth - galleryTrack.parentElement.clientWidth);
-                var shift = Math.min(overflow, Math.max(120, overflow)) * progress * 0.6;
-                var dirSign = isRtl ? 1 : -1;
+                var shift = overflow * progress;
+                var dirSign = document.documentElement.dir === 'rtl' ? 1 : -1;
                 galleryTrack.style.transform = 'translate3d(' + (dirSign * shift) + 'px, 0, 0)';
             }
             galleryTicking = false;

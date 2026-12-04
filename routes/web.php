@@ -20,8 +20,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->middleware('nocache')->name('home');
 Route::get('/about', [HomeController::class, 'about'])->middleware('nocache')->name('about');
 Route::get('/shares-and-investment', [HomeController::class, 'subsidiaries'])->middleware('nocache')->name('subsidiaries');
-Route::get('/subsidiaries/{slug}', [HomeController::class, 'subsidiaryDetail'])->middleware('nocache')->name('subsidiaries.show');
-Route::post('/subsidiaries/{slug}/enquire', [SubsidiaryController::class, 'enquire'])->name('subsidiaries.enquire');
+Route::get('/shares-and-investment/{slug}', [HomeController::class, 'subsidiaryDetail'])->middleware('nocache')->name('subsidiaries.show');
+Route::post('/shares-and-investment/{slug}/enquire', [SubsidiaryController::class, 'enquire'])->name('subsidiaries.enquire');
 Route::get('/language/{locale}', function (string $locale) {
     if (in_array($locale, ['en', 'ar'], true)) {
         session(['locale' => $locale]);

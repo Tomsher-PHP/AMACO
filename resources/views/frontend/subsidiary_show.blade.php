@@ -148,12 +148,7 @@
         }
     }
 
-    // 6. OTHER SERVICES (SOLUTION SLIDER)
-    $otherServicesTitleRaw = $isAr
-        ? trim((string) ($homeContent['ar_services_title'] ?? ($homeContent['services_title'] ?? '')))
-        : trim((string) ($homeContent['services_title'] ?? ''));
-
-    // 7. CONTACT & MAP
+    // 6. CONTACT & MAP
     $mapUrl = trim((string) ($cData['map_url'] ?? ''));
     $contactEmail = trim((string) ($cData['contact_email'] ?? ''));
     $contactEmailSub = $getField('contact_email_subtitle', 'ar_contact_email_subtitle') ?: ($isAr ? 'راسلنا عبر البريد الإلكتروني' : 'Please mail us at');
@@ -656,109 +651,6 @@
 </section>
 @endif
 <!--//company goals-->
-
-<!--other services-->
-@if ($otherServices->isNotEmpty())
-<section id="services" class="w-full py-[50px] sm:py-[100px] bg-white text-black overflow-hidden">
-    <div
-        class="mx-auto w-full max-w-full px-6 sm:max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-7xl 2xl:max-w-[1600px] flex flex-col justify-center gap-[50px] lg:gap-[80px]">
-
-        <div class="mb-0 sm:mb-16 lg:mb-20 flex justify-center">
-            <h2
-                class="text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-medium tracking-tight text-black leading-[1.12] max-w-xl">
-                @if ($otherServicesTitleRaw !== '')
-                    {!! nl2br(e($otherServicesTitleRaw)) !!}
-                @else
-                    {{ $isAr ? 'لديك احتياج، ولدينا' : 'You Have A Need, We Have The' }}
-                    <span class="text-primary">{{ $isAr ? 'الحل' : 'SOLUTION' }}</span>
-                @endif
-            </h2>
-        </div>
-
-        <div class="relative w-full">
-            <div class="overflow-hidden w-full">
-                <div id="services-track"
-                    class="flex transition-transform duration-500 ease-out will-change-transform -mx-3 cursor-grab select-none">
-
-                    @foreach ($otherServices as $idx => $svc)
-                        @php
-                            $svcTitle = $svc->getTranslation('title', $locale) ?: ($svc->getTranslation('name', $locale) ?: ($svc->title ?: $svc->name));
-                            $svcDesc = $svc->getTranslation('short_description', $locale) ?: ($svc->getTranslation('description', $locale) ?: ($svc->short_description ?: ''));
-                            $svcImg = $resolveAsset($svc->image);
-                            $svcNum = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
-                            $svcContactUrl = \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : '#contact';
-                        @endphp
-                        <div class="service-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/4 px-3">
-                            <div
-                                class="group relative w-full h-[460px] sm:h-[490px] lg:h-[520px] overflow-hidden bg-zinc-900 cursor-pointer shadow-md">
-                                @if ($svcImg)
-                                    <img src="{{ $svcImg }}" alt="{{ $svcTitle }}"
-                                        class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
-                                @endif
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-400 group-hover:opacity-0">
-                                </div>
-
-                                <div
-                                    class="absolute bottom-6 start-6 sm:bottom-8 sm:start-8 z-10 transition-all duration-400 group-hover:opacity-0 group-hover:translate-y-2 pointer-events-none">
-                                    <h4 class="text-[25px] font-medium text-white tracking-relaxed">
-                                        {{ $svcTitle }}
-                                    </h4>
-                                </div>
-
-                                <div
-                                    class="absolute inset-0 z-20 bg-[#BD9D54]/92 backdrop-blur-[1px] p-6 sm:p-8 flex flex-col justify-between opacity-0 translate-y-4 transition-all duration-500 cubic-bezier(0.25, 1, 0.5, 1) group-hover:opacity-100 group-hover:translate-y-0 text-white">
-                                    <div>
-                                        <span class="text-xs sm:text-sm font-medium tracking-widest text-white/90">{{ $svcNum }}</span>
-                                        <h4 class="text-xl sm:text-2xl font-medium text-white mt-2 tracking-tight">{{ $svcTitle }}</h4>
-                                    </div>
-                                    @if ($svcDesc !== '')
-                                        <p class="text-[18px] text-white leading-relaxed font-normal my-auto line-clamp-5">
-                                            {{ \Illuminate\Support\Str::limit($svcDesc, 170) }}
-                                        </p>
-                                    @endif
-                                    <a href="{{ $svcContactUrl }}"
-                                        class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:underline mt-auto group/link">
-                                        <span>{{ frontend_label('enquire_now', 'Enquire Now', $locale) }}</span>
-                                        <svg class="rtl:rotate-180" width="7" height="12" viewBox="0 0 7 12" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M0.75 0.75L5.75 5.75L0.75 10.75" stroke-width="1.5"
-                                                stroke-linecap="round" stroke-linejoin="round" stroke="white"></path>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3.5 mt-8 sm:mt-10">
-                <button id="services-prev" type="button" aria-label="{{ frontend_label('previous_services', 'Previous services', $locale) }}"
-                    class="w-11 h-11 sm:w-12 sm:h-12 bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed select-none">
-                    <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="19" y1="12" x2="5" y2="12"></line>
-                        <polyline points="12 19 5 12 12 5"></polyline>
-                    </svg>
-                </button>
-                <button id="services-next" type="button" aria-label="{{ frontend_label('next_services', 'Next services', $locale) }}"
-                    class="w-11 h-11 sm:w-12 sm:h-12 bg-[#BD9D54] hover:bg-[#a68843] text-white flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed select-none">
-                    <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-            </div>
-
-        </div>
-
-    </div>
-</section>
-@endif
-<!--//other services-->
 
 <!--company contact-->
 @if ($mapUrl !== '' || $contactEmail !== '' || $contactPhone !== '' || $contactAddress !== '' || $company->enquiry_enabled || $hasCompanySocials)

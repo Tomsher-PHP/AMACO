@@ -173,7 +173,7 @@
                         $compName = ($isAr && !empty($cData['ar_name'])) ? $cData['ar_name'] : $company->name;
                         $compUrl = \Illuminate\Support\Facades\Route::has('subsidiaries.show')
                             ? route('subsidiaries.show', $company->slug)
-                            : url('/subsidiaries/' . $company->slug);
+                            : url('/shares-and-investment/' . $company->slug);
                     @endphp
                     <a href="{{ $compUrl }}"
                         class="group relative w-full aspect-[16/11] min-h-[380px] lg:min-h-[460px] overflow-hidden bg-zinc-900 cursor-pointer shadow-lg">

@@ -138,7 +138,7 @@
                             $coverSrc = $resolveAsset($cData['image'] ?? $cData['banner_image'] ?? $company->banner_image);
                             $logoSrc = $resolveAsset($cData['company_logo'] ?? null);
                             $compTitle = ($isAr && !empty($cData['ar_name'])) ? $cData['ar_name'] : $company->name;
-                            $compUrl = url('/subsidiaries/' . $company->slug);
+                            $compUrl = url('/shares-and-investment/' . $company->slug);
                         @endphp
                         <a href="{{ $compUrl }}"
                             class="group relative w-full aspect-[16/11] min-h-[250px] overflow-hidden bg-zinc-900 cursor-pointer shadow-lg">

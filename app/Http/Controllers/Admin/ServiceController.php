@@ -32,7 +32,9 @@ class ServiceController extends Controller
     public function create()
     {
         $subsidiaries = SubsidiaryCompany::query()
-            ->where('status', 1)
+            ->where(function ($q) {
+                $q->where('status', 'published')->orWhere('status', 1);
+            })
             ->orderBy('name')
             ->get();
 
@@ -313,7 +315,9 @@ class ServiceController extends Controller
         $service = Service::with(['subsidiary', 'subsidiaries', 'faq_category', 'service_translations'])->findOrFail($id);
 
         $subsidiaries = SubsidiaryCompany::query()
-            ->where('status', 1)
+            ->where(function ($q) {
+                $q->where('status', 'published')->orWhere('status', 1);
+            })
             ->orderBy('name')
             ->get();
 

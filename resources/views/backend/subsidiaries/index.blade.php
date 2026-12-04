@@ -85,7 +85,7 @@
                                                 {{ $company->name }}
                                             </div>
                                             <small class="text-muted d-block">
-                                                /subsidiaries/{{ $company->slug }}
+                                                /shares-and-investment/{{ $company->slug }}
                                             </small>
                                             <div class="mt-1">
                                                 <span class="badge badge-inline badge-soft-info" title="English">

@@ -42,7 +42,7 @@ class Banner extends Model
             return $service ? url('/service/' . $service->slug) : '#';
         } elseif (($this->link_ref == 'subsidiary' || $this->link_ref == 'subsidiary_company') && $this->link_ref_id !== null) {
             $company = SubsidiaryCompany::find($this->link_ref_id);
-            return $company ? ($company->website_url ?: url('/subsidiaries/' . $company->slug)) : '#';
+            return $company ? ($company->website_url ?: url('/shares-and-investment/' . $company->slug)) : '#';
         } elseif ($this->link_ref == 'external' && $this->link !== null) {
             return $this->link;
         } elseif ($this->link_ref == 'product' && $this->link_ref_id !== null) {

@@ -248,12 +248,6 @@ class HomeController extends Controller
             ->orderBy('id')
             ->get();
 
-        $otherServices = Service::with('service_translations')
-            ->where('status', 1)
-            ->orderBy('sort_order')
-            ->orderBy('id')
-            ->get();
-
         $faqCategoryId = $company->faq_category_id;
         $faqs = Faq::with('faq_translations')
             ->where('is_active', 1)
@@ -262,15 +256,10 @@ class HomeController extends Controller
             ->orderBy('id')
             ->get();
 
-        $homePage = Page::where('type', 'home')->first();
-        $homeContent = $homePage ? (json_decode($homePage->data, true) ?: []) : [];
-
         return view('frontend.subsidiary_show', compact(
             'company',
             'companyServices',
-            'otherServices',
-            'faqs',
-            'homeContent'
+            'faqs'
         ));
     }
 
