@@ -54,7 +54,7 @@
     $bannerTitle = $getText('banner_title');
     $breadcrumbTitle = $bannerTitle !== ''
         ? $bannerTitle
-        : (get_setting('fl_about_us', '', $locale) ?: ($isAr ? 'من نحن' : 'About Us'));
+        : frontend_label('about_us', 'About Us', $locale);
 
     // 2. ABOUT & STATS
     $aboutSubtitle = $getText('about_subtitle');
@@ -171,12 +171,12 @@
         class="relative z-10 w-full mx-auto max-w-full px-6 sm:max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-7xl 2xl:max-w-[1600px] flex flex-col justify-center gap-[50px] lg:gap-[80px] pt-36 sm:pt-40 md:pt-44 pb-16 sm:pb-20">
         <div class="w-full">
 
-            <nav aria-label="Breadcrumb" class="mb-4 sm:mb-5">
+            <nav aria-label="{{ frontend_label('breadcrumb', 'Breadcrumb', $locale) }}" class="mb-4 sm:mb-5">
                 <ol class="flex items-center gap-5 text-xs sm:text-sm text-white/80 font-normal">
                     <li class="inline-flex items-center">
                         <a href="{{ route('home') }}"
                             class="inline-flex items-center text-white/80 hover:text-white transition-colors duration-200"
-                            title="{{ $isAr ? 'الرئيسية' : 'Home' }}">
+                            title="{{ frontend_label('home', 'Home', $locale) }}">
                             <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -421,10 +421,10 @@
                         <div class="mt-4">
                             <button type="button" id="chairman-read-more-btn" aria-expanded="false"
                                 aria-controls="chairman-more-content"
-                                data-read-more="{{ $isAr ? 'اقرأ المزيد' : 'READ MORE' }}"
-                                data-read-less="{{ $isAr ? 'اقرأ أقل' : 'READ LESS' }}"
+                                data-read-more="{{ frontend_label('read_more', 'Read More', $locale) }}"
+                                data-read-less="{{ frontend_label('read_less', 'Read Less', $locale) }}"
                                 class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary hover:text-white transition-colors duration-300 cursor-pointer select-none group">
-                                <span id="chairman-read-more-label">{{ $isAr ? 'اقرأ المزيد' : 'READ MORE' }}</span>
+                                <span id="chairman-read-more-label">{{ frontend_label('read_more', 'Read More', $locale) }}</span>
                                 <svg id="chairman-read-more-icon"
                                     class="w-3.5 h-3.5 stroke-current fill-none transition-transform duration-300 group-hover:translate-y-0.5"
                                     viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"

@@ -45,7 +45,7 @@
     $bannerTitle = $getText('banner_title');
     $breadcrumbTitle = $bannerTitle !== ''
         ? $bannerTitle
-        : (get_setting('fl_shares_and_investment', '', $locale) ?: ($isAr ? 'الأسهم والاستثمار' : 'Shares & Investment'));
+        : frontend_label('shares_and_investment', 'Shares & Investment', $locale);
 
     // 2. OVERVIEW
     $overviewSubtitle = $getText('overview_subtitle');
@@ -82,12 +82,12 @@
         class="relative z-10 w-full mx-auto max-w-full px-6 sm:max-w-xl md:max-w-3xl lg:max-w-5xl xl:max-w-7xl 2xl:max-w-[1600px] flex flex-col justify-center gap-[50px] lg:gap-[80px] pt-36 sm:pt-40 md:pt-44 pb-16 sm:pb-20">
         <div class="w-full">
 
-            <nav aria-label="Breadcrumb" class="mb-4 sm:mb-5">
+            <nav aria-label="{{ frontend_label('breadcrumb', 'Breadcrumb', $locale) }}" class="mb-4 sm:mb-5">
                 <ol class="flex items-center gap-5 text-xs sm:text-sm text-white/80 font-normal">
                     <li class="inline-flex items-center">
                         <a href="{{ route('home') }}"
                             class="inline-flex items-center text-white/80 hover:text-white transition-colors duration-200"
-                            title="{{ $isAr ? 'الرئيسية' : 'Home' }}">
+                            title="{{ frontend_label('home', 'Home', $locale) }}">
                             <svg width="14" height="13" viewBox="0 0 14 13" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
                                 <path

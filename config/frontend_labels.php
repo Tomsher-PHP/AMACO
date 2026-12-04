@@ -19,7 +19,7 @@ return [
     ],
     'news' => [
         'en' => 'News',
-        'ar' => '',
+        'ar' => 'الأخبار',
     ],
     'faqs' => [
         'en' => 'FAQs',
@@ -31,7 +31,7 @@ return [
     ],
     'shares_and_investment' => [
         'en' => 'Shares & Investment',
-        'ar' => '',
+        'ar' => 'الأسهم والاستثمار',
     ],    
     'learn_more' => [
         'en' => 'Learn More',
@@ -48,5 +48,61 @@ return [
     'footer_copyright' => [
         'en' => 'All Rights Reserved.',
         'ar' => 'جميع الحقوق محفوظة.',
+    ],
+    'read_less' => [
+        'en' => 'Read Less',
+        'ar' => 'اقرأ أقل',
+    ],
+    'enquire_now' => [
+        'en' => 'Enquire Now',
+        'ar' => 'استفسر الآن',
+    ],
+    'main_navigation' => [
+        'en' => 'Main Navigation',
+        'ar' => 'التنقل الرئيسي',
+    ],
+    'switch_to_arabic' => [
+        'en' => 'Switch to Arabic',
+        'ar' => 'التبديل إلى اللغة العربية',
+    ],
+    'switch_to_english' => [
+        'en' => 'Switch to English',
+        'ar' => 'التبديل إلى اللغة الإنجليزية',
+    ],
+    'toggle_side_panel' => [
+        'en' => 'Toggle Side Panel',
+        'ar' => 'فتح القائمة الجانبية',
+    ],
+    'breadcrumb' => [
+        'en' => 'Breadcrumb',
+        'ar' => 'مسار التنقل',
+    ],
+    'mission_vision_values_tabs' => [
+        'en' => 'Mission, Vision and Values Tabs',
+        'ar' => 'علامات تبويب الرسالة والرؤية والقيم',
+    ],
+    'previous_services' => [
+        'en' => 'Previous services',
+        'ar' => 'الخدمات السابقة',
+    ],
+    'next_services' => [
+        'en' => 'Next services',
+        'ar' => 'الخدمات التالية',
+    ],
+    'instagram' => [
+        'en' => 'Instagram',
+        'ar' => 'إنستغرام',
+    ],
+    'linkedin' => [
+        'en' => 'LinkedIn',
+        'ar' => 'لينكدإن',
+    ],
+    'facebook' => [
+        'en' => 'Facebook',
+        'ar' => 'فيسبوك',
+    ],
+    'twitter' => [
+        'en' => 'X (Twitter)',
+        'ar' => 'إكس (تويتر)',
     ],
 ];

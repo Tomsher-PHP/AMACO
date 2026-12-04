@@ -26,13 +26,13 @@
     $drawerDescription = get_setting('header_drawer_description', '', $locale);
 
     $navItems = [
-        ['label' => $isAr ? 'الرئيسية' : 'Home', 'url' => route('home'), 'delay' => '100ms'],
-        ['label' => $isAr ? 'من نحن' : 'About Us', 'url' => \Illuminate\Support\Facades\Route::has('about') ? route('about') : url('/about'), 'delay' => '150ms'],
-        ['label' => $isAr ? 'الأسهم والاستثمارات' : 'Shares & Investments', 'url' => \Illuminate\Support\Facades\Route::has('subsidiaries') ? route('subsidiaries') : url('/shares-and-investment'), 'delay' => '200ms'],
-        ['label' => $isAr ? 'الخدمات' : 'Services', 'url' => url('/services'), 'delay' => '250ms'],
-        ['label' => $isAr ? 'الأخبار' : 'News', 'url' => \Illuminate\Support\Facades\Route::has('blogs') ? route('blogs') : url('/blogs'), 'delay' => '300ms'],
-        ['label' => $isAr ? 'الوظائف' : 'Careers', 'url' => url('/careers'), 'delay' => '350ms'],
-        ['label' => $isAr ? 'اتصل بنا' : 'Contact Us', 'url' => \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : url('/contact'), 'delay' => '350ms'],
+        ['label' => frontend_label('home', 'Home', $locale), 'url' => route('home'), 'delay' => '100ms'],
+        ['label' => frontend_label('about_us', 'About Us', $locale), 'url' => \Illuminate\Support\Facades\Route::has('about') ? route('about') : url('/about'), 'delay' => '150ms'],
+        ['label' => frontend_label('shares_and_investment', 'Shares & Investment', $locale), 'url' => \Illuminate\Support\Facades\Route::has('subsidiaries') ? route('subsidiaries') : url('/shares-and-investment'), 'delay' => '200ms'],
+        ['label' => frontend_label('services', 'Services', $locale), 'url' => url('/services'), 'delay' => '250ms'],
+        ['label' => frontend_label('news', 'News', $locale), 'url' => \Illuminate\Support\Facades\Route::has('blogs') ? route('blogs') : url('/blogs'), 'delay' => '300ms'],
+        ['label' => frontend_label('careers', 'Careers', $locale), 'url' => url('/careers'), 'delay' => '350ms'],
+        ['label' => frontend_label('contact_us', 'Contact Us', $locale), 'url' => \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : url('/contact'), 'delay' => '350ms'],
     ];
 
     $drawerCompanies = \App\Models\SubsidiaryCompany::published()
@@ -56,7 +56,7 @@
         </a>
 
         <!-- 2. MAIN NAVIGATION (Visible on Desktop lg+) -->
-        <nav class="hidden lg:flex items-center gap-9 xl:gap-12" aria-label="{{ $isAr ? 'التنقل الرئيسي' : 'Main Navigation' }}">
+        <nav class="hidden lg:flex items-center gap-9 xl:gap-12" aria-label="{{ frontend_label('main_navigation', 'Main Navigation', $locale) }}">
             @foreach ($navItems as $item)
                 <a href="{{ $item['url'] }}"
                     class="nav-link relative py-2 text-xs xl:text-sm font-medium uppercase tracking-[0.5px] transition-colors duration-300 hover:text-primary group">{{ $item['label'] }}</a>
@@ -66,7 +66,7 @@
         <!-- 3. LANGUAGE SWITCHER & BURGER MENU BUTTON -->
         <div class="relative z-50 flex items-center gap-3 sm:gap-5">
             <a href="{{ route('language.switch', $isAr ? 'en' : 'ar') }}" id="lang-switch-btn"
-                aria-label="{{ $isAr ? 'التبديل إلى اللغة الإنجليزية' : 'Switch to Arabic' }}"
+                aria-label="{{ $isAr ? frontend_label('switch_to_english', 'Switch to English', $locale) : frontend_label('switch_to_arabic', 'Switch to Arabic', $locale) }}"
                 class="lang-switch inline-flex items-center gap-1.5 px-3 py-1.5 border border-current/40 text-xs font-medium tracking-wider uppercase transition-all duration-300 hover:border-primary hover:text-primary cursor-pointer">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -77,7 +77,7 @@
                 <span>{{ $isAr ? 'EN' : 'AR' }}</span>
             </a>
 
-            <button id="burger-btn" type="button" aria-label="{{ $isAr ? 'فتح القائمة الجانبية' : 'Toggle Side Panel' }}"
+            <button id="burger-btn" type="button" aria-label="{{ frontend_label('toggle_side_panel', 'Toggle Side Panel', $locale) }}"
                 aria-expanded="false"
                 class="group relative z-50 flex flex-col items-center justify-center gap-[10px] w-[60px] sm:w-[80px] h-11 focus:outline-none cursor-pointer hover:opacity-80 transition-opacity duration-300">
                 <span

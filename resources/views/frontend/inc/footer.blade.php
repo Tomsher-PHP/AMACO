@@ -61,6 +61,9 @@
     $factoryEmails = array_values(array_filter(array_map('trim', explode(',', (string) get_setting('footer_factory_email', '')))));
 
     $copyrightRaw = (string) get_setting('frontend_copyright_text', '', $locale);
+    if ($copyrightRaw === '') {
+        $copyrightRaw = frontend_label('footer_copyright', '', $locale);
+    }
     $copyrightText = str_replace('{{year}}', date('Y'), $copyrightRaw);
     $designedByText = get_setting('footer_designed_by_text', '', $locale);
     $designedByUrl = get_setting('footer_designed_by_url', '');
@@ -151,7 +154,7 @@
                                 @if ($hasAnySocial)
                                     <div class="flex items-center gap-2.5">
                                         @if (!empty($socials['instagram']))
-                                            <a href="{{ $socials['instagram'] }}" aria-label="{{ $isAr ? 'إنستغرام' : 'Instagram' }}" target="_blank" rel="noopener noreferrer"
+                                            <a href="{{ $socials['instagram'] }}" aria-label="{{ frontend_label('instagram', 'Instagram', $locale) }}" target="_blank" rel="noopener noreferrer"
                                                 class="w-8 h-8 rounded-full bg-[#BD9D54] hover:bg-[#a38540] text-white flex items-center justify-center transition-colors duration-300 text-xs shadow-sm">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                                     <path
@@ -161,7 +164,7 @@
                                         @endif
 
                                         @if (!empty($socials['linkedin']))
-                                            <a href="{{ $socials['linkedin'] }}" aria-label="{{ $isAr ? 'لينكدإن' : 'LinkedIn' }}" target="_blank" rel="noopener noreferrer"
+                                            <a href="{{ $socials['linkedin'] }}" aria-label="{{ frontend_label('linkedin', 'LinkedIn', $locale) }}" target="_blank" rel="noopener noreferrer"
                                                 class="w-8 h-8 rounded-full bg-[#BD9D54] hover:bg-[#a38540] text-white flex items-center justify-center transition-colors duration-300 text-xs shadow-sm">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                                     <path
@@ -171,7 +174,7 @@
                                         @endif
 
                                         @if (!empty($socials['facebook']))
-                                            <a href="{{ $socials['facebook'] }}" aria-label="{{ $isAr ? 'فيسبوك' : 'Facebook' }}" target="_blank" rel="noopener noreferrer"
+                                            <a href="{{ $socials['facebook'] }}" aria-label="{{ frontend_label('facebook', 'Facebook', $locale) }}" target="_blank" rel="noopener noreferrer"
                                                 class="w-8 h-8 rounded-full bg-[#BD9D54] hover:bg-[#a38540] text-white flex items-center justify-center transition-colors duration-300 text-xs shadow-sm">
                                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                                                     <path
@@ -181,7 +184,7 @@
                                         @endif
 
                                         @if (!empty($socials['twitter']))
-                                            <a href="{{ $socials['twitter'] }}" aria-label="{{ $isAr ? 'إكس (تويتر)' : 'X (Twitter)' }}" target="_blank" rel="noopener noreferrer"
+                                            <a href="{{ $socials['twitter'] }}" aria-label="{{ frontend_label('twitter', 'X (Twitter)', $locale) }}" target="_blank" rel="noopener noreferrer"
                                                 class="w-8 h-8 rounded-full bg-[#BD9D54] hover:bg-[#a38540] text-white flex items-center justify-center transition-colors duration-300 text-xs shadow-sm">
                                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                                                     <path

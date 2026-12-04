@@ -292,7 +292,7 @@
 
         <div class="w-full mx-auto">
 
-            <div class="flex items-center flex-wrap" role="tablist" aria-label="{{ $isAr ? 'علامات تبويب الرسالة والرؤية والقيم' : 'Mission, Vision and Values Tabs' }}">
+            <div class="flex items-center flex-wrap" role="tablist" aria-label="{{ frontend_label('mission_vision_values_tabs', 'Mission, Vision and Values Tabs', $locale) }}">
                 @foreach ($mvTabs as $tIdx => $tabItem)
                     <button type="button" role="tab" id="tab-btn-{{ $tIdx }}" aria-controls="tab-content-{{ $tIdx }}"
                         aria-selected="{{ $tIdx === 0 ? 'true' : 'false' }}"
@@ -558,7 +558,7 @@
                                         @endif
                                         <a href="{{ $svcContactUrl }}"
                                             class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:underline mt-auto group/link">
-                                            <span>{{ $isAr ? 'استفسر الآن' : 'Enquire Now' }}</span>
+                                            <span>{{ frontend_label('enquire_now', 'Enquire Now', $locale) }}</span>
                                             <svg class="rtl:rotate-180" width="7" height="12" viewBox="0 0 7 12" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M0.75 0.75L5.75 5.75L0.75 10.75" stroke-width="1.5"
@@ -574,7 +574,7 @@
                 </div>
 
                 <div class="flex items-center gap-3.5 mt-8 sm:mt-10">
-                    <button id="services-prev" type="button" aria-label="{{ $isAr ? 'الخدمات السابقة' : 'Previous services' }}"
+                    <button id="services-prev" type="button" aria-label="{{ frontend_label('previous_services', 'Previous services', $locale) }}"
                         class="w-11 h-11 sm:w-12 sm:h-12 bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed select-none">
                         <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -582,7 +582,7 @@
                             <polyline points="12 19 5 12 12 5"></polyline>
                         </svg>
                     </button>
-                    <button id="services-next" type="button" aria-label="{{ $isAr ? 'الخدمات التالية' : 'Next services' }}"
+                    <button id="services-next" type="button" aria-label="{{ frontend_label('next_services', 'Next services', $locale) }}"
                         class="w-11 h-11 sm:w-12 sm:h-12 bg-[#BD9D54] hover:bg-[#a68843] text-white flex items-center justify-center transition-all duration-300 shadow-sm cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed select-none">
                         <svg class="w-4 h-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                             stroke-linecap="round" stroke-linejoin="round">
