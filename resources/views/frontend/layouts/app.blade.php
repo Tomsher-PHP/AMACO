@@ -15,6 +15,13 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&display=swap">
     @vite(['resources/css/frontend.css', 'resources/js/frontend.js'])
     @stack('styles')
+    <style>
+        .enquiry-error{
+            color: #af0000;
+            font-size: 1rem;
+            margin-top: 0.575rem;
+        }
+    </style>
 </head>
 
 <body class="min-h-screen flex flex-col justify-between">

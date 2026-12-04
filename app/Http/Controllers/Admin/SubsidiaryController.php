@@ -176,16 +176,31 @@ class SubsidiaryController extends Controller
 
         abort_unless($company->enquiry_enabled, 404);
 
+        $isAr = app()->getLocale() === 'ar';
+
         // Hidden honeypot field for basic bot detection.
         if ($request->filled('website_confirmation')) {
-            return back()->with('success', 'Thank you. Your enquiry has been received.');
+            $honeypotMessage = $isAr
+                ? 'شكراً لك. تم استلام استفسارك بنجاح.'
+                : 'Thank you. Your enquiry has been received.';
+
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => $honeypotMessage,
+                ]);
+            }
+
+            return back()->with('success', $honeypotMessage);
         }
 
         $key = 'subsidiary-enquiry:' . $request->ip();
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             throw ValidationException::withMessages([
-                'email' => 'Too many enquiries. Please try again later.',
+                'email' => $isAr
+                    ? 'تم إرسال عدد كبير جداً من الاستفسارات. يرجى المحاولة لاحقاً.'
+                    : 'Too many enquiries. Please try again later.',
             ]);
         }
 
@@ -205,10 +220,18 @@ class SubsidiaryController extends Controller
             'status' => 'new',
         ]);
 
-        return back()->with(
-            'success',
-            'Thank you for contacting ' . $company->name . '. Your enquiry has been received.'
-        );
+        $successMessage = $isAr
+            ? 'شكراً لتواصلك مع ' . $company->name . '. تم استلام استفسارك بنجاح.'
+            : 'Thank you for contacting ' . $company->name . '. Your enquiry has been received.';
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => $successMessage,
+            ]);
+        }
+
+        return back()->with('success', $successMessage);
     }
 
     private function getActiveFaqCategories()

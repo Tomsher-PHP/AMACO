@@ -803,8 +803,10 @@
                     </div>
                 @endif
 
+                <div id="enquiry-feedback" class="hidden mb-6 p-4 border border-white/40 text-[#007e00] bg-white text-sm" role="status" aria-live="polite"></div>
+
                 @if ($company->enquiry_enabled)
-                    <form action="{{ route('subsidiaries.enquire', $company->slug) }}" method="POST" class="space-y-8">
+                    <form id="company-enquiry-form" action="{{ route('subsidiaries.enquire', $company->slug) }}" method="POST" class="space-y-8" novalidate>
                         @csrf
                         <input type="text" name="website_confirmation" value="" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -837,8 +839,8 @@
                         </div>
 
                         <div class="pt-2">
-                            <button type="submit"
-                                class="px-9 py-4 bg-white hover:bg-black text-black hover:text-white text-xs sm:text-[13px] font-semibold uppercase tracking-[0.5px] transition-all duration-300 shadow-md cursor-pointer">
+                            <button id="enquiry-submit-btn" type="submit"
+                                class="px-9 py-4 bg-white hover:bg-black text-black hover:text-white text-xs sm:text-[13px] font-semibold uppercase tracking-[0.5px] transition-all duration-300 shadow-md cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
                                 {{ $formBtnText }}
                             </button>
                         </div>
@@ -907,3 +909,138 @@
 @include('frontend.partials.faq_section', ['faqs' => $faqs, 'faqTitle' => $faqTitle, 'locale' => $locale])
 <!--//faq-->
 @endsection
+
+@push('scripts')
+@if ($company->enquiry_enabled)
+    <script src="{{ asset('assets/js/jquery-3.6.1.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.validate.min.js') }}"></script>
+    <script>
+        (function () {
+            function initCompanyEnquiryForm() {
+                var $ = window.jQuery;
+                if (!$ || !$.fn || !$.fn.validate) return;
+
+                var $form = $('#company-enquiry-form');
+                if (!$form.length || $form.data('validator')) return;
+
+            var $feedback = $('#enquiry-feedback');
+            var $submitBtn = $('#enquiry-submit-btn');
+            var defaultBtnText = $.trim($submitBtn.text());
+            var sendingText = @json($isAr ? 'جاري الإرسال...' : 'SENDING...');
+            var fallbackErrorText = @json($isAr ? 'حدث خطأ أثناء إرسال الاستفسار. يرجى المحاولة مرة أخرى.' : 'Something went wrong while sending your enquiry. Please try again.');
+
+            function showFeedback(message, isError) {
+                $feedback
+                    .removeClass('hidden bg-white/15 bg-black/25')
+                    .addClass(isError ? 'bg-black/25' : 'bg-white/15')
+                    .html(message);
+            }
+
+            $form.validate({
+                errorElement: 'span',
+                errorClass: 'enquiry-error',
+                errorPlacement: function (error, element) {
+                    error.addClass('block text-xs text-red mt-1.5 font-medium');
+                    error.insertAfter(element);
+                },
+                rules: {
+                    name: {
+                        required: true,
+                        minlength: 2,
+                        maxlength: 150
+                    },
+                    email: {
+                        required: true,
+                        email: true,
+                        maxlength: 255
+                    },
+                    phone: {
+                        maxlength: 40
+                    },
+                    subject: {
+                        maxlength: 255
+                    },
+                    message: {
+                        required: true,
+                        minlength: 5,
+                        maxlength: 5000
+                    }
+                },
+                messages: {
+                    name: {
+                        required: @json($isAr ? 'يرجى إدخال الاسم.' : 'Please enter your name.'),
+                        minlength: @json($isAr ? 'يجب أن لا يقل الاسم عن حرفين.' : 'Name must be at least 2 characters.'),
+                        maxlength: @json($isAr ? 'يجب ألا يتجاوز الاسم 150 حرفاً.' : 'Name cannot exceed 150 characters.')
+                    },
+                    email: {
+                        required: @json($isAr ? 'يرجى إدخال البريد الإلكتروني.' : 'Please enter your email address.'),
+                        email: @json($isAr ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid email address.'),
+                        maxlength: @json($isAr ? 'يجب ألا يتجاوز البريد الإلكتروني 255 حرفاً.' : 'Email cannot exceed 255 characters.')
+                    },
+                    phone: {
+                        maxlength: @json($isAr ? 'يجب ألا يتجاوز رقم الهاتف 40 حرفاً.' : 'Phone cannot exceed 40 characters.')
+                    },
+                    subject: {
+                        maxlength: @json($isAr ? 'يجب ألا يتجاوز الموضوع 255 حرفاً.' : 'Subject cannot exceed 255 characters.')
+                    },
+                    message: {
+                        required: @json($isAr ? 'يرجى كتابة رسالتك.' : 'Please enter your message.'),
+                        minlength: @json($isAr ? 'يجب أن لا تقل الرسالة عن 5 أحرف.' : 'Message must be at least 5 characters.'),
+                        maxlength: @json($isAr ? 'يجب ألا تتجاوز الرسالة 5000 حرف.' : 'Message cannot exceed 5000 characters.')
+                    }
+                },
+                highlight: function (element) {
+                    $(element).removeClass('border-white/40').addClass('border-white');
+                },
+                unhighlight: function (element) {
+                    $(element).removeClass('border-white').addClass('border-white/40');
+                },
+                submitHandler: function (form) {
+                    $feedback.addClass('hidden').empty();
+                    $submitBtn.prop('disabled', true).text(sendingText);
+
+                    $.ajax({
+                        url: $form.attr('action'),
+                        method: 'POST',
+                        data: $form.serialize(),
+                        dataType: 'json',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    }).done(function (res) {
+                        showFeedback($('<div>').text(res.message || '').html(), false);
+                        form.reset();
+                    }).fail(function (xhr) {
+                        if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                            var msgs = [];
+                            $.each(xhr.responseJSON.errors, function (field, fieldErrors) {
+                                if (Array.isArray(fieldErrors)) {
+                                    $.each(fieldErrors, function (_, msg) {
+                                        msgs.push('<p>' + $('<div>').text(msg).html() + '</p>');
+                                    });
+                                }
+                            });
+                            showFeedback(msgs.join('') || fallbackErrorText, true);
+                        } else {
+                            var errMsg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : fallbackErrorText;
+                            showFeedback($('<div>').text(errMsg).html(), true);
+                        }
+                    }).always(function () {
+                        $submitBtn.prop('disabled', false).text(defaultBtnText);
+                    });
+
+                    return false;
+                }
+            });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initCompanyEnquiryForm);
+            } else {
+                initCompanyEnquiryForm();
+            }
+        })();
+    </script>
+@endif
+@endpush
