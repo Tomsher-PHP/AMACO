@@ -653,4 +653,71 @@
             });
         }, { passive: true });
     }
+
+    /* ============================================================
+       8. CHAIRMAN MESSAGE READ MORE / READ LESS TOGGLE
+    ============================================================ */
+    var chairmanBtn = document.getElementById('chairman-read-more-btn');
+    var chairmanMore = document.getElementById('chairman-more-content');
+    var chairmanLabel = document.getElementById('chairman-read-more-label');
+    var chairmanIcon = document.getElementById('chairman-read-more-icon');
+
+    if (chairmanBtn && chairmanMore && chairmanLabel && chairmanIcon) {
+        var readMoreText = chairmanBtn.getAttribute('data-read-more') || 'READ MORE';
+        var readLessText = chairmanBtn.getAttribute('data-read-less') || 'READ LESS';
+
+        chairmanBtn.addEventListener('click', function () {
+            var expanded = chairmanBtn.getAttribute('aria-expanded') === 'true';
+            if (expanded) {
+                chairmanBtn.setAttribute('aria-expanded', 'false');
+                chairmanMore.setAttribute('aria-hidden', 'true');
+                chairmanMore.style.maxHeight = '0px';
+                chairmanMore.classList.remove('opacity-100');
+                chairmanMore.classList.add('opacity-0');
+                chairmanLabel.textContent = readMoreText;
+                chairmanIcon.classList.remove('rotate-180');
+            } else {
+                chairmanBtn.setAttribute('aria-expanded', 'true');
+                chairmanMore.setAttribute('aria-hidden', 'false');
+                chairmanMore.style.maxHeight = chairmanMore.scrollHeight + 'px';
+                chairmanMore.classList.remove('opacity-0');
+                chairmanMore.classList.add('opacity-100');
+                chairmanLabel.textContent = readLessText;
+                chairmanIcon.classList.add('rotate-180');
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (chairmanBtn.getAttribute('aria-expanded') === 'true') {
+                chairmanMore.style.maxHeight = chairmanMore.scrollHeight + 'px';
+            }
+        }, { passive: true });
+    }
+
+    /* ============================================================
+       9. HISTORY TIMELINE IMAGE PREVIEW ON HOVER
+    ============================================================ */
+    var historyItems = document.querySelectorAll('.history-item');
+    var historyImgs = document.querySelectorAll('.history-preview-img');
+    if (historyItems.length > 0 && historyImgs.length > 0) {
+        historyItems.forEach(function (item) {
+            item.addEventListener('mouseenter', function () {
+                var targetIndex = item.getAttribute('data-index');
+                var hasMatch = Array.prototype.some.call(historyImgs, function (img) {
+                    return img.getAttribute('data-index') === targetIndex;
+                });
+                if (!hasMatch) return;
+
+                historyImgs.forEach(function (img) {
+                    if (img.getAttribute('data-index') === targetIndex) {
+                        img.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
+                        img.classList.add('opacity-100', 'scale-100');
+                    } else {
+                        img.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                        img.classList.remove('opacity-100', 'scale-100');
+                    }
+                });
+            });
+        });
+    }
 })();

@@ -66,10 +66,14 @@ class HomeController extends Controller
         }
     }
 
-    public function index()
+    private function resolvePageContext(string $type, ?string $fallbackSlug = null): array
     {
         $locale = app()->getLocale() ?: (function_exists('getActiveLanguage') ? getActiveLanguage() : 'en');
-        $page = Page::where('type', 'home')->first() ?? Page::where('slug', 'Home')->first();
+        $query = Page::where('type', $type);
+        $page = $query->first();
+        if (!$page && $fallbackSlug !== null) {
+            $page = Page::where('slug', $fallbackSlug)->first();
+        }
         $page_content = $page ? (json_decode($page->data, true) ?? []) : [];
 
         $getLocalized = function (string $key, $default = '') use ($page, $page_content, $locale) {
@@ -94,6 +98,13 @@ class HomeController extends Controller
         ];
 
         $this->loadSEO($seoContents);
+
+        return [$locale, $page, $page_content];
+    }
+
+    public function index()
+    {
+        [$locale, $page, $page_content] = $this->resolvePageContext('home', 'Home');
 
         // Subsidiaries
         $subsidiaries = SubsidiaryCompany::published()
@@ -150,23 +161,16 @@ class HomeController extends Controller
 
     public function about()
     {
-        $page = Page::where('type', 'about_us')->first();
+        [, $page, $page_content] = $this->resolvePageContext('about_us', 'About Us');
 
-        $page_content = $page ? json_decode($page->data, true) : [];
+        $blogs = Blog::with('blog_translations')
+            ->where('status', 1)
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
 
-        $seoContents = [
-            'title' => $page_content['meta_title'] ?? '',
-            'meta_description' => $page_content['meta_description'] ?? '',
-            'keywords' => $page_content['keywords'] ?? '',
-            'og_title' => $page_content['og_title'] ?? '',
-            'og_description' => $page_content['og_description'] ?? '',
-            'twitter_title' => $page_content['twitter_title'] ?? '',
-            'twitter_description' => $page_content['twitter_description'] ?? '',
-        ];
-
-        $this->loadSEO($seoContents);
-
-        return view('frontend.about', compact('page', 'page_content'));
+        return view('frontend.about', compact('page', 'page_content', 'blogs'));
     }
 
     public function terms()

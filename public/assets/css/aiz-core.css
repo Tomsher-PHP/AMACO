@@ -3500,7 +3500,7 @@ fixed-bottom 1030*/
 body {
     margin: 0;
     font-family: Poppins, Helvetica, sans-serif;
-    font-size: 13px;
+    font-size: 14px !important;
     font-weight: 400;
     line-height: 1.5;
     color: #1b1b28;
@@ -3833,7 +3833,7 @@ input[type="number"] {
     /* padding: 10px 25px; */
     /* font-size: 0.875rem; */
     padding: 7px 25px;
-    font-size: 13px;
+    /* font-size: 13px; */
     font-weight: 400;
     color: #fff;
 }
@@ -6658,7 +6658,7 @@ ul.social.colored [class*="linkedin"] {
 .aiz-user-sidenav .aiz-side-nav-list .aiz-side-nav-link {
     color: #63666b;
     font-weight: 500;
-    font-size:  0.8125rem;
+    /* font-size:  0.8125rem; */
     border-radius: 3px;
     padding: 10px 20px 10px 15px;
 }

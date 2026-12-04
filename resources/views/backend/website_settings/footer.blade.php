@@ -323,7 +323,7 @@
                     @endphp
 
                     @foreach ($compLabelsEn as $k => $cName)
-                        <div class="card shadow-none border bg-light p-2 mb-2 repeater-row">
+                        <div class="card shadow-none border bg-light p-2 mb-1 repeater-row">
                             <div class="row gutters-10 align-items-center">
                                 <div class="col-md-4 mb-md-0">
                                     <div class="input-group input-group-sm">
@@ -416,7 +416,7 @@
                     @endphp
 
                     @foreach ($usefulLabelsEn as $k => $uLabel)
-                        <div class="card shadow-none border bg-light p-2 mb-2 repeater-row">
+                        <div class="card shadow-none border bg-light p-2 mb-1 repeater-row">
                             <div class="row gutters-10 align-items-center">
                                 <div class="col-md-4 mb-md-0">
                                     <div class="input-group input-group-sm">
@@ -705,15 +705,15 @@
 <script>
     function addCompanyRow() {
         var html = `
-            <div class="card shadow-none border bg-light p-2 mb-2 repeater-row">
+            <div class="card shadow-none border bg-light p-2 mb-1 repeater-row">
                 <div class="row gutters-10 align-items-center">
-                    <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="col-md-4  mb-md-0">
                         <div class="input-group input-group-sm">
                             <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/en.png') }}" height="11"></span></div>
                             <input type="text" class="form-control" name="footer_companies_labels[]" placeholder="Company Name (EN)">
                         </div>
                     </div>
-                    <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="col-md-4 mb-md-0">
                         <div class="input-group input-group-sm">
                             <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11"></span></div>
                             <input type="text" class="form-control text-right" dir="rtl" name="ar_footer_companies_labels[]" placeholder="اسم الشركة (AR)">
@@ -735,15 +735,15 @@
 
     function addUsefulLinkRow() {
         var html = `
-            <div class="card shadow-none border bg-light p-2 mb-2 repeater-row">
+            <div class="card shadow-none border bg-light p-2 mb-1 repeater-row">
                 <div class="row gutters-10 align-items-center">
-                    <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="col-md-4 mb-md-0">
                         <div class="input-group input-group-sm">
                             <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/en.png') }}" height="11"></span></div>
                             <input type="text" class="form-control" name="footer_useful_links_labels[]" placeholder="Link Label (EN)">
                         </div>
                     </div>
-                    <div class="col-md-4 mb-2 mb-md-0">
+                    <div class="col-md-4 mb-md-0">
                         <div class="input-group input-group-sm">
                             <div class="input-group-prepend"><span class="input-group-text bg-white"><img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11"></span></div>
                             <input type="text" class="form-control text-right" dir="rtl" name="ar_footer_useful_links_labels[]" placeholder="عنوان الرابط (AR)">
