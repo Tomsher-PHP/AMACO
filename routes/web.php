@@ -35,6 +35,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->middleware('nocache')->name('home');
 Route::get('/about', [HomeController::class, 'about'])->middleware('nocache')->name('about');
+Route::get('/subsidiaries', [HomeController::class, 'subsidiaries'])->middleware('nocache')->name('subsidiaries');
 Route::get('/language/{locale}', function (string $locale) {
     if (in_array($locale, ['en', 'ar'], true)) {
         session(['locale' => $locale]);

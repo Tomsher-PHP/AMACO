@@ -173,6 +173,39 @@ class HomeController extends Controller
         return view('frontend.about', compact('page', 'page_content', 'blogs'));
     }
 
+    public function subsidiaries()
+    {
+        [, $page, $page_content] = $this->resolvePageContext('subsidiary_listing', 'Subsidiary Listing');
+
+        $subsidiaries = SubsidiaryCompany::published()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $faqCategoryId = $page_content['faq_category_id'] ?? null;
+        $faqs = Faq::with('faq_translations')
+            ->where('is_active', 1)
+            ->when(!empty($faqCategoryId), fn ($q) => $q->where('faq_category_id', $faqCategoryId))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $blogs = Blog::with('blog_translations')
+            ->where('status', 1)
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
+
+        return view('frontend.subsidiaries', compact(
+            'page',
+            'page_content',
+            'subsidiaries',
+            'faqs',
+            'blogs'
+        ));
+    }
+
     public function terms()
     {
         $page = Page::where('type', 'terms')->first();
