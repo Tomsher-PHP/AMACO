@@ -163,6 +163,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/service/update/{id}', [ServiceController::class, 'update'])->name('service.update');
     Route::put('/service/update/{id}', [ServiceController::class, 'update']);
     Route::post('/service/status', [ServiceController::class, 'updateStatus'])->name('service.status');
+    Route::post('/service/main-list-status', [ServiceController::class, 'updateMainListStatus'])->name('service.main_list_status');
     Route::get('/service/delete/{id}', [ServiceController::class, 'destroy'])->name('service.delete');
     Route::delete('/service/destroy/{id}', [ServiceController::class, 'destroy'])->name('service.destroy');
 

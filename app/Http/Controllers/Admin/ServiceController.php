@@ -614,12 +614,25 @@ class ServiceController extends Controller
     }
 
     /**
+     * Toggle whether service appears in the main frontend service list.
+     */
+    public function updateMainListStatus(Request $request)
+    {
+        $service = Service::findOrFail($request->id);
+        $service->show_in_main_list = (bool) $request->input('show_in_main_list');
+        $service->save();
+
+        return 1;
+    }
+
+    /**
      * Public service listing.
      */
     public function publicIndex()
     {
         $services = Service::with(['subsidiary', 'service_translations'])
             ->where('status', 1)
+            ->where('show_in_main_list', 1)
             ->orderBy('sort_order')
             ->orderBy('name')
             ->get();

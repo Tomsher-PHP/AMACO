@@ -29,7 +29,7 @@
         ['label' => frontend_label('home', 'Home', $locale), 'url' => route('home'), 'delay' => '100ms'],
         ['label' => frontend_label('about_us', 'About Us', $locale), 'url' => \Illuminate\Support\Facades\Route::has('about') ? route('about') : url('/about'), 'delay' => '150ms'],
         ['label' => frontend_label('shares_and_investment', 'Shares & Investment', $locale), 'url' => \Illuminate\Support\Facades\Route::has('subsidiaries') ? route('subsidiaries') : url('/shares-and-investment'), 'delay' => '200ms'],
-        ['label' => frontend_label('services', 'Services', $locale), 'url' => url('/services'), 'delay' => '250ms'],
+        ['label' => frontend_label('services', 'Services', $locale), 'url' => \Illuminate\Support\Facades\Route::has('services') ? route('services') : url('/services'), 'delay' => '250ms'],
         ['label' => frontend_label('news', 'News', $locale), 'url' => \Illuminate\Support\Facades\Route::has('blogs') ? route('blogs') : url('/blogs'), 'delay' => '300ms'],
         ['label' => frontend_label('careers', 'Careers', $locale), 'url' => url('/careers'), 'delay' => '350ms'],
         ['label' => frontend_label('contact_us', 'Contact Us', $locale), 'url' => \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : url('/contact'), 'delay' => '350ms'],

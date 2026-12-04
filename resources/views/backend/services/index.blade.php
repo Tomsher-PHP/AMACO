@@ -44,6 +44,7 @@
                             <th>Service</th>
                             <th>Subsidiary</th>
                             <th>Sort Order</th>
+                            <th>Main List</th>
                             <th>Status</th>
                             <th>Created</th>
                             <th class="text-right">Options</th>
@@ -124,6 +125,18 @@
 
                                 <td>
                                     {{ $service->sort_order }}
+                                </td>
+
+                                <td>
+                                    <label class="aiz-switch aiz-switch-primary mb-0">
+                                        <input
+                                            type="checkbox"
+                                            class="service-main-list-switch"
+                                            data-id="{{ $service->id }}"
+                                            @checked($service->show_in_main_list ?? true)
+                                        >
+                                        <span></span>
+                                    </label>
                                 </td>
 
                                 <td>
@@ -309,6 +322,29 @@
                 pendingStatus = null;
                 pendingId = null;
                 isConfirmed = false;
+            });
+
+            // Toggle main service list visibility
+            $(document).on('change', '.service-main-list-switch', function () {
+                var el = this;
+                var id = $(this).data('id');
+                var showInMainList = $(this).is(':checked') ? 1 : 0;
+
+                $.post('{{ route('service.main_list_status') }}', {
+                    _token: '{{ csrf_token() }}',
+                    id: id,
+                    show_in_main_list: showInMainList
+                }, function (data) {
+                    if (data == 1) {
+                        AIZ.plugins.notify('success', 'Main service list visibility updated');
+                    } else {
+                        $(el).prop('checked', !el.checked);
+                        AIZ.plugins.notify('danger', 'Something went wrong');
+                    }
+                }).fail(function () {
+                    $(el).prop('checked', !el.checked);
+                    AIZ.plugins.notify('danger', 'Network error while updating visibility');
+                });
             });
         });
     </script>

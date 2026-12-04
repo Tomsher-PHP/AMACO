@@ -22,6 +22,7 @@ class Service extends Model
         'subsidiary_id',
         'faq_category_id',
         'status',
+        'show_in_main_list',
         'sort_order',
         'meta_title',
         'meta_description',
@@ -34,6 +35,7 @@ class Service extends Model
 
     protected $casts = [
         'status' => 'boolean',
+        'show_in_main_list' => 'boolean',
     ];
 
     public function subsidiary()

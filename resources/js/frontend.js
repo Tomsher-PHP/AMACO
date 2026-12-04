@@ -749,4 +749,31 @@
         window.addEventListener('resize', updateGalleryScroll, { passive: true });
         updateGalleryScroll();
     }
+
+    /* ============================================================
+       11. SERVICE LIST CARDS SCROLL REVEAL
+    ============================================================ */
+    var serviceListCards = document.querySelectorAll('.service-list-card');
+    if (serviceListCards.length > 0) {
+        if ('IntersectionObserver' in window) {
+            var slObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        slObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            serviceListCards.forEach(function (card) {
+                slObserver.observe(card);
+            });
+        } else {
+            serviceListCards.forEach(function (card) {
+                card.classList.remove('opacity-0', 'translate-y-8');
+                card.classList.add('opacity-100', 'translate-y-0');
+            });
+        }
+    }
 })();

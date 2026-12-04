@@ -263,6 +263,41 @@ class HomeController extends Controller
         ));
     }
 
+    public function services()
+    {
+        [, $page, $page_content] = $this->resolvePageContext('service_listing', 'Services');
+
+        $services = Service::with('service_translations')
+            ->where('status', 1)
+            ->where('show_in_main_list', 1)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $faqCategoryId = $page_content['faq_category_id'] ?? null;
+        $faqs = Faq::with('faq_translations')
+            ->where('is_active', 1)
+            ->when(!empty($faqCategoryId), fn ($q) => $q->where('faq_category_id', $faqCategoryId))
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $blogs = Blog::with('blog_translations')
+            ->where('status', 1)
+            ->orderByDesc('blog_date')
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
+
+        return view('frontend.services', compact(
+            'page',
+            'page_content',
+            'services',
+            'faqs',
+            'blogs'
+        ));
+    }
+
     public function terms()
     {
         $page = Page::where('type', 'terms')->first();
