@@ -28,7 +28,7 @@
     $navItems = [
         ['label' => $isAr ? 'الرئيسية' : 'Home', 'url' => route('home'), 'delay' => '100ms'],
         ['label' => $isAr ? 'من نحن' : 'About Us', 'url' => \Illuminate\Support\Facades\Route::has('about') ? route('about') : url('/about'), 'delay' => '150ms'],
-        ['label' => $isAr ? 'الأسهم والاستثمارات' : 'Shares & Investments', 'url' => url('/subsidiaries'), 'delay' => '200ms'],
+        ['label' => $isAr ? 'الأسهم والاستثمارات' : 'Shares & Investments', 'url' => \Illuminate\Support\Facades\Route::has('subsidiaries') ? route('subsidiaries') : url('/shares-and-investment'), 'delay' => '200ms'],
         ['label' => $isAr ? 'الخدمات' : 'Services', 'url' => url('/services'), 'delay' => '250ms'],
         ['label' => $isAr ? 'الأخبار' : 'News', 'url' => \Illuminate\Support\Facades\Route::has('blogs') ? route('blogs') : url('/blogs'), 'delay' => '300ms'],
         ['label' => $isAr ? 'الوظائف' : 'Careers', 'url' => url('/careers'), 'delay' => '350ms'],
@@ -135,7 +135,7 @@
                     @foreach ($drawerCompanies as $company)
                         @php
                             $cData = $company->data ?? [];
-                            $coverSrc = $resolveAsset($cData['banner_image'] ?? $company->banner_image);
+                            $coverSrc = $resolveAsset($cData['image'] ?? $cData['banner_image'] ?? $company->banner_image);
                             $logoSrc = $resolveAsset($cData['company_logo'] ?? null);
                             $compTitle = ($isAr && !empty($cData['ar_name'])) ? $cData['ar_name'] : $company->name;
                             $compUrl = url('/subsidiaries/' . $company->slug);

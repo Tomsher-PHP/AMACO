@@ -253,8 +253,8 @@
                 </div>
             </div>
 
-            <div class="form-row mb-0">
-                <div class="form-group col-md-6 mb-md-0">
+            <div class="form-row">
+                <div class="form-group col-md-6">
                     <label class="font-weight-medium small">{{ __('Publish Status') }} <span class="text-danger">*</span></label>
                     <select name="status" class="form-control form-control-sm" required>
                         <option value="published" @selected(old('status', $company->status ?: 'published') === 'published')>{{ __('Published') }}</option>
@@ -262,7 +262,7 @@
                     </select>
                 </div>
 
-                <div class="form-group col-md-6 mb-0">
+                <div class="form-group col-md-6">
                     <label class="font-weight-medium small">{{ __('Sort Order') }}</label>
                     <input
                         type="number"
@@ -272,6 +272,23 @@
                         class="form-control form-control-sm"
                     >
                     <small class="text-muted">{{ __('Lower numbers appear first.') }}</small>
+                </div>
+            </div>
+
+            <div class="form-group row mb-0">
+                <label class="col-md-3 col-form-label font-weight-medium">
+                    {{ __('Company Image') }}
+                    <small class="d-block text-muted">{{ __('Used for cards & listings (e.g. Home, Header Drawer, Shares & Investment)') }}</small>
+                </label>
+                <div class="col-md-9">
+                    <div class="input-group" data-toggle="aizuploader" data-type="image">
+                        <div class="input-group-prepend">
+                            <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                        </div>
+                        <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                        <input type="hidden" name="image" value="{{ $val('image') }}" class="selected-files">
+                    </div>
+                    <div class="file-preview box sm"></div>
                 </div>
             </div>
         </div>

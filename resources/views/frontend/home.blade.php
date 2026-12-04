@@ -437,7 +437,7 @@
             @foreach ($subsidiaries as $company)
                 @php
                     $cData = $company->data ?? [];
-                    $coverImg = $resolveAsset($cData['banner_image'] ?? $company->banner_image);
+                    $coverImg = $resolveAsset($cData['image'] ?? $cData['banner_image'] ?? $company->banner_image);
                     $logoImg = $resolveAsset($cData['company_logo'] ?? null);
                     $compName = ($isAr && !empty($cData['ar_name'])) ? $cData['ar_name'] : $company->name;
                     $compUrl = url('/subsidiaries/' . $company->slug);

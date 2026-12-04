@@ -18,14 +18,23 @@ use Illuminate\Validation\ValidationException;
 class SubsidiaryController extends Controller
 {
     // ADMIN: LIST
-    public function index()
+    public function index(Request $request)
     {
+        $sort_search = $request->input('search');
+
         $companies = SubsidiaryCompany::withCount('enquiries')
+            ->when($sort_search, function ($query) use ($sort_search) {
+                $query->where(function ($q) use ($sort_search) {
+                    $q->where('name', 'like', '%' . $sort_search . '%')
+                        ->orWhere('slug', 'like', '%' . $sort_search . '%');
+                });
+            })
             ->orderBy('sort_order')
             ->orderByDesc('id')
-            ->paginate(15);
+            ->paginate(15)
+            ->appends($request->query());
 
-        return view('backend.subsidiaries.index', compact('companies'));
+        return view('backend.subsidiaries.index', compact('companies', 'sort_search'));
     }
 
     // ADMIN: CREATE FORM
@@ -226,6 +235,7 @@ class SubsidiaryController extends Controller
             'status' => ['required', Rule::in(['draft', 'published'])],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'website_url' => ['nullable', 'url:http,https', 'max:2048'],
+            'image' => ['nullable', 'string', 'max:191'],
             'enquiry_enabled' => ['nullable', 'boolean'],
             'enquiry_email' => ['nullable', 'email', 'max:191'],
 
@@ -340,6 +350,7 @@ class SubsidiaryController extends Controller
 
         $structuredData = [
             'ar_name' => $this->trimOrNull($validated['ar_name'] ?? null),
+            'image' => $this->trimOrNull($validated['image'] ?? null),
 
             // 1. Banner & Profile
             'banner_heading' => $this->trimOrNull($validated['banner_heading'] ?? null),

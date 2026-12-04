@@ -153,14 +153,6 @@
                                         <i class="las la-edit"></i>
                                     </a>
 
-                                    <a
-                                        href="{{ route('service.edit', $service->id) }}?lang=ar"
-                                        class="btn btn-soft-warning btn-icon btn-circle btn-sm"
-                                        title="Edit Arabic"
-                                    >
-                                        <i class="las la-language"></i>
-                                    </a>
-
                                     @if(Route::has('service.show'))
                                         <a
                                             href="{{ route('service.show', $service->slug) }}"
