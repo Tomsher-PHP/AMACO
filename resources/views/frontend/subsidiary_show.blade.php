@@ -149,12 +149,38 @@
     }
 
     // 6. CONTACT & MAP
-    $mapUrl = trim((string) ($cData['map_url'] ?? ''));
+    $mapUrlRaw = trim((string) ($cData['map_url'] ?? ''));
+    $contactAddress = $getField('contact_address', 'ar_contact_address');
+    $mapUrl = '';
+    if ($mapUrlRaw !== '') {
+        if (preg_match('/<iframe[^>]+src=["\']([^"\']+)["\']/i', $mapUrlRaw, $m)) {
+            $mapUrlRaw = html_entity_decode(trim($m[1]), ENT_QUOTES, 'UTF-8');
+        }
+        if (str_contains($mapUrlRaw, '123456789') || str_contains($mapUrlRaw, '1700000000000')) {
+            if ($contactAddress !== '') {
+                $mapUrl = 'https://maps.google.com/maps?q=' . urlencode($contactAddress) . '&z=14&output=embed';
+            } elseif (preg_match('/!2d(-?\d+(?:\.\d+)?)!3d(-?\d+(?:\.\d+)?)/', $mapUrlRaw, $pbCoords)) {
+                $mapUrl = 'https://maps.google.com/maps?q=' . $pbCoords[2] . ',' . $pbCoords[1] . '&z=15&output=embed';
+            }
+        } elseif (str_contains($mapUrlRaw, '/maps/embed') || str_contains($mapUrlRaw, 'output=embed')) {
+            $mapUrl = $mapUrlRaw;
+        } elseif (preg_match('/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/', $mapUrlRaw, $coords)) {
+            $mapUrl = 'https://maps.google.com/maps?q=' . $coords[1] . ',' . $coords[2] . '&z=15&output=embed';
+        } elseif (preg_match('/[?&](?:q|query)=([^&]+)/', $mapUrlRaw, $qMatch)) {
+            $mapUrl = 'https://maps.google.com/maps?q=' . $qMatch[1] . '&output=embed';
+        } elseif (str_contains($mapUrlRaw, 'google.com/maps') || str_contains($mapUrlRaw, 'maps.google.com')) {
+            $separator = str_contains($mapUrlRaw, '?') ? '&' : '?';
+            $mapUrl = $mapUrlRaw . $separator . 'output=embed';
+        } elseif ($contactAddress !== '') {
+            $mapUrl = 'https://maps.google.com/maps?q=' . urlencode($contactAddress) . '&output=embed';
+        } else {
+            $mapUrl = $mapUrlRaw;
+        }
+    }
     $contactEmail = trim((string) ($cData['contact_email'] ?? ''));
     $contactEmailSub = $getField('contact_email_subtitle', 'ar_contact_email_subtitle') ?: ($isAr ? 'راسلنا عبر البريد الإلكتروني' : 'Please mail us at');
     $contactPhone = trim((string) ($cData['contact_phone'] ?? ''));
     $contactPhoneSub = $getField('contact_phone_subtitle', 'ar_contact_phone_subtitle') ?: ($isAr ? 'اتصل بنا على' : 'Call us at');
-    $contactAddress = $getField('contact_address', 'ar_contact_address');
     $contactAddressSub = $getField('contact_address_subtitle', 'ar_contact_address_subtitle') ?: ($isAr ? 'العنوان' : 'Address');
     $formHeading = $getField('form_heading', 'ar_form_heading');
     $formBtnText = $getField('form_button_text', 'ar_form_button_text') ?: ($isAr ? 'ابدأ محادثة' : 'Start A Conversation');
@@ -662,7 +688,9 @@
             class="relative w-full min-h-[520px] sm:min-h-[580px] lg:min-h-full flex flex-col justify-end bg-zinc-200 overflow-hidden">
             @if ($mapUrl !== '')
                 <iframe src="{{ $mapUrl }}"
-                    class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy"
+                    class="absolute inset-0 z-0 w-full h-full border-0"
+                    style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+                    allow="fullscreen" loading="eager"
                     referrerpolicy="no-referrer-when-downgrade" title="{{ $companyName }} {{ $isAr ? 'خريطة الموقع' : 'Location Map' }}"></iframe>
             @endif
 
