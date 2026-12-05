@@ -160,6 +160,13 @@
                     </a>
                 </li>
 
+                <li class="aiz-side-nav-item">
+                    <a href="{{ route('subsidiary-enquiries.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['subsidiary-enquiries.index']) }}">
+                        <i class="las la-envelope-open-text aiz-side-nav-icon fs-16"></i>
+                        <span class="aiz-side-nav-text">Company Enquiries</span>
+                    </a>
+                </li>
+
                 @canany(['newsletter_subscribers'])
                     <li class="aiz-side-nav-item">
                         <a href="{{ route('subscribers.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['subscribers.index']) }}">

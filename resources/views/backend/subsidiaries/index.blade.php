@@ -116,7 +116,11 @@
                                 </td>
                                 <td class="text-center">{{ $company->sort_order ?? 0 }}</td>
                                 <td class="text-center">
-                                    <span class="badge badge-inline badge-soft-primary">{{ $company->enquiries_count }}</span>
+                                    <a href="{{ route('subsidiary-enquiries.index', ['company_id' => $company->id]) }}"
+                                       class="badge badge-inline badge-soft-primary"
+                                       title="View Company Enquiries">
+                                        {{ $company->enquiries_count }}
+                                    </a>
                                 </td>
                                 <td class="text-center">
                                     @if($company->status === 'published')

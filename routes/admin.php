@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\Admin\JobApplicationController;
 use App\Http\Controllers\Admin\JobVacancyController;
 use App\Http\Controllers\Admin\SubsidiaryController;
+use App\Http\Controllers\Admin\SubsidiaryEnquiryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/admin/notifications', function () {
@@ -197,6 +198,9 @@ Route::group(['middleware' => ['auth']], function () {
     // Subsidiary
     Route::resource('subsidiaries', SubsidiaryController::class)
         ->except(['show']);
+    Route::get('/subsidiary-enquiries', [SubsidiaryEnquiryController::class, 'index'])->name('subsidiary-enquiries.index');
+    Route::patch('/subsidiary-enquiries/{subsidiaryEnquiry}', [SubsidiaryEnquiryController::class, 'update'])->name('subsidiary-enquiries.update');
+    Route::get('/subsidiary-enquiries/destroy/{subsidiaryEnquiry}', [SubsidiaryEnquiryController::class, 'destroy'])->name('subsidiary-enquiries.destroy');
 });
 
 Route::get('/env-check', function () {
