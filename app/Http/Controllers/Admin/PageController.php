@@ -349,10 +349,40 @@ class PageController extends Controller
         return back();
     }
 
-    public function enquiries(){
+    public function enquiries(Request $request){
         $query = Contacts::latest();
-        $contact = $query->paginate(20);
-        return view('backend.contact', compact('contact'));
+
+        if ($request->filled('search')) {
+            $search = trim($request->search);
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('subject', 'like', "%{$search}%")
+                    ->orWhere('message', 'like', "%{$search}%");
+            });
+        }
+
+        $contact = $query->paginate(20)->withQueryString();
+        $totalEnquiries = Contacts::count();
+        $todayEnquiries = Contacts::whereDate('created_at', today())->count();
+        $weekEnquiries = Contacts::where('created_at', '>=', now()->startOfWeek())->count();
+
+        return view('backend.contact', compact(
+            'contact',
+            'totalEnquiries',
+            'todayEnquiries',
+            'weekEnquiries'
+        ));
+    }
+
+    public function destroyEnquiry($id)
+    {
+        $enquiry = Contacts::findOrFail($id);
+        $enquiry->delete();
+
+        flash(trans('messages.deleted_msg'))->success();
+        return back();
     }
 
     /**

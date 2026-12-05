@@ -57,6 +57,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::resource('banners', Bannercontroller::class)->except(['show', 'destroy']);
 
     Route::get('/enquiries-contact', [PageController::class, 'enquiries'])->name('enquiries.contact');
+    Route::get('/enquiries-contact/destroy/{id}', [PageController::class, 'destroyEnquiry'])->name('enquiries.contact.destroy');
     // website setting
     Route::group(['prefix' => 'website'], function () {
         Route::get('/footer', [WebsiteController::class, 'footer'])->name('website.footer');
