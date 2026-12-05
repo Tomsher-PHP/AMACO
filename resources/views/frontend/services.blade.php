@@ -161,7 +161,7 @@
             <div class="space-y-8 lg:space-y-12">
                 @foreach ($services as $service)
                     @php
-                        $svcTitle = $service->getTranslation('title', $locale) ?: ($service->getTranslation('name', $locale) ?: ($service->title ?: $service->name));
+                        $svcTitle = $service->getTranslation('name', $locale) ?: $service->name;
                         $svcDesc = $service->getTranslation('short_description', $locale) ?: ($service->getTranslation('description', $locale) ?: ($service->short_description ?: ''));
                         $svcImg = $resolveAsset($service->image);
                         $svcUrl = \Illuminate\Support\Facades\Route::has('services.show')
