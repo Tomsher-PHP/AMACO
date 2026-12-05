@@ -87,7 +87,7 @@ Route::group(['middleware' => ['auth']], function () {
 
     // uploaded files
     Route::any('/uploaded-files/file-info', [AizUploadController::class, 'file_info'])->name('uploaded-files.info');
-    Route::resource('/uploaded-files', AizUploadController::class);
+    Route::resource('/uploaded-files', AizUploadController::class)->except(['destroy', 'show']);
     Route::get('/uploaded-files/destroy/{id}', [AizUploadController::class, 'destroy'])->name('uploaded-files.destroy');
     Route::post('/aiz-uploader', [AizUploadController::class, 'show_uploader']);
     Route::post('/aiz-uploader/upload', [AizUploadController::class, 'upload']);

@@ -553,7 +553,7 @@
                                         </div>
                                         @if ($svcDesc !== '')
                                             <p class="text-[18px] text-white leading-relaxed font-normal my-auto line-clamp-5">
-                                                {{ \Illuminate\Support\Str::limit($svcDesc, 170) }}
+                                                {{ \Illuminate\Support\Str::limit($svcDesc, 200) }}
                                             </p>
                                         @endif
                                         <a href="{{ $svcContactUrl }}"
