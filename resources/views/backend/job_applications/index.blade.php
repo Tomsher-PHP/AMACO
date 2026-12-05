@@ -53,7 +53,7 @@
     <div class="card-body">
         <form method="GET" action="{{ route('job-applications.index') }}" class="mb-4">
             <div class="form-row align-items-center">
-                <div class="col-md-4 mb-2">
+                <div class="col-md-4">
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="input-group-text bg-light"><i class="las la-search"></i></span>
@@ -68,7 +68,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-3 mb-2">
+                <div class="col-md-3">
                     <select name="vacancy_id" class="form-control aiz-selectpicker" data-live-search="true">
                         <option value="">{{ __('All Vacancies') }}</option>
                         @foreach ($vacancies as $vac)
@@ -79,7 +79,7 @@
                     </select>
                 </div>
 
-                <div class="col-md-2 mb-2">
+                <div class="col-md-2">
                     <select name="status" class="form-control aiz-selectpicker">
                         <option value="">{{ __('All Statuses') }}</option>
                         @foreach ($statusMap as $sKey => $sMeta)
@@ -90,7 +90,7 @@
                     </select>
                 </div>
 
-                <div class="col-md-3 mb-2">
+                <div class="col-md-3">
                     <button type="submit" class="btn btn-info mr-1">
                         <i class="las la-filter mr-1"></i> {{ __('Filter') }}
                     </button>

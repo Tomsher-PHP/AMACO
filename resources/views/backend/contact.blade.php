@@ -74,7 +74,7 @@
     <div class="card-body">
         <form method="GET" action="{{ route('enquiries.contact') }}" class="mb-4">
             <div class="form-row align-items-center">
-                <div class="col-md-6">
+                <div class="col-md-4 mb-md-0">
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="input-group-text bg-light"><i class="las la-search"></i></span>
@@ -89,11 +89,41 @@
                     </div>
                 </div>
 
-                <div class="col-md-3">
+                <div class="col-md-3 mb-md-0">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-light text-muted fs-12">{{ __('From') }}</span>
+                        </div>
+                        <input
+                            type="date"
+                            name="date_from"
+                            class="form-control"
+                            value="{{ request('date_from') }}"
+                            title="{{ __('Start Date') }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-md-0">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-light text-muted fs-12">{{ __('To') }}</span>
+                        </div>
+                        <input
+                            type="date"
+                            name="date_to"
+                            class="form-control"
+                            value="{{ request('date_to') }}"
+                            title="{{ __('End Date') }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-md-2">
                     <button type="submit" class="btn btn-info mr-1">
-                        <i class="las la-search mr-1"></i> {{ __('Search') }}
+                        <i class="las la-filter mr-1"></i> {{ __('Filter') }}
                     </button>
-                    @if (request()->filled('search'))
+                    @if (request()->hasAny(['search', 'date_from', 'date_to']))
                         <a href="{{ route('enquiries.contact') }}" class="btn btn-light border">
                             {{ __('Reset') }}
                         </a>
@@ -225,15 +255,15 @@
                 </div>
                 <h5>{{ __('No contact enquiries found') }}</h5>
                 <p class="text-muted mb-3">
-                    @if (request()->filled('search'))
-                        {{ __('Try adjusting your search criteria.') }}
+                    @if (request()->hasAny(['search', 'date_from', 'date_to']))
+                        {{ __('Try adjusting your search or date range criteria.') }}
                     @else
                         {{ __('Messages submitted from the Contact Us page will appear here.') }}
                     @endif
                 </p>
-                @if (request()->filled('search'))
+                @if (request()->hasAny(['search', 'date_from', 'date_to']))
                     <a href="{{ route('enquiries.contact') }}" class="btn btn-soft-primary btn-sm">
-                        {{ __('Clear Search') }}
+                        {{ __('Clear Filters') }}
                     </a>
                 @endif
             </div>

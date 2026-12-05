@@ -12,6 +12,11 @@ class SubsidiaryEnquiryController extends Controller
 {
     public const STATUSES = ['new', 'in_progress', 'resolved', 'closed'];
 
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:manage_company_enquiries']);
+    }
+
     public function index(Request $request)
     {
         $query = SubsidiaryEnquiry::with('company')->latest();
@@ -36,6 +41,15 @@ class SubsidiaryEnquiryController extends Controller
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
+        }
+
+        if ($request->filled('date_from') && $request->filled('date_to')) {
+            $query->whereDate('created_at', '>=', $request->date_from)
+                  ->whereDate('created_at', '<=', $request->date_to);
+        } elseif ($request->filled('date_from')) {
+            $query->whereDate('created_at', '=', $request->date_from);
+        } elseif ($request->filled('date_to')) {
+            $query->whereDate('created_at', '=', $request->date_to);
         }
 
         $enquiries = $query->paginate(20)->withQueryString();

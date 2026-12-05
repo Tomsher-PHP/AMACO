@@ -14,7 +14,7 @@
     <div class="card-body">
         <form method="GET" class="mb-4">
             <div class="form-row">
-                <div class="col-md-6 mb-1">
+                <div class="col-md-6">
                     <input
                         type="text"
                         name="search"
@@ -24,7 +24,7 @@
                     >
                 </div>
 
-                <div class="col-md-3 mb-1">
+                <div class="col-md-3">
                     <select name="status" class="form-control aiz-selectpicker">
                         <option value="">{{ __('All statuses') }}</option>
                         @foreach (['draft' => 'Draft', 'published' => 'Published', 'closed' => 'Closed'] as $status => $label)
@@ -36,7 +36,7 @@
                     </select>
                 </div>
 
-                <div class="col-md-3 mb-1">
+                <div class="col-md-3">
                     <button class="btn btn-info mr-1">
                         <i class="las la-filter mr-1"></i> {{ __('Filter') }}
                     </button>

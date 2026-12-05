@@ -57,7 +57,7 @@
     <div class="card-body">
         <form method="GET" action="{{ route('subsidiary-enquiries.index') }}" class="mb-4">
             <div class="form-row align-items-center">
-                <div class="col-md-4 ">
+                <div class="col-md-3">
                     <div class="input-group">
                         <div class="input-group-prepend">
                             <span class="input-group-text bg-light"><i class="las la-search"></i></span>
@@ -67,12 +67,12 @@
                             name="search"
                             class="form-control"
                             value="{{ request('search') }}"
-                            placeholder="{{ __('Search sender, email, phone, subject, or message...') }}"
+                            placeholder="{{ __('Search sender, email, phone...') }}"
                         >
                     </div>
                 </div>
 
-                <div class="col-md-3 ">
+                <div class="col-md-2 mb-md-0">
                     <select name="company_id" class="form-control aiz-selectpicker" data-live-search="true">
                         <option value="">{{ __('All Companies') }}</option>
                         @foreach ($companies as $comp)
@@ -83,7 +83,7 @@
                     </select>
                 </div>
 
-                <div class="col-md-2">
+                <div class="col-md-2 mb-md-0">
                     <select name="status" class="form-control aiz-selectpicker">
                         <option value="">{{ __('All Statuses') }}</option>
                         @foreach ($statusMap as $sKey => $sMeta)
@@ -94,13 +94,43 @@
                     </select>
                 </div>
 
-                <div class="col-md-3">
-                    <button type="submit" class="btn btn-info mr-1">
-                        <i class="las la-filter mr-1"></i> {{ __('Filter') }}
+                <div class="col-md-6 col-lg-2">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-light text-muted fs-12 px-2">{{ __('From') }}</span>
+                        </div>
+                        <input
+                            type="date"
+                            name="date_from"
+                            class="form-control px-2"
+                            value="{{ request('date_from') }}"
+                            title="{{ __('Start Date') }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-2 ">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text bg-light text-muted fs-12 px-2">{{ __('To') }}</span>
+                        </div>
+                        <input
+                            type="date"
+                            name="date_to"
+                            class="form-control px-2"
+                            value="{{ request('date_to') }}"
+                            title="{{ __('End Date') }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-md-12 col-lg-1 d-flex">
+                    <button type="submit" class="btn btn-info mr-1" title="{{ __('Filter') }}">
+                        <i class="las la-filter"></i>
                     </button>
-                    @if (request()->hasAny(['search', 'company_id', 'status']))
-                        <a href="{{ route('subsidiary-enquiries.index') }}" class="btn btn-light border">
-                            {{ __('Reset') }}
+                    @if (request()->hasAny(['search', 'company_id', 'status', 'date_from', 'date_to']))
+                        <a href="{{ route('subsidiary-enquiries.index') }}" class="btn btn-light border" title="{{ __('Reset') }}">
+                            <i class="las la-times"></i>
                         </a>
                     @endif
                 </div>
@@ -245,13 +275,13 @@
                 </div>
                 <h5>{{ __('No company enquiries found') }}</h5>
                 <p class="text-muted mb-3">
-                    @if (request()->hasAny(['search', 'company_id', 'status']))
+                    @if (request()->hasAny(['search', 'company_id', 'status', 'date_from', 'date_to']))
                         {{ __('Try adjusting your search or filter criteria.') }}
                     @else
                         {{ __('Enquiries submitted from subsidiary company pages will appear here.') }}
                     @endif
                 </p>
-                @if (request()->hasAny(['search', 'company_id', 'status']))
+                @if (request()->hasAny(['search', 'company_id', 'status', 'date_from', 'date_to']))
                     <a href="{{ route('subsidiary-enquiries.index') }}" class="btn btn-soft-primary btn-sm">
                         {{ __('Clear Filters') }}
                     </a>

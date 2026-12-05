@@ -153,19 +153,23 @@
                     </li>
                 @endcanany
 
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('enquiries.contact') }}" class="aiz-side-nav-link {{ areActiveRoutes(['enquiries.contact']) }}">
-                        <i class="las la-mail-bulk aiz-side-nav-icon  fs-16"></i>
-                        <span class="aiz-side-nav-text">Contact Enquiries</span>
-                    </a>
-                </li>
+                @can('manage_contact_enquiries')
+                    <li class="aiz-side-nav-item">
+                        <a href="{{ route('enquiries.contact') }}" class="aiz-side-nav-link {{ areActiveRoutes(['enquiries.contact']) }}">
+                            <i class="las la-mail-bulk aiz-side-nav-icon  fs-16"></i>
+                            <span class="aiz-side-nav-text">Contact Enquiries</span>
+                        </a>
+                    </li>
+                @endcan
 
-                <li class="aiz-side-nav-item">
-                    <a href="{{ route('subsidiary-enquiries.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['subsidiary-enquiries.index']) }}">
-                        <i class="las la-envelope-open-text aiz-side-nav-icon fs-16"></i>
-                        <span class="aiz-side-nav-text">Company Enquiries</span>
-                    </a>
-                </li>
+                @can('manage_company_enquiries')
+                    <li class="aiz-side-nav-item">
+                        <a href="{{ route('subsidiary-enquiries.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['subsidiary-enquiries.index']) }}">
+                            <i class="las la-envelope-open-text aiz-side-nav-icon fs-16"></i>
+                            <span class="aiz-side-nav-text">Company Enquiries</span>
+                        </a>
+                    </li>
+                @endcan
 
                 @canany(['newsletter_subscribers'])
                     <li class="aiz-side-nav-item">

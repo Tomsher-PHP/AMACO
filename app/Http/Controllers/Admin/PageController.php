@@ -25,6 +25,10 @@ class PageController extends Controller
     public function __construct(SeoService $seoService)
     {
         $this->seoService = $seoService;
+        $this->middleware('auth');
+        $this->middleware('permission:manage_contact_enquiries', ['only' => ['enquiries', 'destroyEnquiry']]);
+        $this->middleware('permission:newsletter_subscribers', ['only' => ['subscribers', 'subscribersDestroy']]);
+        $this->middleware('permission:website_setup', ['except' => ['enquiries', 'destroyEnquiry', 'subscribers', 'subscribersDestroy']]);
     }
 
     /**
@@ -361,6 +365,15 @@ class PageController extends Controller
                     ->orWhere('subject', 'like', "%{$search}%")
                     ->orWhere('message', 'like', "%{$search}%");
             });
+        }
+
+        if ($request->filled('date_from') && $request->filled('date_to')) {
+            $query->whereDate('created_at', '>=', $request->date_from)
+                  ->whereDate('created_at', '<=', $request->date_to);
+        } elseif ($request->filled('date_from')) {
+            $query->whereDate('created_at', '=', $request->date_from);
+        } elseif ($request->filled('date_to')) {
+            $query->whereDate('created_at', '=', $request->date_to);
         }
 
         $contact = $query->paginate(20)->withQueryString();

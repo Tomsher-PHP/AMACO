@@ -12,6 +12,11 @@ use Illuminate\Validation\Rule;
 
 class JobVacancyController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:manage_job_vacancies']);
+    }
+
     public function index(Request $request)
     {
         $query = JobVacancy::withCount('applications')

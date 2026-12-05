@@ -12,6 +12,11 @@ use Illuminate\Http\Request;
 use Artisan;
 class Bannercontroller extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:website_setup']);
+    }
+
     /**
      * Display a listing of the resource.
      *

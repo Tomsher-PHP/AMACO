@@ -13,6 +13,11 @@ use Illuminate\Support\Str;
 
 class ServiceController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:manage_services']);
+    }
+
     /**
      * Admin listing.
      */

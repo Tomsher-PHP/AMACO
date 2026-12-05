@@ -46,7 +46,7 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/', [AdminController::class, 'admin_dashboard'])->name('admin.dashboard');
     Route::get('/cache-cache', [AdminController::class, 'clearCache'])->name('cache.clear');
 
-    Route::resource('roles', RoleController::class);
+    Route::resource('roles', RoleController::class)->except(['edit', 'destroy', 'show']);
     Route::get('/roles/edit/{id}', [RoleController::class, 'edit'])->name('roles.edit');
     Route::get('/roles/destroy/{id}', [RoleController::class, 'destroy'])->name('roles.destroy');
 

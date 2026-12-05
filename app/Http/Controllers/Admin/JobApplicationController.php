@@ -11,6 +11,11 @@ use Illuminate\Validation\Rule;
 
 class JobApplicationController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:manage_job_applications']);
+    }
+
     public function index(Request $request)
     {
         $query = JobApplication::with('vacancy')->latest();

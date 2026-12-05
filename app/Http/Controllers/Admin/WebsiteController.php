@@ -11,6 +11,11 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class WebsiteController extends Controller
 {
+	public function __construct()
+	{
+		$this->middleware(['auth', 'permission:website_setup']);
+	}
+
 	public function frontendLabels(Request $request)
 	{
 		$configLabels = config('frontend_labels', []);

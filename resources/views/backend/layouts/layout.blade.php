@@ -15,7 +15,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 	<!-- Favicon -->
-	<link rel="icon" type="image/svg" href="{{ asset('assets/img/favicon.ico') }}">
+	<link rel="icon" type="image/x-icon" href="{{ asset('assets/img/favicon.ico') }}">
 	<title>{{ env('APP_NAME') }}</title>
 
 	<!-- google font -->

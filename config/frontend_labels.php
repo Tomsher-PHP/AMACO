@@ -213,4 +213,32 @@ return [
         'en' => 'Hybrid',
         'ar' => 'هجين',
     ],
+    'job_application_success' => [
+        'en' => 'Your application has been submitted successfully.',
+        'ar' => 'تم إرسال طلبك بنجاح. شكراً لتقديمك!',
+    ],
+    'contact_enquiry_success' => [
+        'en' => 'Thank you for contacting us! We will get back to you soon.',
+        'ar' => 'شكراً لتواصلك معنا! سنرد عليك في أقرب وقت.',
+    ],
+    'recaptcha_required' => [
+        'en' => 'Please verify you are not a robot.',
+        'ar' => 'يرجى التحقق من أنك لست روبوتاً.',
+    ],
+    'recaptcha_failed' => [
+        'en' => 'Captcha validation failed.',
+        'ar' => 'فشل التحقق من رمز الأمان (Captcha).',
+    ],
+    'subsidiary_enquiry_received' => [
+        'en' => 'Thank you. Your enquiry has been received.',
+        'ar' => 'شكراً لك. تم استلام استفسارك بنجاح.',
+    ],
+    'subsidiary_enquiry_rate_limit' => [
+        'en' => 'Too many enquiries. Please try again later.',
+        'ar' => 'تم إرسال عدد كبير جداً من الاستفسارات. يرجى المحاولة لاحقاً.',
+    ],
+    'subsidiary_enquiry_success' => [
+        'en' => 'Thank you for contacting :company. Your enquiry has been received.',
+        'ar' => 'شكراً لتواصلك مع :company. تم استلام استفسارك بنجاح.',
+    ],
 ];

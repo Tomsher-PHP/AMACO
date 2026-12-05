@@ -37,7 +37,7 @@
                         <td>{{ $role->name}}</td>
                         <td class="text-center">
                             @can('edit_role')
-                                <a class="btn btn-soft-primary btn-icon btn-circle btn-sm" href="{{route('roles.edit', ['id'=>$role->id] )}}" title="{{ trans('messages.edit') }}">
+                                <a class="btn btn-soft-primary btn-icon btn-circle btn-sm" href="{{ route('roles.edit', $role->id) }}" title="{{ trans('messages.edit') }}">
                                     <i class="las la-edit"></i>
                                 </a>
                             @endcan

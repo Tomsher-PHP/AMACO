@@ -437,8 +437,6 @@ class HomeController extends Controller
 
     public function applyCareer(Request $request)
     {
-        $isAr = app()->getLocale() === 'ar';
-
         $validated = $request->validate([
             'candidate_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
@@ -474,9 +472,7 @@ class HomeController extends Controller
             throw $exception;
         }
 
-        $successMessage = $isAr
-            ? 'تم إرسال طلبك بنجاح. شكراً لتقديمك!'
-            : 'Your application has been submitted successfully.';
+        $successMessage = frontend_label('job_application_success');
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([
@@ -611,8 +607,6 @@ class HomeController extends Controller
 
     public function submitContactForm(Request $request)
     {
-        $isAr = app()->getLocale() === 'ar';
-
         $rules = [
             'name' => 'required|string|min:2|max:255',
             'email' => 'required|email|max:255',
@@ -627,7 +621,7 @@ class HomeController extends Controller
         }
 
         $request->validate($rules, [
-            'g-recaptcha-response.required' => 'Please verify you are not a robot.',
+            'g-recaptcha-response.required' => frontend_label('recaptcha_required'),
         ]);
 
         if (!empty($recaptchaSecret) && $request->filled('g-recaptcha-response')) {
@@ -641,7 +635,7 @@ class HomeController extends Controller
 
             if (!($result['success'] ?? false)) {
                 throw \Illuminate\Validation\ValidationException::withMessages([
-                    'g-recaptcha-response' => 'Captcha validation failed.',
+                    'g-recaptcha-response' => frontend_label('recaptcha_failed'),
                 ]);
             }
         }
@@ -665,9 +659,7 @@ class HomeController extends Controller
             }
         }
 
-        $successMessage = $isAr
-            ? 'شكراً لتواصلك معنا! سنرد عليك في أقرب وقت.'
-            : 'Thank you for contacting us! We will get back to you soon.';
+        $successMessage = frontend_label('contact_enquiry_success');
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([

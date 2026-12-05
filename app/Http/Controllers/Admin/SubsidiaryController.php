@@ -17,6 +17,11 @@ use Illuminate\Validation\ValidationException;
 
 class SubsidiaryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:manage_subsidiaries'])->except(['enquire']);
+    }
+
     // ADMIN: LIST
     public function index(Request $request)
     {
@@ -176,13 +181,9 @@ class SubsidiaryController extends Controller
 
         abort_unless($company->enquiry_enabled, 404);
 
-        $isAr = app()->getLocale() === 'ar';
-
         // Hidden honeypot field for basic bot detection.
         if ($request->filled('website_confirmation')) {
-            $honeypotMessage = $isAr
-                ? 'شكراً لك. تم استلام استفسارك بنجاح.'
-                : 'Thank you. Your enquiry has been received.';
+            $honeypotMessage = frontend_label('subsidiary_enquiry_received');
 
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
@@ -198,9 +199,7 @@ class SubsidiaryController extends Controller
 
         if (RateLimiter::tooManyAttempts($key, 5)) {
             throw ValidationException::withMessages([
-                'email' => $isAr
-                    ? 'تم إرسال عدد كبير جداً من الاستفسارات. يرجى المحاولة لاحقاً.'
-                    : 'Too many enquiries. Please try again later.',
+                'email' => frontend_label('subsidiary_enquiry_rate_limit'),
             ]);
         }
 
@@ -220,9 +219,7 @@ class SubsidiaryController extends Controller
             'status' => 'new',
         ]);
 
-        $successMessage = $isAr
-            ? 'شكراً لتواصلك مع ' . $company->name . '. تم استلام استفسارك بنجاح.'
-            : 'Thank you for contacting ' . $company->name . '. Your enquiry has been received.';
+        $successMessage = str_replace(':company', $company->name, frontend_label('subsidiary_enquiry_success'));
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([

@@ -12,6 +12,11 @@ use Illuminate\Support\Str;
 
 class FaqCategoryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(['auth', 'permission:manage_faq']);
+    }
+
     public function index()
     {
         $categories = FaqCategory::with(['faq_category_translations', 'faqs'])
