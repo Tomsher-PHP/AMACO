@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Blog;
 use App\Models\Contacts;
 use App\Models\Faq;
+use App\Models\JobApplication;
+use App\Models\JobVacancy;
 use App\Models\Page;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Service;
 use App\Models\SubsidiaryCompany;
 use Illuminate\Http\Request;
@@ -414,6 +417,77 @@ class HomeController extends Controller
         ));
     }
 
+    public function careers()
+    {
+        [, $page, $page_content] = $this->resolvePageContext('careers', 'Careers');
+
+        $vacancies = JobVacancy::with('job_vacancy_translations')
+            ->published()
+            ->orderByDesc('is_featured')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get();
+
+        return view('frontend.careers', compact(
+            'page',
+            'page_content',
+            'vacancies'
+        ));
+    }
+
+    public function applyCareer(Request $request)
+    {
+        $isAr = app()->getLocale() === 'ar';
+
+        $validated = $request->validate([
+            'candidate_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'country_code' => ['nullable', 'string', 'max:15'],
+            'phone' => ['required', 'string', 'max:40'],
+            'job_vacancy_id' => ['required', 'integer', 'exists:job_vacancies,id'],
+            'cover_letter' => ['required', 'string', 'max:10000'],
+            'cv' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
+        ]);
+
+        $vacancy = JobVacancy::published()
+            ->where('id', $validated['job_vacancy_id'])
+            ->firstOrFail();
+
+        $file = $request->file('cv');
+        $path = $file->store('job-applications/cvs', 'local');
+
+        $fullPhone = trim((string) ($validated['country_code'] ?? '') . ' ' . $validated['phone']);
+
+        try {
+            JobApplication::create([
+                'job_vacancy_id' => $vacancy->id,
+                'candidate_name' => $validated['candidate_name'],
+                'email' => $validated['email'],
+                'phone' => $fullPhone,
+                'cover_letter' => $validated['cover_letter'],
+                'cv_path' => $path,
+                'cv_original_name' => $file->getClientOriginalName(),
+                'status' => 'submitted',
+            ]);
+        } catch (\Throwable $exception) {
+            Storage::disk('local')->delete($path);
+            throw $exception;
+        }
+
+        $successMessage = $isAr
+            ? 'تم إرسال طلبك بنجاح. شكراً لتقديمك!'
+            : 'Your application has been submitted successfully.';
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => $successMessage,
+            ]);
+        }
+
+        return back()->with('success', $successMessage);
+    }
+
     public function terms()
     {
         $page = Page::where('type', 'terms')->first();
@@ -530,59 +604,78 @@ class HomeController extends Controller
 
     public function contact()
     {
-        $page = Page::where('type', 'contact_us')->first();
-        $page_content = $page ? json_decode($page->data, true) : [];
+        [, $page, $page_content] = $this->resolvePageContext('contact_us', 'Contact Us');
 
-        $seoContents = [
-            'title' => $page_content['meta_title'] ?? '',
-            'meta_description' => $page_content['meta_description'] ?? '',
-            'keywords' => $page_content['keywords'] ?? '',
-            'og_title' => $page_content['og_title'] ?? '',
-            'og_description' => $page_content['og_description'] ?? '',
-            'twitter_title' => $page_content['twitter_title'] ?? '',
-            'twitter_description' => $page_content['twitter_description'] ?? '',
-        ];
-
-        $this->loadSEO($seoContents);
         return view('frontend.contact', compact('page', 'page_content'));
     }
 
     public function submitContactForm(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|min:3|max:255',
+        $isAr = app()->getLocale() === 'ar';
+
+        $rules = [
+            'name' => 'required|string|min:2|max:255',
             'email' => 'required|email|max:255',
-            'phone' => 'required|regex:/^[0-9\-\+\s\(\)]{10,15}$/',
-            'subject' => 'required|string|min:5|max:255',
-            'message' => 'required|string|min:10',
-            'g-recaptcha-response' => 'required'
-        ],[
-            'g-recaptcha-response.required' => 'Please verify you are not a robot.'
-            ]);
+            'phone' => 'required|string|min:6|max:40',
+            'subject' => 'required|string|min:2|max:255',
+            'message' => 'required|string|min:5|max:5000',
+        ];
 
-        $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-            'secret' => env('RECAPTCHA_SECRET_KEY'),
-            'response' => $request->input('g-recaptcha-response'),
-            'remoteip' => $request->ip(),
-        ]);
-
-        $result = $response->json();
-
-        if (!($result['success'] ?? false)) {
-            return back()->withErrors(['g-recaptcha-response' => 'Captcha validation failed.'])->withInput();
+        $recaptchaSecret = env('RECAPTCHA_SECRET_KEY');
+        if (!empty($recaptchaSecret) && $request->has('g-recaptcha-response')) {
+            $rules['g-recaptcha-response'] = 'required';
         }
 
-        $con                = new Contacts;
-        $con->name          = $request->name ?? '';
-        $con->email         = $request->email ?? '';
-        $con->phone         = $request->phone ?? '';
-        $con->subject       = $request->subject ?? '';
-        $con->message       = $request->message ?? '';
+        $request->validate($rules, [
+            'g-recaptcha-response.required' => 'Please verify you are not a robot.',
+        ]);
+
+        if (!empty($recaptchaSecret) && $request->filled('g-recaptcha-response')) {
+            $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => $recaptchaSecret,
+                'response' => $request->input('g-recaptcha-response'),
+                'remoteip' => $request->ip(),
+            ]);
+
+            $result = $response->json();
+
+            if (!($result['success'] ?? false)) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'g-recaptcha-response' => 'Captcha validation failed.',
+                ]);
+            }
+        }
+
+        $con = new Contacts();
+        $con->name = $request->name ?? '';
+        $con->email = $request->email ?? '';
+        $con->phone = $request->phone ?? '';
+        $con->subject = $request->subject ?? '';
+        $con->message = $request->message ?? '';
         $con->save();
 
-        // Send an email (optional)
-        Mail::to(env('MAIL_ADMIN'))->queue(new ContactEnquiry($con));
+        $page = Page::where('type', 'contact_us')->first();
+        $pageData = $page ? (json_decode($page->data, true) ?: []) : [];
+        $recipient = trim((string) ($pageData['enquiry_email'] ?? '')) ?: env('MAIL_ADMIN');
+        if (!empty($recipient)) {
+            try {
+                Mail::to($recipient)->queue(new ContactEnquiry($con));
+            } catch (\Throwable $e) {
+                // Keep enquiry saved even if mail transport is unconfigured.
+            }
+        }
 
-        return back()->with('success', 'Thank you for contacting us! We will get back to you soon.');
+        $successMessage = $isAr
+            ? 'شكراً لتواصلك معنا! سنرد عليك في أقرب وقت.'
+            : 'Thank you for contacting us! We will get back to you soon.';
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => $successMessage,
+            ]);
+        }
+
+        return back()->with('success', $successMessage);
     }
 }

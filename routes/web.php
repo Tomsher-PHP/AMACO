@@ -26,6 +26,10 @@ Route::get('/services', [HomeController::class, 'services'])->middleware('nocach
 Route::get('/services/{slug}', [HomeController::class, 'serviceDetail'])->middleware('nocache')->name('services.show');
 Route::get('/news', [HomeController::class, 'blogs'])->middleware('nocache')->name('blogs');
 Route::get('/news/{slug}', [HomeController::class, 'blogDetail'])->middleware('nocache')->name('blogs.details');
+Route::get('/careers', [HomeController::class, 'careers'])->middleware('nocache')->name('careers');
+Route::post('/careers/apply', [HomeController::class, 'applyCareer'])->name('careers.apply');
+Route::get('/contact', [HomeController::class, 'contact'])->middleware('nocache')->name('contact');
+Route::post('/contact/submit', [HomeController::class, 'submitContactForm'])->name('contact.submit');
 Route::get('/language/{locale}', function (string $locale) {
     if (in_array($locale, ['en', 'ar'], true)) {
         session(['locale' => $locale]);

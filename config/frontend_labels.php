@@ -133,4 +133,84 @@ return [
         'en' => 'Share via',
         'ar' => 'مشاركة عبر',
     ],
+    'about_the_role' => [
+        'en' => 'About The Role',
+        'ar' => 'عن الوظيفة',
+    ],
+    'key_responsibilities' => [
+        'en' => 'Key Responsibilities',
+        'ar' => 'المسؤوليات الرئيسية',
+    ],
+    'requirements' => [
+        'en' => 'Requirements',
+        'ar' => 'المتطلبات',
+    ],
+    'select_position' => [
+        'en' => 'Select Position / Department',
+        'ar' => 'اختر الوظيفة / القسم',
+    ],
+    'attach_your_cv' => [
+        'en' => 'Attach your CV (PDF, DOC, DOCX)',
+        'ar' => 'أرفق سيرتك الذاتية (PDF, DOC, DOCX)',
+    ],
+    'browse' => [
+        'en' => 'Browse',
+        'ar' => 'استعراض',
+    ],
+    'message_cover_note' => [
+        'en' => 'Message / Cover Note',
+        'ar' => 'الرسالة / خطاب التقديم',
+    ],
+    'phone_number' => [
+        'en' => 'Phone Number',
+        'ar' => 'رقم الهاتف',
+    ],
+    'company' => [
+        'en' => 'Company',
+        'ar' => 'الشركة',
+    ],
+    'workplace_type' => [
+        'en' => 'Workplace Type',
+        'ar' => 'نوع بيئة العمل',
+    ],
+    'application_deadline' => [
+        'en' => 'Application Deadline',
+        'ar' => 'آخر موعد للتقديم',
+    ],
+    'salary_range' => [
+        'en' => 'Salary Range',
+        'ar' => 'نطاق الراتب',
+    ],
+    'full_time' => [
+        'en' => 'Full Time',
+        'ar' => 'دوام كامل',
+    ],
+    'part_time' => [
+        'en' => 'Part Time',
+        'ar' => 'دوام جزئي',
+    ],
+    'contract' => [
+        'en' => 'Contract',
+        'ar' => 'عقد',
+    ],
+    'temporary' => [
+        'en' => 'Temporary',
+        'ar' => 'مؤقت',
+    ],
+    'internship' => [
+        'en' => 'Internship',
+        'ar' => 'تدريب',
+    ],
+    'on_site' => [
+        'en' => 'On-site',
+        'ar' => 'في الموقع',
+    ],
+    'remote' => [
+        'en' => 'Remote',
+        'ar' => 'عن بُعد',
+    ],
+    'hybrid' => [
+        'en' => 'Hybrid',
+        'ar' => 'هجين',
+    ],
 ];

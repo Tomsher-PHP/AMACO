@@ -776,4 +776,94 @@
             });
         }
     }
+
+    /* ============================================================
+       12. CAREERS ACCORDION & CUSTOM POSITION DROPDOWN
+    ============================================================ */
+    var careerItems = document.querySelectorAll('.career-item');
+    if (careerItems.length > 0) {
+        careerItems.forEach(function (item) {
+            var trigger = item.querySelector('.career-trigger');
+            if (!trigger) return;
+
+            trigger.addEventListener('click', function () {
+                var isOpen = item.getAttribute('data-open') === 'true';
+
+                careerItems.forEach(function (other) {
+                    other.setAttribute('data-open', 'false');
+                    other.classList.remove('bg-gray');
+                    other.classList.add('bg-white');
+                    var oc = other.querySelector('.career-content');
+                    var oi = other.querySelector('.career-icon');
+                    if (oc) {
+                        oc.classList.remove('max-h-[2500px]', 'opacity-100');
+                        oc.classList.add('max-h-0', 'opacity-0');
+                    }
+                    if (oi) oi.classList.remove('rotate-90');
+                });
+
+                if (!isOpen) {
+                    item.setAttribute('data-open', 'true');
+                    item.classList.remove('bg-white');
+                    item.classList.add('bg-gray');
+                    var content = item.querySelector('.career-content');
+                    var icon = item.querySelector('.career-icon');
+                    if (content) {
+                        content.classList.remove('max-h-0', 'opacity-0');
+                        content.classList.add('max-h-[2500px]', 'opacity-100');
+                    }
+                    if (icon) icon.classList.add('rotate-90');
+                }
+            });
+        });
+    }
+
+    var customDropdown = document.getElementById('custom-dropdown');
+    var dropdownTrigger = document.getElementById('dropdown-trigger');
+    var dropdownMenu = document.getElementById('dropdown-menu');
+    var dropdownChevron = document.getElementById('dropdown-chevron');
+    var dropdownSelectedText = document.getElementById('dropdown-selected-text');
+    var positionInput = document.getElementById('position-input');
+
+    if (customDropdown && dropdownTrigger && dropdownMenu && positionInput) {
+        function closeDropdown() {
+            dropdownMenu.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+            dropdownMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            if (dropdownChevron) dropdownChevron.classList.remove('rotate-180');
+        }
+
+        dropdownTrigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isClosed = dropdownMenu.classList.contains('pointer-events-none');
+            if (isClosed) {
+                dropdownMenu.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+                dropdownMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                if (dropdownChevron) dropdownChevron.classList.add('rotate-180');
+            } else {
+                closeDropdown();
+            }
+        });
+
+        customDropdown.querySelectorAll('.dropdown-option').forEach(function (opt) {
+            opt.addEventListener('click', function () {
+                var val = opt.getAttribute('data-value') || '';
+                positionInput.value = val;
+                if (dropdownSelectedText) {
+                    dropdownSelectedText.textContent = opt.textContent.trim();
+                    dropdownSelectedText.classList.remove('text-secondary');
+                    dropdownSelectedText.classList.add('text-black');
+                }
+                if (window.jQuery && window.jQuery(positionInput).closest('form').data('validator')) {
+                    window.jQuery(positionInput).valid();
+                }
+                closeDropdown();
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!customDropdown.contains(e.target)) {
+                closeDropdown();
+            }
+        });
+    }
 })();

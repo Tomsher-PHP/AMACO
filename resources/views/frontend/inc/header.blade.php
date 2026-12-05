@@ -31,7 +31,7 @@
         ['label' => frontend_label('shares_and_investment', 'Shares & Investment', $locale), 'url' => \Illuminate\Support\Facades\Route::has('subsidiaries') ? route('subsidiaries') : url('/shares-and-investment'), 'delay' => '200ms'],
         ['label' => frontend_label('services', 'Services', $locale), 'url' => \Illuminate\Support\Facades\Route::has('services') ? route('services') : url('/services'), 'delay' => '250ms'],
         ['label' => frontend_label('news', 'News', $locale), 'url' => \Illuminate\Support\Facades\Route::has('blogs') ? route('blogs') : url('/news'), 'delay' => '300ms'],
-        ['label' => frontend_label('careers', 'Careers', $locale), 'url' => url('/careers'), 'delay' => '350ms'],
+        ['label' => frontend_label('careers', 'Careers', $locale), 'url' => \Illuminate\Support\Facades\Route::has('careers') ? route('careers') : url('/careers'), 'delay' => '350ms'],
         ['label' => frontend_label('contact_us', 'Contact Us', $locale), 'url' => \Illuminate\Support\Facades\Route::has('contact') ? route('contact') : url('/contact'), 'delay' => '350ms'],
     ];
 

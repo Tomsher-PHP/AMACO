@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\JobApplication;
+use App\Models\JobVacancy;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -18,12 +19,17 @@ class JobApplicationController extends Controller
             $query->where('status', $request->status);
         }
 
+        if ($request->filled('vacancy_id')) {
+            $query->where('job_vacancy_id', $request->vacancy_id);
+        }
+
         if ($request->filled('search')) {
             $search = $request->search;
 
             $query->where(function ($q) use ($search) {
                 $q->where('candidate_name', 'like', "%{$search}%")
                     ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
                     ->orWhereHas('vacancy', function ($vacancyQuery) use ($search) {
                         $vacancyQuery->where('title', 'like', "%{$search}%");
                     });
@@ -31,10 +37,15 @@ class JobApplicationController extends Controller
         }
 
         $applications = $query->paginate(20)->withQueryString();
+        $vacancies = JobVacancy::orderBy('title')->get(['id', 'title']);
+        $statusCounts = JobApplication::selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status')
+            ->toArray();
 
         return view(
             'backend.job_applications.index',
-            compact('applications')
+            compact('applications', 'vacancies', 'statusCounts')
         );
     }
 

@@ -21,6 +21,12 @@
             font-size: 1rem;
             margin-top: 0.575rem;
         }
+
+        .career-error{
+            color: #af0000;
+            font-size: 1rem;
+            margin-top: 0.575rem;
+        }
     </style>
 </head>
 
