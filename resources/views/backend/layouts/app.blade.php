@@ -32,7 +32,7 @@
     @yield('header')
     <style>
         body {
-            font-size: 12px;
+            font-size: 14px !important;
         }
         .ck-editor__editable {
             min-height: 200px;

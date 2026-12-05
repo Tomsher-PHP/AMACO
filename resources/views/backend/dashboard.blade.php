@@ -104,30 +104,8 @@
 
 @section('content')
     @if (Auth::user()->user_type == 'admin' || (Auth::user()->user_type == 'staff' && in_array('1', json_decode(Auth::user()->staff->role->permissions))))
-        <!-- E-commerce KPI Cards Row -->
+        <!-- Dashboard Row -->
         <div class="row gutters-15">
-           <!-- Customers -->
-            <div class="col-xl-3 col-md-6 col-sm-12">
-                <a href="{{ route('customers.index') }}" class="text-reset d-block" style="text-decoration: none;">
-                    <div class="card widget-card card-border-info">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div>
-                                    <span class="text-muted d-block mb-1 text-uppercase fs-10 fw-600" style="letter-spacing: 0.5px;">Total Customers</span>
-                                    <h3 class="fw-700 mb-0 text-info">{{ $total_customers }}</h3>
-                                </div>
-                                <div class="widget-icon-box bg-soft-info">
-                                    <i class="las la-users"></i>
-                                </div>
-                            </div>
-                            <div class="pt-2 border-top border-slate-100 fs-11 d-flex justify-content-between text-muted">
-                                <span>Today: <b>{{ $today_customers }}</b></span>
-                                <span>Month: <b>{{ $this_month_customers }}</b></span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-            </div>
         </div>
 
         <!-- Charts Row -->

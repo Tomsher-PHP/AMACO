@@ -7,12 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use App\Models\Blog;
 use App\Models\Contacts;
-use App\Models\HomeSlider;
 use App\Models\Page;
-use App\Models\PageTranslation;
 use App\Models\Service;
 use App\Models\Subscriber;
 use App\Models\SubsidiaryCompany;
+use App\Models\FaqCategory;
 use File;
 use Illuminate\Http\Request;
 use Storage;
@@ -35,7 +34,17 @@ class PageController extends Controller
      */
     public function index(Request $request)
 	{
-		$pages = \App\Models\Page::where('status',1)->get();
+		$excludedTypes = [
+			'service_details',
+			'blog_details',
+			'subsidiary_single_page',
+			'terms',
+			'privacy_policy',
+		];
+
+		$pages = \App\Models\Page::where('status', 1)
+			->whereNotIn('type', $excludedTypes)
+			->get();
 
         return view('backend.website_settings.pages.index', compact('pages'));
 	}
@@ -86,37 +95,28 @@ class PageController extends Controller
                 'twitter_description' => $request->twitter_description,
             ]);
 
-            $page->meta_title = $seoData['meta_title'];
-            $page->meta_description = $seoData['meta_description'];
-            $page->keywords = $request->keywords;
-            $page->meta_image = $request->meta_image;
+            $pageData = [
+                'title' => $request->title,
+                'content' => $request->content,
+                'meta_title' => $seoData['meta_title'],
+                'meta_description' => $seoData['meta_description'],
+                'og_title' => $seoData['og_title'],
+                'og_description' => $seoData['og_description'],
+                'twitter_title' => $seoData['twitter_title'],
+                'twitter_description' => $seoData['twitter_description'],
+                'keywords' => $request->keywords,
+                'meta_image' => $request->meta_image,
+            ];
 
+            $page->data = json_encode($pageData);
             $page->save();
 
-            $page_translation = PageTranslation::firstOrNew([
-                'lang' => env('DEFAULT_LANGUAGE'),
-                'page_id' => $page->id
-            ]);
-
-            $page_translation->title = $request->title;
-            $page_translation->content = $request->content;
-
-            $page_translation->meta_title = $seoData['meta_title'];
-            $page_translation->meta_description = $seoData['meta_description'];
-            $page_translation->og_title = $seoData['og_title'];
-            $page_translation->og_description = $seoData['og_description'];
-            $page_translation->twitter_title = $seoData['twitter_title'];
-            $page_translation->twitter_description = $seoData['twitter_description'];
-            $page_translation->keywords = $request->keywords;
-
-            $page_translation->save();
-
-            flash(translate('New page has been created successfully'))->success();
+            flash('New page has been created successfully')->success();
 
             return redirect()->route('website.pages');
         }
 
-        flash(translate('Slug has been used already'))->warning();
+        flash('Slug has been used already')->warning();
 
         return back();
     }
@@ -150,6 +150,10 @@ class PageController extends Controller
         }
 
         $page_id = $page->id;
+        $faqCategories = FaqCategory::where('is_active', 1)
+            ->with(['faq_category_translations', 'faqs.faq_translations'])
+            ->orderBy('sort_order', 'asc')
+            ->get();
 
         if ($id === 'home') {
 
@@ -160,10 +164,6 @@ class PageController extends Controller
                 ->get();
 
 
-
-            $sliders = HomeSlider::where('status', 1)
-                ->orderBy('sort_order', 'asc')
-                ->get();
 
             $banners = Banner::where('status', 1)
                 ->orderBy('name', 'asc')
@@ -180,9 +180,9 @@ class PageController extends Controller
                     'services',
                     'lang',
                     'page_id',
-                    'sliders',
                     'banners',
-                    'subsidiary'
+                    'subsidiary',
+                    'faqCategories'
                 )
             );
         }
@@ -191,7 +191,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.contact_us',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -199,7 +199,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.about_us',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -207,20 +207,24 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.plist',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
-        elseif ($id === 'services') {
+        elseif ($id === 'services' || $id === 'service_listing') {
 
             $services = Service::select('id', 'name')
                 ->where('status', 1)
                 ->orderBy('name', 'asc')
                 ->get();
 
+            $view = view()->exists('backend.website_settings.pages.service_listing')
+                ? 'backend.website_settings.pages.service_listing'
+                : 'backend.website_settings.pages.services';
+
             return view(
-                'backend.website_settings.pages.services',
-                compact('page', 'lang', 'page_id', 'services')
+                $view,
+                compact('page', 'lang', 'page_id', 'services', 'faqCategories')
             );
         }
 
@@ -228,7 +232,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.service_details',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -239,7 +243,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.blog_listing',
-                compact('page', 'lang', 'page_id', 'blogs')
+                compact('page', 'lang', 'page_id', 'blogs', 'faqCategories')
             );
         }
 
@@ -247,7 +251,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.blog_details',
-                compact('page', 'lang', 'page_id')
+                compact('page', 'lang', 'page_id', 'faqCategories')
             );
         }
 
@@ -266,7 +270,7 @@ class PageController extends Controller
 
             return view(
                 'backend.website_settings.pages.subsidiary',
-                compact('page', 'lang', 'page_id', 'subsidiary')
+                compact('page', 'lang', 'page_id', 'subsidiary', 'faqCategories')
             );
         }
 
@@ -320,142 +324,18 @@ class PageController extends Controller
 
             $page->save();
 
-            $page_translation = PageTranslation::firstOrNew([
-                'lang' => $request->lang,
-                'page_id' => $page->id
-            ]);
+            $existingData = json_decode($page->data, true) ?: [];
+            $prefix = ($request->lang == 'ar') ? 'ar_' : '';
 
-            /*
-            * Store old SEO values before updating.
-            */
-            $oldMetaTitle = $page_translation->meta_title;
-            $oldOgTitle = $page_translation->og_title;
+            $inputData = $request->except(['_token', 'type', 'id', 'lang', 'image', 'image1', 'image2', 'image3']);
+            foreach ($inputData as $key => $val) {
+                if ($val !== null) {
+                    $existingData[$prefix . $key] = $val;
+                }
+            }
 
-            $oldMetaDescription = $page_translation->meta_description;
-            $oldOgDescription = $page_translation->og_description;
-
-            $oldTwitterTitle = $page_translation->twitter_title;
-            $oldTwitterDescription = $page_translation->twitter_description;
-
-            /*
-            * Update normal page translation fields.
-            */
-            $page_translation->title = $request->title;
-            $page_translation->content = $request->has('content')
-                ? $request->content
-                : NULL;
-
-            $page_translation->sub_title = $request->has('sub_title')
-                ? $request->sub_title
-                : NULL;
-
-            $page_translation->title1 = $request->has('title1')
-                ? $request->title1
-                : NULL;
-
-            $page_translation->title2 = $request->has('title2')
-                ? $request->title2
-                : NULL;
-
-            $page_translation->title3 = $request->has('title3')
-                ? $request->title3
-                : NULL;
-
-            $page_translation->heading1 = $request->has('heading1')
-                ? $request->heading1
-                : NULL;
-
-            $page_translation->content1 = $request->has('content1')
-                ? $request->content1
-                : NULL;
-
-            $page_translation->heading2 = $request->has('heading2')
-                ? $request->heading2
-                : NULL;
-
-            $page_translation->content2 = $request->has('content2')
-                ? $request->content2
-                : NULL;
-
-            $page_translation->heading3 = $request->has('heading3')
-                ? $request->heading3
-                : NULL;
-
-            $page_translation->content3 = $request->has('content3')
-                ? $request->content3
-                : NULL;
-
-            $page_translation->content4 = $request->has('content4')
-                ? $request->content4
-                : NULL;
-
-            $page_translation->content5 = $request->has('content5')
-                ? $request->content5
-                : NULL;
-
-            $page_translation->heading4 = $request->has('heading4')
-                ? $request->heading4
-                : NULL;
-
-            $page_translation->heading5 = $request->has('heading5')
-                ? $request->heading5
-                : NULL;
-
-            $page_translation->heading6 = $request->has('heading6')
-                ? $request->heading6
-                : NULL;
-
-            $page_translation->heading7 = $request->has('heading7')
-                ? $request->heading7
-                : NULL;
-
-            $page_translation->heading8 = $request->has('heading8')
-                ? $request->heading8
-                : NULL;
-
-            $page_translation->heading9 = $request->has('heading9')
-                ? $request->heading9
-                : NULL;
-
-            /*
-            * Update Meta SEO fields.
-            */
-            $page_translation->meta_title = $request->meta_title;
-            $page_translation->meta_description = $request->meta_description;
-            $page_translation->keywords = $request->keywords;
-
-            /*
-            * Prepare OG + Twitter SEO.
-            *
-            * If OG/Twitter still have their old values,
-            * they will follow the new Meta values.
-            *
-            * If the user manually changed OG/Twitter,
-            * the manually entered values will be preserved.
-            */
-            $seoData = $this->seoService->prepareUpdate(
-                $oldMetaTitle,
-                $oldOgTitle,
-                $page_translation->meta_title,
-                $request->og_title,
-
-                $oldMetaDescription,
-                $oldOgDescription,
-                $page_translation->meta_description,
-                $request->og_description,
-
-                $oldTwitterTitle,
-                $oldTwitterDescription,
-                $request->twitter_title,
-                $request->twitter_description
-            );
-
-            $page_translation->og_title = $seoData['og_title'];
-            $page_translation->og_description = $seoData['og_description'];
-            $page_translation->twitter_title = $seoData['twitter_title'];
-            $page_translation->twitter_description = $seoData['twitter_description'];
-
-            $page_translation->save();
+            $page->data = json_encode($existingData);
+            $page->save();
 
             flash(
                 trans('messages.page') . ' ' . trans('messages.updated_msg')
@@ -483,12 +363,8 @@ class PageController extends Controller
      */
     public function destroy($id)
     {
-        $page = Page::findOrFail($id);
-        foreach ($page->page_translations as $key => $page_translation) {
-            $page_translation->delete();
-        }
         if(Page::destroy($id)){
-            flash(translate('Page has been deleted successfully'))->success();
+            flash('Page has been deleted successfully')->success();
             return redirect()->back();
         }
         return back();

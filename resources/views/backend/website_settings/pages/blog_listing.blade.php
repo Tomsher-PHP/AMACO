@@ -1,360 +1,421 @@
-
 @extends('backend.layouts.app')
 
 @section('content')
+@php
+    $settings = $page
+        ? (json_decode($page->data, true) ?? [])
+        : [];
+@endphp
 
-    @php
-        $settings = $page ? json_decode($page->data, true) : [];
-        $settings = is_array($settings) ? $settings : [];
+<div class="aiz-titlebar text-left mt-2 mb-3">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1 class="h3">
+                {{ __('Edit News & Events Listing Page') }}
+            </h1>
+        </div>
+    </div>
+</div>
 
-        $selectedBlogs = old(
-            'selected_blogs',
-            $settings['selected_blogs'] ?? []
-        );
+<form
+    action="{{ route('business_settings.update') }}"
+    method="POST"
+    enctype="multipart/form-data"
+>
+    @csrf
 
-        $selectedBlogs = is_array($selectedBlogs)
-            ? array_map('strval', $selectedBlogs)
-            : [];
-    @endphp
+    <input type="hidden" name="type" value="{{ $page->type }}">
 
-    <div class="aiz-titlebar text-left mt-2 mb-3">
-        <div class="row align-items-center">
-            <div class="col">
-                <h1 class="h3">
-                    {{ __('Edit News & Updates Listing Page') }}
-                </h1>
+    <style>
+        .page-lang-nav .nav-link {
+            color: #495057;
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            margin: 0 4px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease-in-out;
+        }
+        .page-lang-nav .nav-link:hover {
+            color: #bd9d54;
+            border-color: #bd9d54;
+            background-color: #fdfaf2;
+        }
+        .page-lang-nav .nav-link.active {
+            background-color: #bd9d54 !important;
+            border-color: #bd9d54 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 5px rgba(189, 157, 84, 0.35);
+        }
+    </style>
+
+    {{-- ============================================================
+        1. BANNER SECTION (WITH ARABIC TRANSLATION & MOBILE SUPPORT)
+    ============================================================ --}}
+    <div class="card mb-4 shadow-sm border">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 h6 font-weight-bold">
+                <i class="las la-image mr-1 text-primary"></i> {{ __('Banner Section') }}
+            </h5>
+            <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+        </div>
+
+        <div class="card-body">
+
+            {{-- Language Switcher Tabs --}}
+            <div class="card mb-3 shadow-none border">
+                <div class="card-header p-2 bg-light">
+                    <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="newsBannerLangTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="news-banner-en-tab" data-toggle="tab" href="#news-banner-tab-en" role="tab" aria-controls="news-banner-tab-en" aria-selected="true">
+                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                <span>{{ __('English Content') }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="news-banner-ar-tab" data-toggle="tab" href="#news-banner-tab-ar" role="tab" aria-controls="news-banner-tab-ar" aria-selected="false">
+                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                <span>{{ __('Arabic Content') }}</span>
+                                @if(!empty($settings['ar_banner_title']))
+                                    <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                @else
+                                    <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                @endif
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            {{-- Language Tab Content (Translatable Text) --}}
+            <div class="card shadow-none border mb-4">
+                <div class="card-body">
+                    <div class="tab-content" id="newsBannerTabContent">
+
+                        {{-- ENGLISH TAB --}}
+                        <div class="tab-pane fade show active" id="news-banner-tab-en" role="tabpanel" aria-labelledby="news-banner-en-tab">
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                    {{ __('Banner Title') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="banner_title"
+                                        value="{{ $settings['banner_title'] ?? 'NEWS & EVENTS' }}"
+                                        class="form-control form-control-sm"
+                                        placeholder="{{ __('e.g. NEWS & EVENTS') }}"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- ARABIC TAB --}}
+                        <div class="tab-pane fade" id="news-banner-tab-ar" role="tabpanel" aria-labelledby="news-banner-ar-tab">
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                    {{ __('Banner Title (Arabic)') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="ar_banner_title"
+                                        value="{{ $settings['ar_banner_title'] ?? 'الأخبار والفعاليات' }}"
+                                        class="form-control form-control-sm text-right"
+                                        dir="rtl"
+                                        placeholder="{{ __('Banner Title in Arabic') }}"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {{-- Banner Background Image Settings --}}
+            <div class="card shadow-none border mb-0">
+                <div class="card-header bg-light py-2">
+                    <h6 class="mb-0 font-weight-bold">{{ __('Banner Background Images') }}</h6>
+                </div>
+                <div class="card-body">
+
+                    {{-- Desktop Banner Image --}}
+                    <div class="form-group row">
+                        <label class="col-md-3 col-form-label font-weight-medium">
+                            <i class="las la-desktop mr-1 text-primary"></i>
+                            {{ __('Desktop Banner Image') }}
+                            <small class="d-block text-muted">{{ __('Recommended: 1920x500 px') }}</small>
+                        </label>
+                        <div class="col-md-9">
+                            <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                </div>
+                                <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                <input
+                                    value="{{ $settings['banner_image'] ?? '' }}"
+                                    type="hidden"
+                                    name="banner_image"
+                                    class="selected-files"
+                                >
+                            </div>
+                            <div class="file-preview box sm"></div>
+                        </div>
+                    </div>
+
+                    {{-- Mobile Banner Image --}}
+                    <div class="form-group row mb-0">
+                        <label class="col-md-3 col-form-label font-weight-medium">
+                            <i class="las la-mobile mr-1 text-success"></i>
+                            {{ __('Mobile Banner Image') }}
+                            <small class="d-block text-muted">{{ __('Recommended: 768x500 px') }}</small>
+                        </label>
+                        <div class="col-md-9">
+                            <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                </div>
+                                <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                <input
+                                    value="{{ $settings['banner_mobile_image'] ?? '' }}"
+                                    type="hidden"
+                                    name="banner_mobile_image"
+                                    class="selected-files"
+                                >
+                            </div>
+                            <div class="file-preview box sm"></div>
+                            <small class="text-muted">{{ __('Optimized background graphic for mobile screens. If omitted, desktop image is used.') }}</small>
+                        </div>
+                    </div>
+
+                    {{-- Optional Arabic Image Overrides --}}
+                    <div class="border-top pt-3 mt-3">
+                        <span class="font-weight-bold text-muted small d-block mb-3">
+                            <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                            {{ __('Arabic Media Overrides (Optional)') }}
+                        </span>
+
+                        {{-- Arabic Desktop Image --}}
+                        <div class="form-group row">
+                            <label class="col-md-3 col-form-label font-weight-medium">
+                                <i class="las la-desktop mr-1 text-primary"></i>
+                                {{ __('Arabic Desktop Image') }}
+                                <small class="d-block text-muted">{{ __('Optional graphic with Arabic overlay') }}</small>
+                            </label>
+                            <div class="col-md-9">
+                                <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                    </div>
+                                    <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                    <input
+                                        value="{{ $settings['ar_banner_image'] ?? '' }}"
+                                        type="hidden"
+                                        name="ar_banner_image"
+                                        class="selected-files"
+                                    >
+                                </div>
+                                <div class="file-preview box sm"></div>
+                            </div>
+                        </div>
+
+                        {{-- Arabic Mobile Image --}}
+                        <div class="form-group row mb-0">
+                            <label class="col-md-3 col-form-label font-weight-medium">
+                                <i class="las la-mobile mr-1 text-success"></i>
+                                {{ __('Arabic Mobile Image') }}
+                                <small class="d-block text-muted">{{ __('Optional mobile graphic for Arabic') }}</small>
+                            </label>
+                            <div class="col-md-9">
+                                <div class="input-group" data-toggle="aizuploader" data-type="image">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text bg-soft-secondary font-weight-medium">{{ __('Browse') }}</div>
+                                    </div>
+                                    <div class="form-control form-control-sm file-amount">{{ __('Choose File') }}</div>
+                                    <input
+                                        value="{{ $settings['ar_banner_mobile_image'] ?? '' }}"
+                                        type="hidden"
+                                        name="ar_banner_mobile_image"
+                                        class="selected-files"
+                                    >
+                                </div>
+                                <div class="file-preview box sm"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {{-- ============================================================
+        2. SECTION HEADER (LATEST NEWS / NEWS & EVENTS)
+    ============================================================ --}}
+    <div class="card mb-4 shadow-sm border">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0 h6 font-weight-bold">
+                    <i class="las la-newspaper mr-1 text-primary"></i> {{ __('News & Events Section Header') }}
+                </h5>
+                <small class="text-muted">{{ __('Top subtitle / tagline and main section heading') }}</small>
+            </div>
+            <span class="badge badge-inline badge-soft-info">{{ __('English & Arabic Dynamic Content') }}</span>
+        </div>
+
+        <div class="card-body">
+
+            {{-- Language Switcher Tabs --}}
+            <div class="card mb-3 shadow-none border">
+                <div class="card-header p-2 bg-light">
+                    <ul class="nav nav-pills nav-fill w-100 page-lang-nav" id="newsHeaderLangTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="news-header-en-tab" data-toggle="tab" href="#news-header-tab-en" role="tab" aria-controls="news-header-tab-en" aria-selected="true">
+                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1" alt="EN">
+                                <span>{{ __('English Content') }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="news-header-ar-tab" data-toggle="tab" href="#news-header-tab-ar" role="tab" aria-controls="news-header-tab-ar" aria-selected="false">
+                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1" alt="AR">
+                                <span>{{ __('Arabic Content') }}</span>
+                                @if(!empty($settings['ar_news_title']) || !empty($settings['ar_news_subtitle']))
+                                    <span class="badge badge-success ml-1" style="font-size: 10px;">{{ __('Translated') }}</span>
+                                @else
+                                    <span class="badge badge-secondary ml-1" style="font-size: 10px;">{{ __('Optional') }}</span>
+                                @endif
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            {{-- Language Tab Content --}}
+            <div class="card shadow-none border mb-0">
+                <div class="card-body">
+                    <div class="tab-content" id="newsHeaderTabContent">
+
+                        {{-- ENGLISH TAB --}}
+                        <div class="tab-pane fade show active" id="news-header-tab-en" role="tabpanel" aria-labelledby="news-header-en-tab">
+                            {{-- Top Subtitle / Tagline --}}
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                    {{ __('Top Subtitle / Tagline') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="news_subtitle"
+                                        value="{{ $settings['news_subtitle'] ?? 'LATEST NEWS' }}"
+                                        class="form-control form-control-sm"
+                                        placeholder="{{ __('e.g. LATEST NEWS') }}"
+                                    >
+                                    <small class="text-muted">{{ __('Small uppercase badge/label displayed above the heading.') }}</small>
+                                </div>
+                            </div>
+
+                            {{-- Main Heading --}}
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/en.png') }}" height="11" class="mr-1" alt="EN">
+                                    {{ __('Main Heading') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="news_title"
+                                        value="{{ $settings['news_title'] ?? 'News & Events' }}"
+                                        class="form-control form-control-sm"
+                                        placeholder="{{ __('e.g. News & Events') }}"
+                                    >
+                                    <small class="text-muted mt-1 d-block">
+                                        <i class="las la-info-circle mr-1"></i> {{ __('Articles from the Blog/News module will automatically be displayed under this heading.') }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- ARABIC TAB --}}
+                        <div class="tab-pane fade" id="news-header-tab-ar" role="tabpanel" aria-labelledby="news-header-ar-tab">
+                            {{-- Arabic Subtitle / Tagline --}}
+                            <div class="form-group row">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                    {{ __('Top Subtitle / Tagline (Arabic)') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="ar_news_subtitle"
+                                        value="{{ $settings['ar_news_subtitle'] ?? 'آخر الأخبار' }}"
+                                        class="form-control form-control-sm text-right"
+                                        dir="rtl"
+                                        placeholder="{{ __('Subtitle in Arabic') }}"
+                                    >
+                                </div>
+                            </div>
+
+                            {{-- Arabic Main Heading --}}
+                            <div class="form-group row mb-0">
+                                <label class="col-md-3 col-form-label font-weight-medium">
+                                    <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="11" class="mr-1" alt="AR">
+                                    {{ __('Main Heading (Arabic)') }}
+                                </label>
+                                <div class="col-md-9">
+                                    <input
+                                        type="text"
+                                        name="ar_news_title"
+                                        value="{{ $settings['ar_news_title'] ?? 'الأخبار والفعاليات' }}"
+                                        class="form-control form-control-sm text-right"
+                                        dir="rtl"
+                                        placeholder="{{ __('Heading in Arabic') }}"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {{-- ============================================================
+        3. SEO DETAILS SECTION
+    ============================================================ --}}
+    @include('backend.inc.page_seo', ['settings' => $settings])
+
+    {{-- ============================================================
+        SAVE BUTTON
+    ============================================================ --}}
+    <div class="card">
+        <div class="card-body">
+            <div class="text-right">
+                <button type="submit" class="btn btn-primary">
+                    <i class="las la-save mr-1"></i>
+                    {{ __('Save Settings') }}
+                </button>
             </div>
         </div>
     </div>
 
-    <div class="row">
-        <div class="col-xl-12 mx-auto">
-
-            <form
-                action="{{ route('business_settings.update') }}"
-                method="POST"
-                enctype="multipart/form-data"
-            >
-                @csrf
-
-                <input
-                    type="hidden"
-                    name="type"
-                    value="{{ $page->type }}"
-                >
-
-                {{-- PAGE BANNER --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">{{ __('Page Banner') }}</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Banner Title') }}
-                            </label>
-
-                            <input
-                                type="text"
-                                name="banner_title"
-                                value="{{ old('banner_title', $settings['banner_title'] ?? 'News & Updates') }}"
-                                class="form-control form-control-sm"
-                                placeholder="{{ __('News & Updates') }}"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Banner Subtitle') }}
-                            </label>
-
-                            <input
-                                type="text"
-                                name="banner_subtitle"
-                                value="{{ old('banner_subtitle', $settings['banner_subtitle'] ?? '') }}"
-                                class="form-control form-control-sm"
-                                placeholder="{{ __('Latest News, Insights and Announcements') }}"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Banner Description') }}
-                            </label>
-
-                            <textarea
-                                name="banner_description"
-                                class="form-control aiz-text-editor"
-                                rows="4"
-                                placeholder="{{ __('Enter a short introduction to your news and updates...') }}"
-                            >{{ old('banner_description', $settings['banner_description'] ?? '') }}</textarea>
-                        </div>
-
-                        <div class="form-group mb-0">
-                            <label class="col-form-label">
-                                {{ __('Banner Image') }}
-                            </label>
-
-                            <div
-                                class="input-group"
-                                data-toggle="aizuploader"
-                                data-type="image"
-                            >
-                                <div class="input-group-prepend">
-                                    <div class="input-group-text bg-soft-secondary font-weight-medium">
-                                        {{ __('Browse') }}
-                                    </div>
-                                </div>
-
-                                <div class="form-control file-amount form-control-sm">
-                                    {{ __('Choose File') }}
-                                </div>
-
-                                <input
-                                    type="hidden"
-                                    name="banner_image"
-                                    value="{{ old('banner_image', $settings['banner_image'] ?? '') }}"
-                                    class="selected-files"
-                                >
-                            </div>
-
-                            <div class="file-preview box sm"></div>
-                        </div>
-
-                    </div>
-                </div>
-
-                {{-- NEWS LISTING INTRODUCTION --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">{{ __('News Listing Introduction') }}</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Section Title') }}
-                            </label>
-
-                            <input
-                                type="text"
-                                name="news_title"
-                                value="{{ old('news_title', $settings['news_title'] ?? 'News & Updates') }}"
-                                class="form-control form-control-sm"
-                                placeholder="{{ __('News & Updates') }}"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Section Heading') }}
-                            </label>
-
-                            <input
-                                type="text"
-                                name="news_heading"
-                                value="{{ old('news_heading', $settings['news_heading'] ?? '') }}"
-                                class="form-control form-control-sm"
-                                placeholder="{{ __('Explore Our Latest News and Insights') }}"
-                            >
-                        </div>
-
-                        <div class="form-group mb-0">
-                            <label class="col-form-label">
-                                {{ __('Section Description') }}
-                            </label>
-
-                            <textarea
-                                name="news_description"
-                                class="form-control aiz-text-editor"
-                                rows="4"
-                                placeholder="{{ __('Enter an introduction to your news and updates...') }}"
-                            >{{ old('news_description', $settings['news_description'] ?? '') }}</textarea>
-                        </div>
-
-                    </div>
-                </div>
-
-                {{-- SELECT BLOG POSTS --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">{{ __('Select News & Updates to Display') }}</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Blog Posts') }}
-                            </label>
-
-                            <select
-                                name="selected_blogs[]"
-                                class="form-control aiz-selectpicker"
-                                multiple
-                                data-live-search="true"
-                                data-placeholder="{{ __('Choose news articles to display') }}"
-                            >
-                                @forelse($blogs as $blog)
-                                    <option
-                                        value="{{ $blog->id }}"
-                                        {{ in_array((string) $blog->id, $selectedBlogs, true) ? 'selected' : '' }}
-                                    >
-                                        {{ $blog->title ?? $blog->name ?? ('Blog #' . $blog->id) }}
-                                    </option>
-                                @empty
-                                    <option disabled>
-                                        {{ __('No blog posts available. Please create blog posts first.') }}
-                                    </option>
-                                @endforelse
-                            </select>
-
-                            <small class="text-muted">
-                                {{ __('Select the news articles to display on the News & Updates page. Leave all unselected if your frontend is configured to display posts automatically.') }}
-                            </small>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('Number of Posts to Display') }}
-                            </label>
-
-                            <input
-                                type="number"
-                                name="news_limit"
-                                value="{{ old('news_limit', $settings['news_limit'] ?? 6) }}"
-                                class="form-control form-control-sm"
-                                min="1"
-                                max="100"
-                            >
-
-                            <small class="text-muted">
-                                {{ __('Maximum number of news articles to show in the listing.') }}
-                            </small>
-                        </div>
-
-                        <div class="form-group mb-0">
-                            <label class="col-form-label">
-                                {{ __('View All Button Text') }}
-                            </label>
-
-                            <input
-                                type="text"
-                                name="view_all_text"
-                                value="{{ old('view_all_text', $settings['view_all_text'] ?? 'View All News') }}"
-                                class="form-control form-control-sm"
-                                placeholder="{{ __('View All News') }}"
-                            >
-                        </div>
-
-                    </div>
-                </div>
-
-                {{-- CALL TO ACTION --}}
-                <div class="card">
-                    <div class="card-header">
-                        <h6 class="mb-0">{{ __('Call to Action') }}</h6>
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('CTA Title') }}
-                            </label>
-
-                            <input
-                                type="text"
-                                name="cta_title"
-                                value="{{ old('cta_title', $settings['cta_title'] ?? '') }}"
-                                class="form-control form-control-sm"
-                                placeholder="{{ __('Stay Updated with Our Latest News') }}"
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label class="col-form-label">
-                                {{ __('CTA Description') }}
-                            </label>
-
-                            <textarea
-                                name="cta_description"
-                                class="form-control"
-                                rows="3"
-                                placeholder="{{ __('Enter a short call-to-action message...') }}"
-                            >{{ old('cta_description', $settings['cta_description'] ?? '') }}</textarea>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6">
-                                <label class="col-form-label">
-                                    {{ __('Button Text') }}
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="cta_button_text"
-                                    value="{{ old('cta_button_text', $settings['cta_button_text'] ?? 'Contact Us') }}"
-                                    class="form-control form-control-sm"
-                                    placeholder="{{ __('Contact Us') }}"
-                                >
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="col-form-label">
-                                    {{ __('Button URL') }}
-                                </label>
-
-                                <input
-                                    type="text"
-                                    name="cta_button_url"
-                                    value="{{ old('cta_button_url', $settings['cta_button_url'] ?? '') }}"
-                                    class="form-control form-control-sm"
-                                    placeholder="/contact-us"
-                                >
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                {{-- SEO --}}
-                @include('backend.inc.page_seo', [
-                    'settings' => $settings
-                ])
-
-                {{-- UPDATE --}}
-                <div class="text-right mb-4">
-                    <button type="submit" class="btn btn-info btn-sm">
-                        {{ __('Update') }}
-                    </button>
-                </div>
-
-            </form>
-
-        </div>
-    </div>
-
+</form>
 @endsection
 
 @section('script')
 <script>
     $(document).ready(function () {
-        var lang = @json($lang ?? '');
-
-        function setEditorDirection(isRtl) {
-            var editor = $('.aiz-text-editor')
-                .next('.note-editor')
-                .find('.note-editable');
-
-            editor.attr('dir', isRtl ? 'rtl' : 'ltr');
-            editor.css('text-align', isRtl ? 'right' : 'left');
+        // Initialize AIZ image uploader
+        if (typeof AIZ !== 'undefined' && AIZ.uploader) {
+            AIZ.uploader();
         }
-
-        setEditorDirection(lang === 'ae');
     });
 </script>
 @endsection

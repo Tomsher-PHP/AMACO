@@ -30,7 +30,7 @@
 
     <style>
         body {
-            font-size: 12px;
+            font-size: 14px !important;
         }
     </style>
 	<script>

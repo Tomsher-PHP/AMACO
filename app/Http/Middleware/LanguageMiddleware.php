@@ -4,8 +4,9 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Session;
+use Symfony\Component\HttpFoundation\Response;
 
 class LanguageMiddleware
 {
@@ -16,7 +17,16 @@ class LanguageMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = session('locale', 'en'); // Default to 'en' if no session value
+        $queryLang = $request->query('lang');
+        if (in_array($queryLang, ['en', 'ar'], true)) {
+            Session::put('locale', $queryLang);
+        }
+
+        $locale = session('locale', 'en');
+        if (!in_array($locale, ['en', 'ar'], true)) {
+            $locale = 'en';
+        }
+
         App::setLocale($locale);
 
         return $next($request);

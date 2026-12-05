@@ -26,25 +26,40 @@ class SubsidiaryCompany extends Model
         'enquiry_enabled',
         'meta_title',
         'meta_description',
+        'data',
+        'faq_category_id',
         'sort_order',
         'status',
         'created_by',
     ];
 
-    protected function casts(): array
+    protected $casts = [
+        'data' => 'array',
+        'services' => 'array',
+        'highlights' => 'array',
+        'documents' => 'array',
+        'enquiry_enabled' => 'boolean',
+        'sort_order' => 'integer',
+    ];
+
+    public function faqCategory()
     {
-        return [
-            'services' => 'array',
-            'highlights' => 'array',
-            'documents' => 'array',
-            'enquiry_enabled' => 'boolean',
-            'sort_order' => 'integer',
-        ];
+        return $this->belongsTo(FaqCategory::class, 'faq_category_id');
     }
 
     public function enquiries(): HasMany
     {
         return $this->hasMany(SubsidiaryEnquiry::class);
+    }
+
+    public function servicesList()
+    {
+        return $this->belongsToMany(
+            Service::class,
+            'service_subsidiaries',
+            'subsidiary_company_id',
+            'service_id'
+        );
     }
 
     public function scopePublished($query)

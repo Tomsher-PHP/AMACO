@@ -87,18 +87,19 @@ class BlogController extends Controller
      */
     public function blogDetails($slug)
     {
-        $blog = Blog::where('slug', $slug)
+        $blog = Blog::with('blog_translations')
+            ->where('slug', $slug)
             ->where('status', 1)
             ->firstOrFail();
 
         $seoContents = [
-            'title' => $blog->meta_title ?? $blog->title ?? 'Blog',
-            'meta_description' => $blog->meta_description ?? '',
-            'keywords' => $blog->keywords ?? '',
-            'og_title' => $blog->og_title ?? $blog->title ?? 'Blog',
-            'og_description' => $blog->og_description ?? '',
-            'twitter_title' => $blog->twitter_title ?? $blog->title ?? 'Blog',
-            'twitter_description' => $blog->twitter_description ?? '',
+            'title' => $blog->getTranslation('meta_title') ?: ($blog->getTranslation('name') ?: 'Blog'),
+            'meta_description' => $blog->getTranslation('meta_description') ?? '',
+            'keywords' => $blog->getTranslation('keywords') ?? '',
+            'og_title' => $blog->getTranslation('og_title') ?: ($blog->getTranslation('name') ?: 'Blog'),
+            'og_description' => $blog->getTranslation('og_description') ?? '',
+            'twitter_title' => $blog->getTranslation('twitter_title') ?: ($blog->getTranslation('name') ?: 'Blog'),
+            'twitter_description' => $blog->getTranslation('twitter_description') ?? '',
         ];
 
         $this->loadSEO($seoContents);

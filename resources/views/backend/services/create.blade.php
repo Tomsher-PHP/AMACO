@@ -11,7 +11,7 @@
 
         <div class="col-md-6 text-md-right">
             <a href="{{ route('service.index') }}"
-               class="btn btn-light">
+               class="btn btn-light btn-sm">
                 <i class="las la-arrow-left"></i>
                 Back to Services
             </a>

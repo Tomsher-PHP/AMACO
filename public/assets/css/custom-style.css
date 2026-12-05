@@ -78,9 +78,22 @@
 }
 
 #productTab.nav.nav-tabs .nav-item button.nav-link.active{
-    background-color: #f15526 !important;
-    border-color: #f15526;
+    background-color: #bd9d54 !important;
+    border-color: #bd9d54;
     color: var(--white);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    background-color: #bd9d54 !important;
+    border-color: #bd9d54 !important;
+    color: var(--white) !important;
+}
+
+#serviceLangTabs .nav-link.active {
+    background-color: #bd9d54 !important;
+    border-color: #bd9d54 !important;
+    color: #ffffff !important;
 }
 
 ol.lh18 li{

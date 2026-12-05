@@ -6,20 +6,16 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\Bannercontroller;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\BusinessSettingsController;
-use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\FaqCategoryController;
-use App\Http\Controllers\Admin\HomeSliderController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PartnersController;
-use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\StaffController;
-use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\WebsiteController;
 use App\Http\Controllers\Admin\JobApplicationController;
 use App\Http\Controllers\Admin\JobVacancyController;
@@ -59,7 +55,6 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/banners/get_form', [Bannercontroller::class, 'get_form'])->name('banners.get_form');
     Route::get('/banners/destroy/{banner}', [Bannercontroller::class, 'destroy'])->name('banners.destroy');
     Route::resource('banners', Bannercontroller::class)->except(['show', 'destroy']);
-    Route::get('/banners/edit/{id}', [Bannercontroller::class, 'edit'])->name('banners.edit');
 
     Route::get('/enquiries-contact', [PageController::class, 'enquiries'])->name('enquiries.contact');
     // website setting
@@ -71,13 +66,12 @@ Route::group(['middleware' => ['auth']], function () {
 
         Route::get('/header', [WebsiteController::class, 'header'])->name('website.header');
         Route::get('/appearance', [WebsiteController::class, 'appearance'])->name('website.appearance');
+        Route::get('/frontend-labels', [WebsiteController::class, 'frontendLabels'])->name('website.frontend_labels');
+        Route::post('/frontend-labels', [WebsiteController::class, 'updateFrontendLabels'])->name('website.frontend_labels.update');
+        Route::get('/frontend-labels/destroy/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.delete');
+        Route::delete('/frontend-labels/{key}', [WebsiteController::class, 'deleteFrontendLabel'])->name('website.frontend_labels.destroy');
 
-        Route::post('/home-slider/update-status', [HomeSliderController::class, 'updateStatus'])->name('home-slider.update-status');
-        Route::get('/home-slider/delete/{id}', [HomeSliderController::class, 'destroy'])->name('home-slider.delete');
-        Route::resource('home-slider', HomeSliderController::class);
-
-
-        Route::resource('custom-pages', PageController::class);
+        Route::resource('custom-pages', PageController::class)->except(['edit', 'destroy']);
         Route::get('/pages', [PageController::class, 'index'])->name('website.pages');
         Route::get('/custom-pages/edit/{id}', [PageController::class, 'edit'])->name('custom-pages.edit');
         Route::get('/custom-pages/destroy/{id}', [PageController::class, 'destroy'])->name('custom-pages.destroy');
@@ -90,10 +84,6 @@ Route::group(['middleware' => ['auth']], function () {
         Route::resource('partners', PartnersController::class)->except('show');
     });
 
-    // Manage testimonials
-    Route::resource('testimonials', TestimonialController::class)->except('show');
-    Route::get('/testimonials/delete/{id}', [TestimonialController::class, 'destroy'])->name('testimonials.delete');
-    Route::post('/testimonials/update-status', [TestimonialController::class, 'updateStatus'])->name('testimonials.update-status');
 
     // uploaded files
     Route::any('/uploaded-files/file-info', [AizUploadController::class, 'file_info'])->name('uploaded-files.info');
@@ -114,11 +104,6 @@ Route::group(['middleware' => ['auth']], function () {
 
     Route::get('invoice/{order_id}', [InvoiceController::class, 'invoice_download'])->name('invoice.download');
 
-    Route::resource('customers', CustomerController::class);
-    Route::get('customers_ban/{customer}', [CustomerController::class, 'ban'])->name('customers.ban');
-    Route::get('/customers/login/{id}', [CustomerController::class, 'login'])->name('customers.login');
-    Route::get('/customers/destroy/{id}', [CustomerController::class, 'destroy'])->name('customers.destroy');
-    Route::post('/bulk-customer-delete', [CustomerController::class, 'bulk_customer_delete'])->name('bulk-customer-delete');
 
     Route::post('/business-settings/update', [BusinessSettingsController::class, 'update'])->name('business_settings.update');
 
@@ -140,8 +125,10 @@ Route::group(['middleware' => ['auth']], function () {
     Route::get('/blogs/all', [BlogController::class, 'index'])->name('blog.index');
     Route::get('/blog/create', [BlogController::class, 'create'])->name('blog.create');
     Route::post('/blog/store/', [BlogController::class, 'store'])->name('blog.store');
+    Route::get('/blog/show/{id}', [BlogController::class, 'show'])->name('blog.show');
     Route::get('/blog/edit/{id}', [BlogController::class, 'edit'])->name('blog.edit');
     Route::post('/blog/update/{id}', [BlogController::class, 'update'])->name('blog.update');
+    Route::put('/blog/update/{id}', [BlogController::class, 'update']);
     Route::post('/blog/status', [BlogController::class, 'updateStatus'])->name('blog.status');
     Route::get('/blog/delete/{id}', [BlogController::class, 'destroy'])->name('blog.delete');
 
@@ -156,21 +143,6 @@ Route::group(['middleware' => ['auth']], function () {
     Route::post('/configuration/cod-charge', [BusinessSettingsController::class, 'cod_charge_settings'])->name('configuration.cod_charge_settings');
     Route::post('/configuration/payment-methods', [BusinessSettingsController::class, 'payment_methods_settings'])->name('configuration.payment_methods_settings');
 
-    //Reports
-    Route::get('/stock_report', [ReportController::class, 'stock_report'])->name('stock_report.index');
-    Route::get('/export-stock-report', [ReportController::class, 'exportStockReport'])->name('export.stock_report');
-
-    Route::get('/in_house_sa le_report', [ReportController::class, 'in_house_sale_report'])->name('in_house_sale_report.index');
-
-    Route::get('/wish_report', [ReportController::class, 'wish_report'])->name('wish_report.index');
-    Route::get('/export-wish-report', [ReportController::class, 'exportWishReport'])->name('export.wish_report');
-
-    Route::get('/user_search_report', [ReportController::class, 'user_search_report'])->name('user_search_report.index');
-    Route::get('/export-search-report', [ReportController::class, 'exportSearchReport'])->name('export.search_report');
-
-    Route::get('/sales_report', [ReportController::class, 'sales_report'])->name('sales_report.index');
-    Route::get('/sales_orders/{id}/show', [ReportController::class, 'sales_orders_show'])->name('sales_orders.show');
-    Route::get('/export-sales-report', [ReportController::class, 'exportSalesReport'])->name('export.sales_report');
 
     // Menus
     Route::prefix('menus')->name('menus.')->group(function () {
@@ -186,11 +158,14 @@ Route::group(['middleware' => ['auth']], function () {
     // Manage services
     Route::get('/service/all', [ServiceController::class, 'index'])->name('service.index');
     Route::get('/service/create', [ServiceController::class, 'create'])->name('service.create');
-    Route::post('/service/store/', [ServiceController::class, 'store'])->name('service.store');
+    Route::post('/service/store', [ServiceController::class, 'store'])->name('service.store');
     Route::get('/service/edit/{id}', [ServiceController::class, 'edit'])->name('service.edit');
     Route::post('/service/update/{id}', [ServiceController::class, 'update'])->name('service.update');
+    Route::put('/service/update/{id}', [ServiceController::class, 'update']);
     Route::post('/service/status', [ServiceController::class, 'updateStatus'])->name('service.status');
+    Route::post('/service/main-list-status', [ServiceController::class, 'updateMainListStatus'])->name('service.main_list_status');
     Route::get('/service/delete/{id}', [ServiceController::class, 'destroy'])->name('service.delete');
+    Route::delete('/service/destroy/{id}', [ServiceController::class, 'destroy'])->name('service.destroy');
 
     // Blogs (News and Updates)
     Route::resource('job-vacancies', JobVacancyController::class)

@@ -2,7 +2,7 @@
     <div class="aiz-sidebar left c-scrollbar">
         <div class="aiz-side-nav-logo-wrap text-center">
             <a href="{{ route('admin.dashboard') }}">
-                <img class="mw-100" height="100" src="{{ asset('assets/img/logo-side.jpeg') }}" alt="{{ get_setting('site_name') }}">
+                <img class="mw-100" height="100" src="{{ asset('assets/img/AMACO-Investment-Group-logo.png') }}" alt="{{ get_setting('site_name') }}">
             </a>
         </div>
         <div class="aiz-side-nav-wrap">
@@ -79,14 +79,7 @@
                     </li>
                 @endcanany
 
-                @canany(['manage_testimonials'])
-                    <li class="aiz-side-nav-item">
-                        <a href="{{ route('testimonials.index') }}" class="aiz-side-nav-link">
-                            <i class="las la-quote-right aiz-side-nav-icon"></i>
-                            <span class="aiz-side-nav-text">Testimonials</span>
-                        </a>
-                    </li>
-                @endcanany
+
 
                 @canany(['manage_faq'])
                     <li class="aiz-side-nav-item">
@@ -176,39 +169,13 @@
                     </li>
                 @endcanany
 
-                <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-user-friends aiz-side-nav-icon  fs-16"></i>
-                        <span class="aiz-side-nav-text">Customers</span>
-                        <span class="aiz-side-nav-arrow"></span>
-                    </a>
-                    <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('customers.index') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">Customer list</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
 
-                <li class="aiz-side-nav-item">
-                    <a href="#" class="aiz-side-nav-link">
-                        <i class="las la-file-alt aiz-side-nav-icon  fs-16"></i>
-                        <span class="aiz-side-nav-text">Reports</span>
-                        <span class="aiz-side-nav-arrow"></span>
-                    </a>
-                    <ul class="aiz-side-nav-list level-2">
-                        <li class="aiz-side-nav-item">
-                            <a href="{{ route('sales_report.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['sales_report.index']) }}">
-                                <span class="aiz-side-nav-text">Sales Report</span>
-                            </a>
-                        </li>
-                    </ul>
-                </li>
+
+
 
                 @canany(['website_setup'])
                     <li class="aiz-side-nav-item">
-                        <a href="#" class="aiz-side-nav-link {{ areActiveRoutes(['website.footer', 'website.header', 'banners.*']) }}">
+                        <a href="#" class="aiz-side-nav-link {{ areActiveRoutes(['website.footer', 'website.header', 'website.frontend_labels', 'banners.*']) }}">
                             <i class="las la-desktop aiz-side-nav-icon  fs-16"></i>
                             <span class="aiz-side-nav-text">Website Setup</span>
                             <span class="aiz-side-nav-arrow"></span>
@@ -222,19 +189,8 @@
                             </li>
 
                             <li class="aiz-side-nav-item">
-                                <a href="{{ route('home-slider.index') }}" class="aiz-side-nav-link {{ areActiveRoutes(['home-slider.index', 'home-slider.create', 'home-slider.edit']) }}">
-                                    <span class="aiz-side-nav-text">Home Page Sliders</span>
-                                </a>
-                            </li>
-
-                            <li class="aiz-side-nav-item">
                                 <a href="{{ route('website.header') }}" class="aiz-side-nav-link">
                                     <span class="aiz-side-nav-text">Header</span>
-                                </a>
-                            </li>
-                            <li class="aiz-side-nav-item">
-                                <a href="{{ route('menus.index') }}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">Menus</span>
                                 </a>
                             </li>
 
@@ -245,37 +201,16 @@
                             </li>
 
                             <li class="aiz-side-nav-item">
+                                <a href="{{ route('website.frontend_labels') }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.frontend_labels']) }}">
+                                    <span class="aiz-side-nav-text">Frontend Labels</span>
+                                </a>
+                            </li>
+
+                            <li class="aiz-side-nav-item">
                                 <a href="{{ route('website.footer', ['lang' => App::getLocale()]) }}" class="aiz-side-nav-link {{ areActiveRoutes(['website.footer']) }}">
                                     <span class="aiz-side-nav-text">Footer</span>
                                 </a>
                             </li>
-
-                            {{-- <li class="aiz-side-nav-item">
-                            <a href="{{ route('website.appearance') }}" class="aiz-side-nav-link">
-                                <span class="aiz-side-nav-text">Appearance</span>
-                            </a>
-                        </li> --}}
-
-
-                            <!-- <li class="aiz-side-nav-item">
-                                <a href="{{ route('testimonials.index') }}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">Testimonials</span>
-                                </a>
-                            </li> -->
-
-                            <li class="aiz-side-nav-item">
-                                <a href="{{ route('shipping_configuration.index') }}" class="aiz-side-nav-link">
-                                    <span class="aiz-side-nav-text">General Settings</span>
-                                </a>
-                            </li>
-
-
-                            {{-- <li class="aiz-side-nav-item">
-                            <a href="{{ route('partners.index') }}"
-                                class="aiz-side-nav-link {{ areActiveRoutes(['partners.index', 'partners.create', 'partners.edit']) }}">
-                                <span class="aiz-side-nav-text">Partners</span>
-                            </a>
-                        </li> --}}
                         </ul>
                     </li>
                 @endcanany

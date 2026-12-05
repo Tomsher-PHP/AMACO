@@ -27,18 +27,36 @@ class JobVacancy extends Model
         'created_by',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'application_deadline' => 'date',
-            'published_at' => 'datetime',
-            'is_featured' => 'boolean',
-        ];
-    }
+    protected $casts = [
+        'application_deadline' => 'date',
+        'published_at' => 'datetime',
+        'is_featured' => 'boolean',
+    ];
 
     public function applications(): HasMany
     {
         return $this->hasMany(JobApplication::class);
+    }
+
+    public function job_vacancy_translations(): HasMany
+    {
+        return $this->hasMany(JobVacancyTranslation::class);
+    }
+
+    public function getTranslation($field = '', $lang = null)
+    {
+        $lang = $lang ?: app()->getLocale();
+        $translations = $this->relationLoaded('job_vacancy_translations')
+            ? $this->job_vacancy_translations
+            : $this->job_vacancy_translations()->get();
+
+        $translation = $translations->where('lang', $lang)->first();
+
+        if ($translation && !empty($translation->$field)) {
+            return $translation->$field;
+        }
+
+        return $this->$field;
     }
 
     public function creator(): BelongsTo
@@ -62,6 +80,10 @@ class JobVacancy extends Model
 
     protected static function booted(): void
     {
+        static::deleting(function (JobVacancy $vacancy) {
+            $vacancy->job_vacancy_translations()->delete();
+        });
+
         static::creating(function (JobVacancy $vacancy) {
             if (blank($vacancy->slug)) {
                 $vacancy->slug = static::generateUniqueSlug($vacancy->title);

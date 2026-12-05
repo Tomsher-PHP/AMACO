@@ -1,75 +1,75 @@
-@extends('backend.layouts.app', ['title' => 'Create FAQ Category'])
+@extends('backend.layouts.app')
+
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
-                <h5>Create FAQ Category</h5>
-                <div class="separator mb-5"></div>
+    <div class="aiz-titlebar text-left mt-2 mb-3">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="h3">Create FAQ Category</h1>
+            </div>
+            <div class="col-md-6 text-md-right">
+                <a href="{{ route('faq_categories.index') }}" class="btn btn-light btn-sm">
+                    <i class="las la-arrow-left mr-1"></i>
+                    Back to FAQ Categories
+                </a>
             </div>
         </div>
-        <div class="row">
-            <div class="col-8 offset-2">
-                <div class="card mb-4">
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('faq_categories.store') }}" enctype="multipart/form-data">
-                            @csrf
-                            <div class="form-group">
-                                <label for="exampleInputEmail1">Name</label>
-                                <input type="text" name="name" class="form-control" value="{{ old('name') }}">
-                                @error('name')
-                                    <div class="alert alert-danger mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
+    </div>
 
-                            <div class="form-group">
-                                <label for="exampleInputEmail1">Sort Order</label>
-                                <input type="number" name="sort_order" class="form-control"
-                                    value="{{ old('sort_order',0) }}">
-                                @error('sort_order')
-                                    <div class="alert alert-danger mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <div class="form-group">
-                                <label for="exampleInputEmail1">Status</label>
-                                <select name="status" class="form-control select2-single mb-3">
-                                    <option {{ old('status',1) == '1' ? 'selected' : '' }} value="1">
-                                        Enabled
-                                    </option>
-                                    <option {{ old('status') == '0' ? 'selected' : '' }} value="0">
-                                        Disabled
-                                    </option>
-                                </select>
-                                @error('status')
-                                    <div class="alert alert-danger mt-1">{{ $message }}</div>
-                                @enderror
-                            </div>
-
-                            <button type="submit" class="btn btn-primary mb-0">Submit</button>
-                            <a href="{{ route('faq_categories.index') }}" class="btn btn-cancel mb-0"> Cancel</a>
-                        </form>
-                    </div>
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0 h6">Category Information</h5>
                 </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ route('faq_categories.store') }}">
+                        @csrf
 
+                        <div class="form-group">
+                            <label class="form-label font-weight-medium">
+                                <img src="{{ static_asset('assets/img/flags/en.png') }}" height="12" class="mr-1">
+                                Category Name (English) <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" name="name" class="form-control" value="{{ old('name') }}" placeholder="e.g. Home Page FAQs or Service FAQs" required>
+                            @error('name')
+                                <small class="text-danger d-block">{{ $message }}</small>
+                            @enderror
+                        </div>
 
+                        <div class="form-group">
+                            <label class="form-label font-weight-medium">
+                                <img src="{{ static_asset('assets/img/flags/ae.png') }}" height="12" class="mr-1">
+                                Category Name (Arabic)
+                            </label>
+                            <input type="text" name="ar_name" class="form-control" dir="rtl" value="{{ old('ar_name') }}" placeholder="Category Name in Arabic">
+                            @error('ar_name')
+                                <small class="text-danger d-block">{{ $message }}</small>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label font-weight-medium">Sort Order</label>
+                            <input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', 0) }}" min="0">
+                            <small class="text-muted">Lower numbers appear first.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label font-weight-medium">Status</label>
+                            <select name="status" class="form-control select2-single mb-3">
+                                <option value="1" @selected(old('status', 1) == 1)>Enabled</option>
+                                <option value="0" @selected(old('status', 1) == 0)>Disabled</option>
+                            </select>
+                        </div>
+
+                        <div class="text-right">
+                            <a href="{{ route('faq_categories.index') }}" class="btn btn-light mr-2 btn-sm">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="las la-save mr-1"></i> Save Category
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 @endsection
-
-
-@push('header')
-    
-@endpush
-@push('footer')
-    
-    <script>
-        $('#img').on('change', function() {
-            if (this.files[0]) {
-                $('#imgname').text(this.files[0].name)
-            } else {
-                $('#imgname').text('Choose file')
-            }
-        });
-    </script>
-@endpush

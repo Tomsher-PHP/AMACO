@@ -18,7 +18,7 @@
 
                             {{-- Logo & Title --}}
                             <div class="mb-5 text-center">
-                                <img src="{{ asset('assets/img/logo-side.jpeg') }}"
+                                <img src="{{ asset('assets/img/AMACO-Investment-Group-logo.png') }}"
                                     class="mw-100 mb-4"
                                     style="
                                         max-height: 120px;

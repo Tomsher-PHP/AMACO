@@ -13,12 +13,16 @@ class Service extends Model
     protected $fillable = [
         'name',
         'slug',
+        'title',
         'short_description',
         'description',
         'image',
+        'banner_image',
+        'gallery_images',
         'subsidiary_id',
-        'features',
+        'faq_category_id',
         'status',
+        'show_in_main_list',
         'sort_order',
         'meta_title',
         'meta_description',
@@ -30,13 +34,38 @@ class Service extends Model
     ];
 
     protected $casts = [
-        'features' => 'array',
         'status' => 'boolean',
+        'show_in_main_list' => 'boolean',
     ];
 
     public function subsidiary()
     {
-        return $this->belongsTo(Subsidiary::class);
+        return $this->belongsTo(SubsidiaryCompany::class, 'subsidiary_id');
+    }
+
+    public function subsidiaries()
+    {
+        return $this->belongsToMany(
+            SubsidiaryCompany::class,
+            'service_subsidiaries',
+            'service_id',
+            'subsidiary_company_id'
+        );
+    }
+
+    public function faq_category()
+    {
+        return $this->belongsTo(FaqCategory::class, 'faq_category_id');
+    }
+
+    public function getFaqsListAttribute()
+    {
+        return $this->faq_category ? $this->faq_category->faq_list : collect();
+    }
+
+    public function getGalleryListAttribute(): array
+    {
+        return $this->gallery_images ? array_values(array_filter(explode(',', $this->gallery_images))) : [];
     }
 
     /**
@@ -57,6 +86,10 @@ class Service extends Model
                     $service->id
                 );
             }
+        });
+
+        static::deleting(function ($service) {
+            $service->service_translations()->delete();
         });
     }
 
@@ -87,5 +120,20 @@ class Service extends Model
             SubsidiaryCompany::class,
             'subsidiary_company_id'
         );
+    }
+
+    public function service_translations()
+    {
+        return $this->hasMany(ServiceTranslation::class);
+    }
+
+    public function getTranslation($field = '', $lang = false)
+    {
+        $lang = $lang ?: \Illuminate\Support\Facades\App::getLocale();
+        $translation = $this->relationLoaded('service_translations')
+            ? $this->service_translations->where('lang', $lang)->first()
+            : $this->service_translations()->where('lang', $lang)->first();
+
+        return ($translation != null && !empty($translation->$field)) ? $translation->$field : $this->$field;
     }
 }
