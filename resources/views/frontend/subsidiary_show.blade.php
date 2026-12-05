@@ -486,7 +486,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                         @foreach ($topCompanyServices as $svc)
                             @php
-                                $svcTitle = $svc->getTranslation('title', $locale) ?: ($svc->getTranslation('name', $locale) ?: ($svc->title ?: $svc->name));
+                                $svcTitle = ($svc->getTranslation('name', $locale) ?: ($svc->name ?: $svc->title));
                                 $svcImg = $resolveAsset($svc->image);
                                 $svcUrl = \Illuminate\Support\Facades\Route::has('services.show') ? route('services.show', $svc->slug) : '#contact';
                             @endphp
@@ -536,7 +536,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                         @foreach ($restCompanyServices as $svc)
                             @php
-                                $svcTitle = $svc->getTranslation('title', $locale) ?: ($svc->getTranslation('name', $locale) ?: ($svc->title ?: $svc->name));
+                                $svcTitle = ($svc->getTranslation('name', $locale) ?: ($svc->name ?: $svc->title));
                                 $svcImg = $resolveAsset($svc->image);
                                 $svcUrl = \Illuminate\Support\Facades\Route::has('services.show') ? route('services.show', $svc->slug) : '#contact';
                             @endphp
